@@ -1516,7 +1516,7 @@ function openMushafReader(page){
   $('mushafSurahPicker')?.classList.remove('open');
   loadMushafSpread(explicit,false);
  }else{
-  toggleMushafChrome(false);
+  toggleMushafChrome(true);
   openMushafSurahPicker();
  }
  loadMushafCoordinates().catch(()=>{});
@@ -1535,7 +1535,7 @@ function renderMushafSurahList(){
  list.replaceChildren();list.classList.remove('loading');
  if(mushafPickerTab==='juz'){
   const starts=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-  starts.forEach((page,index)=>{const b=document.createElement('button');b.type='button';b.className='mushaf-surah-choice';b.dataset.search=('الجزء '+(index+1)).toLowerCase();const n=document.createElement('span');n.className='mushaf-surah-number';n.textContent=String(index+1).toLocaleString('ar-EG');const name=document.createElement('span');name.className='mushaf-surah-name';name.textContent='الجزء '+(index+1).toLocaleString('ar-EG');const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent='صفحة '+page.toLocaleString('ar-EG');const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';b.append(n,name,info,arrow);b.onclick=()=>{closeMushafSurahPicker();loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(false)})};list.append(b)});return;
+  starts.forEach((page,index)=>{const b=document.createElement('button');b.type='button';b.className='mushaf-surah-choice';b.dataset.search=('الجزء '+(index+1)).toLowerCase();const n=document.createElement('span');n.className='mushaf-surah-number';n.textContent=String(index+1).toLocaleString('ar-EG');const name=document.createElement('span');name.className='mushaf-surah-name';name.textContent='الجزء '+(index+1).toLocaleString('ar-EG');const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent='صفحة '+page.toLocaleString('ar-EG');const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';b.append(n,name,info,arrow);b.onclick=()=>{closeMushafSurahPicker();loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(true)})};list.append(b)});return;
  }
  if(mushafPickerTab==='bookmarks'){
   const marks=getMushafBookmarks();if(!marks.length){const empty=document.createElement('div');empty.className='mushaf-surah-section';empty.textContent='لا توجد صفحات محفوظة حتى الآن';list.append(empty);return}
@@ -1572,7 +1572,7 @@ async function chooseMushafSurah(number){
   if(ok){
    mushafSelectedAyah=null;
    mushafSelectedPage=page;
-   toggleMushafChrome(false);
+   toggleMushafChrome(true);
    showToast('سورة '+surahs[number-1]);
   }
  }catch(error){
@@ -1584,7 +1584,7 @@ async function chooseMushafSurah(number){
 function continueLastMushaf(){
  let page=604;try{page=Number(localStorage.getItem('dalil_mushaf_last_page'))||604}catch(e){}
  closeMushafSurahPicker();
- loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(false)});
+ loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(true)});
 }
 function closeMushafReader(fromPop){
  const reader=$('mushafReader');if(!reader)return;
