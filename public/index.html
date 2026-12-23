@@ -768,7 +768,8 @@ function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
 async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
-let mushafCurrentPage=1,mushafSpreadStart=1,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0;
+let mushafCurrentPage=604,mushafSpreadStart=604,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0;
+try{if(localStorage.getItem('dalil_mushaf_order')!=='reverse-v1'){const oldPage=Number(localStorage.getItem('dalil_mushaf_last_page'));const reversedPage=oldPage>=1&&oldPage<=604?605-oldPage:604;localStorage.setItem('dalil_mushaf_last_page',String(reversedPage));localStorage.setItem('dalil_mushaf_order','reverse-v1')}}catch(e){}
 const MUSHAF_PAGE_BASES=[
  'https://cdn.jsdelivr.net/gh/MoKhawatmi/tajweed-mushaf-verse-maps@master/Quran%20Pages%20Images/p_',
  'https://raw.githubusercontent.com/MoKhawatmi/tajweed-mushaf-verse-maps/master/Quran%20Pages%20Images/p_'
@@ -1006,7 +1007,7 @@ function openMushafReader(page){
  }
  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='quran'));
  reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');
- let saved=1;try{saved=Number(localStorage.getItem('dalil_mushaf_last_page'))||1}catch(e){}
+ let saved=604;try{saved=Number(localStorage.getItem('dalil_mushaf_last_page'))||604}catch(e){}
  let savedStyle='gold';try{savedStyle=localStorage.getItem('dalil_mushaf_style')||savedStyle}catch(e){}
  applyMushafStyle(savedStyle);
  const explicit=Number(page);
@@ -1081,7 +1082,7 @@ async function chooseMushafSurah(number){
  }
 }
 function continueLastMushaf(){
- let page=1;try{page=Number(localStorage.getItem('dalil_mushaf_last_page'))||1}catch(e){}
+ let page=604;try{page=Number(localStorage.getItem('dalil_mushaf_last_page'))||604}catch(e){}
  closeMushafSurahPicker();
  loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(false)});
 }
@@ -1398,8 +1399,8 @@ document.addEventListener('keydown',e=>{
   else closeMushafReader();
   return;
  }
- if(e.key==='ArrowLeft')flipMushafSpread(1);
- if(e.key==='ArrowRight')flipMushafSpread(-1);
+ if(e.key==='ArrowLeft')flipMushafSpread(-1);
+ if(e.key==='ArrowRight')flipMushafSpread(1);
 });
 
 
