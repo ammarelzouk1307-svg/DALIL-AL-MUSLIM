@@ -399,7 +399,7 @@ function renderMushafData(page,data,offline){
   body+='<span class="mushaf-verse">'+escapeHTML(String(ayah.text||'').replace(/^\uFEFF/,''))+' <span class="mushaf-verse-mark">'+Number(ayah.numberInSurah).toLocaleString('ar-EG')+'</span> </span>';
  }
  $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة على جهازك • تفتح بسرعة</div>':'');
- $('mushafPageContent').style.fontSize='calc(clamp(19px,5vw,28px) * '+mushafFontScale+')';
+ applyMushafFont();
  $('mushafHint').textContent=offline?'صفحة محفوظة على الجهاز • اسحب لقلب الصفحة':'اسحب يمينًا أو يسارًا لقلب الصفحة';
 }
 async function fetchMushafPage(page){
@@ -442,7 +442,8 @@ function closeMushafReader(){
 }
 function flipMushafPage(direction){if(mushafBusy)return;const next=mushafCurrentPage+(direction<0?-1:1);if(next<1||next>604)return;loadMushafPage(next,direction)}
 function goToMushafPage(value){const page=Math.max(1,Math.min(604,Math.round(Number(value)||1)));loadMushafPage(page,page>=mushafCurrentPage?1:-1)}
-function changeMushafFont(direction){mushafFontScale=Math.max(.8,Math.min(1.45,mushafFontScale+(direction>0?.1:-.1)));$('mushafPageContent').style.fontSize='calc(clamp(19px,5vw,28px) * '+mushafFontScale+')'}
+function applyMushafFont(){const el=$('mushafPageContent');if(!el)return;const base=Math.max(19,Math.min(28,window.innerWidth*.05));el.style.fontSize=(base*mushafFontScale)+'px'}
+function changeMushafFont(direction){mushafFontScale=Math.max(.8,Math.min(1.45,mushafFontScale+(direction>0?.1:-.1)));applyMushafFont()}
 function scrollMushafPage(direction){const el=$('mushafPageContent');if(el)el.scrollBy({top:direction*el.clientHeight*.65,behavior:'smooth'})}
 (function bindMushafGestures(){
  const stage=$('mushafStage');if(!stage)return;
