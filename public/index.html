@@ -905,7 +905,7 @@ function closeMushafSurahPicker(){
 }
 function renderMushafSurahList(){
  const list=$('mushafSurahList');if(!list)return;
- list.replaceChildren();
+ list.replaceChildren();list.classList.remove('loading');
  surahs.forEach((name,index)=>{
   const button=document.createElement('button');
   button.type='button';button.className='mushaf-surah-choice';
@@ -944,9 +944,8 @@ async function chooseMushafSurah(number){
   closeMushafSurahPicker();
   const ok=await loadMushafSpread(page,false);
   if(ok){
-   mushafSelectedAyah=Number(first.number)||null;
+   mushafSelectedAyah=null;
    mushafSelectedPage=page;
-   if(mushafSelectedAyah)setMushafAyahHighlight(mushafSelectedAyah,'selected');
    toggleMushafChrome(false);
    showToast('سورة '+surahs[number-1]);
   }
@@ -1061,7 +1060,7 @@ function cycleMushafRepeatCount(){
   button.setAttribute('aria-label',mushafRepeatCount?'تكرار الآية '+mushafRepeatCount+' مرات':'تكرار الآية مغلق');
   button.title=mushafRepeatCount?'تكرار الآية '+mushafRepeatCount+' مرات':'تشغيل التكرار';
  }
- if($('mushafAudio')?.src&&!$('mushafAudio').paused)mushafRepeatRemaining=mushafRepeatCount;
+ if($('mushafAudio')?.getAttribute('src'))mushafRepeatRemaining=mushafRepeatCount;
  try{localStorage.setItem('dalil_mushaf_repeat',String(mushafRepeatCount))}catch(e){}
 }
 async function toggleMushafPlayback(){
