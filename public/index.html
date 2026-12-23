@@ -2070,7 +2070,8 @@ startPremiumSplash();
 setTimeout(finishPremiumSplash,1500);
 if('serviceWorker'in navigator){let hadController=!!navigator.serviceWorker.controller,refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{}))}
 </script>
-<script src="./account.js">
+<script src="./account.js"></script>
+<script>
 let mushafPickerTab='surah';
 function setMushafPickerTab(tab){
  mushafPickerTab=tab;
