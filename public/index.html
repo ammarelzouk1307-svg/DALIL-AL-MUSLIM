@@ -292,7 +292,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 .mushaf-paper.is-dragging{transition:none!important;will-change:transform}
 .mushaf-scan{display:block;width:100%;height:auto;aspect-ratio:1260/2038;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none;opacity:1;transition:opacity .18s ease}
 .mushaf-scan-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px;text-align:center;color:#f4e2b8;background:#050505;font-size:14px;opacity:0;visibility:hidden;transition:opacity .18s ease;pointer-events:none}
-.mushaf-scan-loading.show{opacity:1;visibility:visible}
+.mushaf-scan-loading.show{opacity:1;visibility:visible;pointer-events:auto;cursor:pointer}
 .mushaf-scan-loading small{font-size:11px;color:#c7b58e;line-height:1.8}
 .mushaf-return{position:absolute;z-index:8;top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px);width:43px;height:43px;border:1px solid #d5b56b99;border-radius:50%;background:#080808c9;color:#ffe3a0;font-size:27px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 18px #0008;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);cursor:pointer}
 .mushaf-return:active{transform:scale(.92)}
@@ -420,13 +420,13 @@ async function loadMushafPage(page,direction){
  try{
   const src=await fetchMushafScan(page);
   scan.src=src;scan.alt='صفحة '+page.toLocaleString('ar-EG')+' من المصحف الشريف';scan.style.opacity='1';scan.onclick=null;
-  if(loading)loading.classList.remove('show');
+  if(loading){loading.classList.remove('show');loading.onclick=null}
   mushafCurrentPage=page;
   try{localStorage.setItem('dalil_mushaf_last_page',String(page))}catch(e){}
   preloadMushafPage(page+1);preloadMushafPage(page-1);
   return true;
  }catch(error){
-  if(loading){loading.innerHTML='<b>تعذر تحميل الصفحة</b><small>تحقق من الإنترنت ثم المس هنا لإعادة المحاولة</small>';loading.classList.add('show')}
+  if(loading){loading.innerHTML='<b>تعذر تحميل الصفحة</b><small>تحقق من الإنترنت ثم المس هنا لإعادة المحاولة</small>';loading.classList.add('show');loading.onclick=()=>{if(!mushafBusy)loadMushafPage(page,0)}}
   if(scan)scan.onclick=()=>loadMushafPage(page,0);
   return false;
  }finally{
