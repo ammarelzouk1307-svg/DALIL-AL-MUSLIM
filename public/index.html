@@ -604,6 +604,13 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 .mushaf-flip-leaf.drag-next::after{left:0}
 .mushaf-flip-leaf.drag-previous::after{right:0;transform:scaleX(-1)}
 @media(max-width:520px){.mushaf-paper-edge-stack{width:4px}}
+/* A tidy physical block of adjacent paper sheets around one readable page */
+.mushaf-book-shell{position:relative;flex:none;width:min(calc(96vw - 14px),calc(58vh - 14px));aspect-ratio:740 / 1150;max-height:calc(93svh - 14px);isolation:isolate}
+.mushaf-book-shell:before,.mushaf-book-shell:after{content:"";position:absolute;top:7px;bottom:7px;width:7px;z-index:0;pointer-events:none;background:repeating-linear-gradient(180deg,#fff9e8 0 2px,#c9b991 2px 3px,#f1e7d0 3px 4px);border-top:1px solid #c7b88f;border-bottom:1px solid #c7b88f}
+.mushaf-book-shell:before{left:-7px;border-left:1px solid #b6a47b;border-radius:3px 0 0 3px;box-shadow:-2px 1px 3px #0004}
+.mushaf-book-shell:after{right:-7px;border-right:1px solid #b6a47b;border-radius:0 3px 3px 0;box-shadow:2px 1px 3px #0004}
+.mushaf-book-shell .mushaf-single-page{position:absolute;inset:0;width:100%;height:100%;max-height:none;z-index:1}
+.mushaf-paper-edge-stack{display:none!important}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -652,6 +659,7 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
     <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
+    <div class="mushaf-book-shell" id="mushafBookShell">
     <div class="mushaf-single-page" id="mushafSinglePage">
       <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
       <img id="mushafRightImage" alt="صفحة المصحف الشريف" draggable="false">
@@ -662,6 +670,7 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
         <div class="mushaf-flip-face mushaf-flip-front"><img id="mushafFlipFront" alt="" draggable="false"></div>
         <div class="mushaf-flip-face mushaf-flip-back"><img id="mushafFlipBack" alt="" draggable="false"></div>
       </div>
+    </div>
     </div>
     <div class="mushaf-loading" id="mushafLoading">
       <span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b>
