@@ -695,6 +695,158 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')flipMushafPage(-1);
 });
 
+/* Gallery and per-ayah recitation controls */
+var mushafAyahMapV2=new Map(),mushafSelectedAyahV2=null;
+const MUSHAF_RECITERS_V2=[
+ {id:'ar.alafasy',name:'مشاري راشد العفاسي',bitrate:128},
+ {id:'ar.minshawi',name:'محمد صديق المنشاوي',bitrate:128},
+ {id:'ar.husary',name:'محمود خليل الحصري',bitrate:128},
+ {id:'ar.sudais',name:'عبدالرحمن السديس',bitrate:192},
+ {id:'ar.shuraim',name:'سعود الشريم',bitrate:128},
+ {id:'ar.abdulbasit',name:'عبد الباسط عبد الصمد',bitrate:192}
+];
+function renderMushafGallery(){
+ const grid=$('mushafGalleryGrid');if(!grid||grid.dataset.rendered==='1')return;
+ const fragment=document.createDocumentFragment();
+ for(let page=1;page<=604;page++){
+  const card=document.createElement('button');card.type='button';card.className='mushaf-thumb';card.dataset.page=String(page);
+  const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='صورة صفحة '+page;img.src=mushafImageUrl(page,0);img.dataset.fallback=mushafImageUrl(page,1);
+  img.onerror=function(){if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback')}};
+  const label=document.createElement('span');label.textContent='صفحة '+page.toLocaleString('ar-EG');
+  card.append(img,label);fragment.append(card);
+ }
+ grid.append(fragment);grid.dataset.rendered='1';
+ grid.addEventListener('click',e=>{const card=e.target.closest('.mushaf-thumb');if(card)selectMushafPage(Number(card.dataset.page))});
+ const count=$('mushafGalleryCount');if(count)count.textContent='٦٠٤ صفحة مصوّرة — اختار الصفحة اللي تحب تبدأ منها';
+}
+function filterMushafGallery(value){
+ const grid=$('mushafGalleryGrid');if(!grid)return;
+ const normalized=String(value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'');
+ let shown=0;
+ grid.querySelectorAll('.mushaf-thumb').forEach(card=>{const visible=!normalized||card.dataset.page.includes(normalized);card.hidden=!visible;if(visible)shown++});
+ const count=$('mushafGalleryCount');if(count)count.textContent=normalized?'الصفحات المطابقة: '+shown.toLocaleString('ar-EG'):'٦٠٤ صفحة مصوّرة — اختار الصفحة اللي تحب تبدأ منها';
+}
+function openSavedMushafPage(){
+ let page=1;try{page=Number(localStorage.getItem('dalil_mushaf_last_page'))||1}catch(e){}
+ selectMushafPage(page);
+}
+function openMushafReader(page){
+ const reader=$('mushafReader');if(!reader)return;
+ if(!reader.classList.contains('open')){
+  mushafReturnNavPage=document.querySelector('.nav-btn.active')?.dataset.page||'home';
+  try{history.pushState({dalilMushaf:true},'',location.pathname+location.search+'#mushaf');mushafHistoryActive=true}catch(e){}
+ }
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='quran'));
+ reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');
+ renderMushafGallery();$('mushafGallery').hidden=false;$('mushafReadingView').classList.remove('active');
+ if(page)selectMushafPage(page);
+}
+function selectMushafPage(page){
+ page=Math.max(1,Math.min(604,Math.round(Number(page)||1)));
+ $('mushafGallery').hidden=true;$('mushafReadingView').classList.add('active');
+ $('mushafAyahPanel').classList.remove('open');$('mushafAudioModal').classList.remove('open');
+ mushafCurrentPage=page;
+ loadMushafPage(page,0);loadMushafAyahsV2(page);
+}
+function backToMushafGallery(){
+ const audio=$('mushafAudio');if(audio){audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()}
+ $('mushafAudioModal').classList.remove('open');$('mushafAyahPanel').classList.remove('open');
+ $('mushafReadingView').classList.remove('active');$('mushafGallery').hidden=false;
+}
+function closeMushafReader(fromPop){
+ const reader=$('mushafReader');if(!reader)return;
+ const wasOpen=reader.classList.contains('open');
+ reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===mushafReturnNavPage));
+ mushafPointerState=null;mushafTurning=false;mushafUnderRequest++;
+ const audio=$('mushafAudio');if(audio){audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()}
+ if(!fromPop&&wasOpen&&mushafHistoryActive){mushafHistoryActive=false;try{history.back()}catch(e){}}
+ else mushafHistoryActive=false;
+}
+const mushafLoadPageOriginalV2=loadMushafPage;
+loadMushafPage=async function(page,direction){
+ const result=await mushafLoadPageOriginalV2(page,direction);
+ if(mushafCurrentPage===Number(page))loadMushafAyahsV2(Number(page));
+ return result;
+};
+function toggleMushafAyahPanel(force){
+ const panel=$('mushafAyahPanel'),button=$('mushafAyahToggle');if(!panel)return;
+ const open=typeof force==='boolean'?force:!panel.classList.contains('open');
+ panel.classList.toggle('open',open);
+ if(button){button.textContent=open?'إخفاء الآيات':'آيات الصفحة';button.setAttribute('aria-expanded',String(open))}
+ if(open)loadMushafAyahsV2(mushafCurrentPage);
+}
+async function loadMushafAyahsV2(page){
+ const status=$('mushafAyahStatus'),list=$('mushafAyahList');
+ if(status)status.textContent='جارٍ تحميل آيات الصفحة...';
+ if(list)list.innerHTML='';
+ const cached=readQuranCache('page',page);
+ if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length)renderMushafAyahsV2(page,cached);
+ try{
+  const result=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length);
+  writeQuranCache('page',page,result.data);renderMushafAyahsV2(page,result.data);
+ }catch(error){
+  if(!(cached&&cached.ayahs&&cached.ayahs.length)&&status)status.textContent='تعذر تحميل نص الآيات الآن. تحقق من الإنترنت وحاول مرة أخرى.';
+ }
+}
+function renderMushafAyahsV2(page,data){
+ if(page!==mushafCurrentPage)return;
+ const status=$('mushafAyahStatus'),list=$('mushafAyahList');if(!list)return;
+ const ayahs=data.ayahs||[];mushafAyahMapV2.clear();
+ list.innerHTML=ayahs.map(a=>{
+  const number=Number(a.number),surah=a.surah||{},verseNo=Number(a.numberInSurah);
+  if(!number||!Number(surah.number)||!verseNo)return '';
+  mushafAyahMapV2.set(number,a);
+  return '<button class="mushaf-ayah-choice" type="button" onclick="openAyahRecitersV2('+number+')"><b>'+escapeHTML(String(a.text||''))+'</b><small>'+escapeHTML(surah.name||'القرآن الكريم')+' • الآية '+verseNo.toLocaleString('ar-EG')+' • اضغط لاختيار القارئ</small></button>';
+ }).join('');
+ if(status)status.textContent='اضغط على أي آية ثم اختار القارئ';
+}
+function openAyahRecitersV2(globalNumber){
+ const ayah=mushafAyahMapV2.get(Number(globalNumber));if(!ayah)return;mushafSelectedAyahV2=ayah;
+ const modal=$('mushafAudioModal'),label=$('mushafSelectedAyah'),choices=$('mushafReciterChoices'),audio=$('mushafAudio');
+ audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load();
+ const surah=ayah.surah||{};
+ if(label)label.textContent=(surah.name||'القرآن الكريم')+' • الآية '+Number(ayah.numberInSurah).toLocaleString('ar-EG')+' — '+String(ayah.text||'');
+ choices.innerHTML='';
+ MUSHAF_RECITERS_V2.forEach(reciter=>{
+  const button=document.createElement('button');button.type='button';button.className='mushaf-reciter';button.textContent=reciter.name;
+  button.addEventListener('click',()=>playMushafReciterV2(reciter.id));choices.append(button);
+ });
+ $('mushafAudioStatus').textContent='اختار القارئ لسماع الآية';
+ modal.classList.add('open');
+}
+function closeMushafAudio(){
+ const audio=$('mushafAudio');$('mushafAudioModal').classList.remove('open');
+ audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load();
+}
+function playMushafReciterV2(edition){
+ const reciter=MUSHAF_RECITERS_V2.find(r=>r.id===edition),ayah=mushafSelectedAyahV2,audio=$('mushafAudio'),status=$('mushafAudioStatus');
+ if(!reciter||!ayah||!audio)return;
+ document.querySelectorAll('.mushaf-reciter').forEach(button=>button.classList.toggle('active',button.textContent===reciter.name));
+ const number=Number(ayah.number),main='https://cdn.islamic.network/quran/audio/'+reciter.bitrate+'/'+reciter.id+'/'+number+'.mp3';
+ let fallbackUsed=false;
+ audio.onerror=()=>{
+  if(!fallbackUsed){fallbackUsed=true;audio.src='https://cdn.islamic.ru/quran/audio/'+reciter.bitrate+'/'+reciter.id+'/'+number+'.mp3';audio.play().catch(()=>{})}
+  else status.textContent='التلاوة غير متاحة الآن، جرّب قارئًا آخر أو تحقق من الإنترنت.';
+ };
+ audio.onplaying=()=>{status.textContent='يقرأ الآن: '+reciter.name};
+ status.textContent='جارٍ تشغيل تلاوة '+reciter.name+'...';
+ audio.src=main;audio.load();audio.play().catch(()=>{status.textContent='اضغط تشغيل من مشغل الصوت لبدء التلاوة.'});
+}
+document.addEventListener('keydown',e=>{
+ if(!$('mushafReader')?.classList.contains('open'))return;
+ if(e.key==='Escape'){
+  if($('mushafAudioModal')?.classList.contains('open'))closeMushafAudio();
+  else if($('mushafReadingView')?.classList.contains('active'))backToMushafGallery();
+  else closeMushafReader();
+  return;
+ }
+ if(!$('mushafReadingView')?.classList.contains('active'))return;
+ if(e.key==='ArrowLeft')flipMushafPage(1);
+ if(e.key==='ArrowRight')flipMushafPage(-1);
+});
+
+
 async function loadSurah(){
  const n=Number($('surahSelect').value);
  const cached=readQuranCache('surah',n);
