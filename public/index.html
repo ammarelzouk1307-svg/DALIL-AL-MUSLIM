@@ -614,15 +614,15 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 .mushaf-flip-face img{width:100%;height:100%;object-fit:cover;object-position:center}
 .mushaf-single-page.is-turning{overflow:hidden}
 .mushaf-single-page.is-turning .mushaf-flip-leaf{clip-path:inset(0)}
-.mushaf-flip-leaf.drag-next,.mushaf-flip-leaf.turn-next{transform-origin:left center!important}
-.mushaf-flip-leaf.drag-previous,.mushaf-flip-leaf.turn-previous{transform-origin:right center!important}
+ .mushaf-flip-leaf.drag-next,.mushaf-flip-leaf.turn-next{transform-origin:right center!important}
+.mushaf-flip-leaf.drag-previous,.mushaf-flip-leaf.turn-previous{transform-origin:left center!important}
 .mushaf-flip-face img{object-fit:fill!important}
 .mushaf-flip-leaf{will-change:transform;contain:paint}
 .mushaf-single-page.is-turning>#mushafRightImage,.mushaf-single-page.is-turning>#mushafRightOverlay{visibility:hidden}
 .mushaf-single-page.is-turning .mushaf-page-under{opacity:1;z-index:2}
 .mushaf-single-page.is-turning .mushaf-flip-leaf{z-index:5}
-.mushaf-flip-leaf.drag-next::after{left:0;right:auto}
-.mushaf-flip-leaf.drag-previous::after{right:0;left:auto;transform:scaleX(-1)}
+.mushaf-flip-leaf.drag-next::after{right:0;left:auto}
+.mushaf-flip-leaf.drag-previous::after{left:0;right:auto;transform:scaleX(-1)}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -1114,8 +1114,8 @@ function updateMushafEdgeDrag(drag,clientX){
  page.classList.add('is-turning');
  leaf.className='mushaf-flip-leaf active '+(drag.direction>0?'drag-next':'drag-previous');
  leaf.style.animation='none';leaf.style.transition='none';
- leaf.style.transformOrigin=drag.direction>0?'left center':'right center';
- const angle=drag.direction>0?-drag.progress*180:drag.progress*180;
+ leaf.style.transformOrigin=drag.direction>0?'right center':'left center';
+ const angle=drag.direction>0?drag.progress*180:-drag.progress*180;
  leaf.style.transform='rotateY('+angle+'deg)';
  leaf.style.filter='drop-shadow('+(drag.direction>0?'-':'')+(4+drag.progress*12)+'px 3px 11px rgba(0,0,0,'+(.12+drag.progress*.35)+') )';
 }
@@ -1153,8 +1153,8 @@ async function settleMushafEdgeDrag(drag,commit){
    const ready=await prepareMushafEdgeDrag(drag);
    if(!ready)throw new Error('تعذر تجهيز الصفحة التالية');
    leaf.style.transition='transform .46s cubic-bezier(.22,.72,.18,1)';
-   leaf.style.transformOrigin=drag.direction>0?'left center':'right center';
-   leaf.style.transform='rotateY('+(drag.direction>0?-180:180)+'deg)';
+   leaf.style.transformOrigin=drag.direction>0?'right center':'left center';
+   leaf.style.transform='rotateY('+(drag.direction>0?180:-180)+'deg)';
    await waitMushafTurnTransition(leaf,460);
    await loadMushafSpread(drag.nextPage,false);
   }else if(drag.ready&&drag.progress>.006){
