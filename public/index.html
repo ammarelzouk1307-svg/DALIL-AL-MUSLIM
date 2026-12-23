@@ -354,7 +354,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 .mushaf-brand b{display:block;font-size:13px;color:#f5e2b2}.mushaf-brand small{display:block;margin-top:4px;font-size:9px;color:#a9bca5;letter-spacing:.25px}
 .mushaf-page-chip{flex:none;padding:8px 11px;border:1px solid #c7a75555;border-radius:20px;background:#15281d;color:#e6cc8e;font-size:10px;font-weight:800;white-space:nowrap}
 .mushaf-reader-stage{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px 6px 22px;touch-action:pan-y}
-.mushaf-book-wrap{position:relative;width:min(96vw,calc(78vh * 1.245),1120px);aspect-ratio:1.245;max-height:100%;perspective:2200px;transform-style:preserve-3d;filter:drop-shadow(0 20px 27px #0009);transition:filter .35s ease}
+.mushaf-book-wrap{position:relative;width:min(96vw,109.5vh,1120px);aspect-ratio:1.479;max-height:100%;perspective:2200px;transform-style:preserve-3d;filter:drop-shadow(0 20px 27px #0009);transition:filter .35s ease}
 .mushaf-spread-shadow{position:absolute;inset:3% 0 0;border-radius:5px;background:#090a08;box-shadow:0 20px 50px #0009;transform:translateY(8px) scale(.985);filter:blur(3px)}
 .mushaf-spread{position:absolute;inset:0;display:flex;direction:ltr;overflow:visible;transform-style:preserve-3d;border-radius:4px}
 .mushaf-leaf{position:relative;width:50%;height:100%;overflow:hidden;background:#f5edda;box-shadow:inset 0 0 9px #6a58301c;isolation:isolate}
@@ -425,7 +425,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
  .mushaf-brand b{font-size:11px}.mushaf-brand small{font-size:8px}
  .mushaf-page-chip{padding:7px 8px;font-size:9px}
  .mushaf-reader-stage{padding:9px 2px 24px}
- .mushaf-book-wrap{width:min(98vw,calc(55vh * 1.245))}
+ .mushaf-book-wrap{width:min(98vw,82vh);aspect-ratio:1.479}
  .mushaf-footer{min-height:59px;gap:7px;padding-inline:8px}
  .mushaf-nav-arrow{width:34px;height:34px}
  .mushaf-progress-label{font-size:8px}
@@ -433,6 +433,17 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
  .mushaf-audio-dock-label{min-width:75px}
 }
 @media(prefers-reduced-motion:reduce){.mushaf-atmosphere i,.mushaf-atmosphere:before,.mushaf-atmosphere:after,.mushaf-glow,.mushaf-ayah-hit.playing{animation:none!important}.mushaf-turn-leaf,.mushaf-reciter-card{transition:none!important}}
+
+
+/* Correct two-page aspect ratio and reveal the page underneath a turning leaf */
+.mushaf-book-wrap{width:min(96vw,109.5vh,1120px)!important;aspect-ratio:1.479!important}
+.mushaf-under-reveal{position:absolute;z-index:7;top:0;bottom:0;width:50%;height:100%;display:none;object-fit:fill;background:#f5edda;box-shadow:inset 0 0 14px #6a58301c;pointer-events:none}
+.mushaf-under-reveal.show{display:block}
+.mushaf-under-reveal.forward{right:0;left:auto}
+.mushaf-under-reveal.backward{left:0;right:auto}
+.mushaf-turn-leaf{z-index:10}
+@media(max-width:620px){.mushaf-book-wrap{width:min(98vw,82vh)!important;aspect-ratio:1.479!important}}
+@media(max-height:520px){.mushaf-book-wrap{width:min(96vw,67vh)!important}}
 
 </style></head>
 <body>
@@ -488,6 +499,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
     <div class="mushaf-book-wrap" id="mushafBookWrap">
       <div class="mushaf-spread-shadow" aria-hidden="true"></div>
       <div class="mushaf-spread" id="mushafSpread">
+        <img class="mushaf-under-reveal" id="mushafUnderReveal" alt="" aria-hidden="true" draggable="false">
         <section class="mushaf-leaf mushaf-left-leaf" id="mushafLeftLeaf" aria-label="الصفحة اليسرى">
           <img id="mushafLeftImage" alt="صفحة المصحف اليسرى" draggable="false">
           <div class="mushaf-ayah-overlay" id="mushafLeftOverlay"></div>
@@ -596,9 +608,9 @@ const MUSHAF_RECITERS=[
  {id:'ar.alafasy',name:'مشاري راشد العفاسي',bitrate:128},
  {id:'ar.minshawi',name:'محمد صديق المنشاوي',bitrate:128},
  {id:'ar.husary',name:'محمود خليل الحصري',bitrate:128},
- {id:'ar.sudais',name:'عبدالرحمن السديس',bitrate:128},
- {id:'ar.shuraim',name:'سعود الشريم',bitrate:128},
- {id:'ar.abdulbasit',name:'عبد الباسط عبد الصمد',bitrate:128}
+ {id:'ar.abdurrahmaansudais',name:'عبدالرحمن السديس',bitrate:192},
+ {id:'ar.abdulbasitmurattal',name:'عبد الباسط عبد الصمد',bitrate:192},
+ {id:'ar.shaatree',name:'أبو بكر الشاطري',bitrate:128}
 ];
 function mushafImageUrl(page,host=0){return MUSHAF_PAGE_BASES[host]+Math.max(1,Math.min(604,Number(page)||1))+'.jpg'}
 function fetchMushafImage(page){
@@ -682,10 +694,6 @@ function renderMushafAyahHits(page,layer){
   });
  });
  layer.append(fragment);
- layer.onclick=e=>{
-  const hit=e.target.closest('.mushaf-ayah-hit');
-  if(hit)chooseMushafAyah(Number(hit.dataset.ayah),Number(hit.dataset.page));
- };
 }
 function setMushafStatus(message){const el=$('mushafLoadStatus');if(el)el.textContent=message}
 function setMushafProgress(start){
@@ -716,30 +724,48 @@ async function loadMushafSpread(page,animate){
  if(page%2===0)page--;
  const token=++mushafSpreadToken;
  mushafSpreadStart=page;mushafCurrentPage=page;
+ try{localStorage.setItem('dalil_mushaf_last_page',String(page))}catch(e){}
  const spread=$('mushafSpread'),loading=$('mushafLoading');
  if(animate&&spread){spread.classList.remove('mushaf-spread-arrive');void spread.offsetWidth;spread.classList.add('mushaf-spread-arrive')}
  if(loading&&!$('mushafRightImage').src)loading.classList.remove('hide');
  setMushafStatus('جارٍ تحميل صفحات المصحف...');
  try{
-  const coordsPromise=loadMushafCoordinates();
-  const results=await Promise.all([
+  const results=await Promise.allSettled([
    loadMushafLeaf(page,'mushafRightImage','mushafRightOverlay','mushafRightNumber',token),
    loadMushafLeaf(page+1,'mushafLeftImage','mushafLeftOverlay','mushafLeftNumber',token),
-   coordsPromise
+   loadMushafCoordinates()
   ]);
   if(token!==mushafSpreadToken)return false;
-  renderMushafAyahHits(page,$('mushafRightOverlay'));
-  renderMushafAyahHits(page+1,$('mushafLeftOverlay'));
+  const rightReady=results[0].status==='fulfilled'&&results[0].value===true;
+  const leftReady=results[1].status==='fulfilled'&&results[1].value===true;
+  const coordsReady=results[2].status==='fulfilled'&&results[2].value===true;
+  if(coordsReady){
+   renderMushafAyahHits(page,$('mushafRightOverlay'));
+   renderMushafAyahHits(page+1,$('mushafLeftOverlay'));
+  }
   if(loading)loading.classList.add('hide');
   setMushafProgress(page);
-  setMushafStatus('المصحف جاهز للقراءة');
+  try{localStorage.setItem('dalil_mushaf_last_page',String(page))}catch(e){}
+  if(rightReady&&leftReady){
+   setMushafStatus(coordsReady?'المصحف جاهز للقراءة':'الصفحتان جاهزتان؛ جارٍ تجهيز مواضع الآيات');
+   if(!coordsReady){
+    loadMushafCoordinates().then(()=>{
+     if(token===mushafSpreadToken){
+      renderMushafAyahHits(page,$('mushafRightOverlay'));
+      renderMushafAyahHits(page+1,$('mushafLeftOverlay'));
+      setMushafStatus('الصفحات والآيات جاهزة');
+     }
+    }).catch(()=>setMushafStatus('الصفحات جاهزة؛ تعذر تحميل مواضع الآيات'));
+   }
+  }else{
+   setMushafStatus('تعذر تحميل إحدى الصفحتين؛ حاول مرة أخرى');
+  }
   preloadMushafImageQuiet(page+2);preloadMushafImageQuiet(page-1);
-  return results[0]&&results[1];
+  return rightReady&&leftReady;
  }catch(error){
   if(token===mushafSpreadToken){
    if(loading)loading.classList.add('hide');
-   setMushafStatus('تعذر تحميل مواضع الآيات أو الصفحات؛ أعد المحاولة');
-   showToast('تأكد من اتصال الإنترنت ثم حاول فتح المصحف مرة أخرى');
+   setMushafStatus('تعذر تحميل الصفحات؛ حاول مرة أخرى');
   }
   return false;
  }
@@ -781,14 +807,17 @@ function setupMushafPageTurn(){
   if(mushafTurning||!$('mushafReader')?.classList.contains('open'))return;
   const rect=spread.getBoundingClientRect(),edge=Math.max(38,Math.min(72,rect.width*.12));
   const side=e.clientX>=rect.right-edge?'right':(e.clientX<=rect.left+edge?'left':null);
-  if(!side)return;
+  if(!side||e.target.closest('.mushaf-ayah-hit'))return;
   const direction=side==='right'?1:-1,next=mushafSpreadStart+(direction>0?2:-2);
   if(next<1||next>603)return;
-  const front=$('mushafTurnFront'),back=$('mushafTurnBack');
-  const frontSource=side==='right'?$ ('mushafRightImage')?.src:$('mushafLeftImage')?.src;
+  const front=$('mushafTurnFront'),back=$('mushafTurnBack'),under=$('mushafUnderReveal');
+  const frontSource=side==='right'?$('mushafRightImage')?.src:$('mushafLeftImage')?.src;
   const backPage=direction>0?mushafSpreadStart+1:mushafSpreadStart-1;
-  front.src=frontSource||'';
+  const revealPage=direction>0?mushafSpreadStart+2:mushafSpreadStart-1;
+  front.src=frontSource||'';back.src='';
+  under.className='mushaf-under-reveal '+(direction>0?'forward':'backward');
   fetchMushafImage(backPage).then(src=>{back.src=src}).catch(()=>{});
+  fetchMushafImage(revealPage).then(src=>{if(mushafPointerState&&mushafPointerState.next===next)under.src=src}).catch(()=>{});
   leaf.className='mushaf-turn-leaf show '+(direction>0?'forward':'backward');
   leaf.style.transform='rotateY(0deg)';
   mushafPointerState={id:e.pointerId,side,direction,startX:e.clientX,startY:e.clientY,width:rect.width/2,progress:0,horizontal:false,next};
@@ -797,7 +826,7 @@ function setupMushafPageTurn(){
  spread.addEventListener('pointermove',e=>{
   const s=mushafPointerState;if(!s||s.id!==e.pointerId)return;
   const dx=e.clientX-s.startX,dy=e.clientY-s.startY;
-  if(!s.horizontal){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)*1.25)return;s.horizontal=true;leaf.classList.add('dragging')}
+  if(!s.horizontal){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)*1.25)return;s.horizontal=true;leaf.classList.add('dragging');$('mushafUnderReveal').classList.add('show')}
   const toward=s.direction>0?-dx:dx;
   s.progress=Math.max(0,Math.min(1,toward/Math.max(1,s.width)));
   const angle=s.direction>0?-s.progress*165:s.progress*165;
@@ -808,7 +837,7 @@ function setupMushafPageTurn(){
   const s=mushafPointerState;if(!s||s.id!==e.pointerId)return;
   mushafPointerState=null;
   try{if(spread.hasPointerCapture(e.pointerId))spread.releasePointerCapture(e.pointerId)}catch(error){}
-  if(!s.horizontal){leaf.className='mushaf-turn-leaf';return}
+  if(!s.horizontal){leaf.className='mushaf-turn-leaf';$('mushafUnderReveal').classList.remove('show');return}
   const commit=!cancelled&&s.progress>=.5;
   leaf.style.transition='transform .4s cubic-bezier(.2,.72,.2,1)';
   if(commit){
@@ -816,11 +845,11 @@ function setupMushafPageTurn(){
    mushafTurning=true;
    setTimeout(async()=>{
     leaf.className='mushaf-turn-leaf';leaf.style.transition='';leaf.style.transform='';
-    await loadMushafSpread(s.next,false);mushafTurning=false;
+    await loadMushafSpread(s.next,false);$('mushafUnderReveal').classList.remove('show');mushafTurning=false;
    },420);
   }else{
    leaf.style.transform='perspective(1800px) rotateY(0deg)';
-   setTimeout(()=>{leaf.className='mushaf-turn-leaf';leaf.style.transition='';leaf.style.transform=''},420);
+   setTimeout(()=>{leaf.className='mushaf-turn-leaf';leaf.style.transition='';leaf.style.transform='';$('mushafUnderReveal').classList.remove('show')},420);
   }
  };
  spread.addEventListener('pointerup',e=>finish(e,false));
@@ -842,6 +871,9 @@ async function fetchMushafPageVerses(page){
 async function chooseMushafAyah(number,page){
  if(!number)return;
  mushafSelectedAyah=Number(number);mushafSelectedPage=Number(page);
+ mushafAutoChain=false;mushafAudioToken++;
+ const playingAudio=$('mushafAudio');if(playingAudio){playingAudio.onended=null;playingAudio.onerror=null;playingAudio.pause()}
+ $('mushafAudioDock').classList.remove('show');
  setMushafAyahHighlight(number,'selected');
  const modal=$('mushafReciterModal'),text=$('mushafSelectedAyahText'),meta=$('mushafSelectedAyahMeta'),choices=$('mushafReciterChoices');
  if(meta)meta.textContent='الصفحة '+page.toLocaleString('ar-EG')+' • الآية رقم '+number.toLocaleString('ar-EG');
@@ -878,6 +910,7 @@ async function playMushafAyah(number,reciter,automatic){
  if(automatic&&number!==mushafSelectedAyah){
   mushafSelectedAyah=Number(number);mushafSelectedPage=page;
  }
+ setMushafAyahHighlight(number,'selected');
  let verseText='الآية رقم '+number.toLocaleString('ar-EG');
  try{
   const data=await fetchMushafPageVerses(page),ayah=data.ayahs.find(a=>Number(a.number)===Number(number));
