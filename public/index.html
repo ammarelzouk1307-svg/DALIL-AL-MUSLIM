@@ -630,6 +630,35 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 .mushaf-single-page.is-turning>#mushafRightImage{visibility:visible!important;z-index:1!important;will-change:transform}
 .mushaf-single-page.is-turning>#mushafRightOverlay{visibility:visible!important;z-index:2!important;will-change:transform;pointer-events:none!important}
 .mushaf-single-page.is-turning .mushaf-flip-leaf{display:none!important}
+
+/* New emerald-and-gold Islamic visual identity; keep all app behavior intact */
+:root{--bg:#061713;--panel:#0c251d;--panel2:#143629;--gold:#d9b65b;--gold2:#f3dfa0;--green:#1d8060;--muted:#a9c6b6;--line:#285443;--white:#f3fff7;--shadow:0 20px 55px #0008}
+body{background:radial-gradient(ellipse at 88% -8%,#1b684b 0,transparent 35%),radial-gradient(ellipse at 0 48%,#103e30 0,transparent 32%),#061713;color:var(--white)}
+header{background:#061713ed;border-bottom:1px solid #d9b65b30}
+.brand-mark{border-color:#d9b65b;background:linear-gradient(145deg,#17563e,#071b14);color:#f3dfa0;box-shadow:inset 0 1px #fff3,0 0 24px #1b806022}
+.brand strong{color:#f3fff7}.brand small{color:#a9c6b6}
+.hero{border-color:#d9b65b66;background:linear-gradient(115deg,#174b35,#0c2c20 58%,#092017);box-shadow:0 20px 45px #0006,inset 0 1px #fff2}
+.hero:before{background:radial-gradient(circle at 75% 45%,#d9b65b18,transparent 35%)}.hero:after{border-color:#d9b65b22}
+.gold-btn{background:linear-gradient(115deg,#b89135,#e8cf7c 55%,#f6e9b7);color:#10251a}
+.soft-btn{border-color:#d9b65b66;background:#d9b65b12;color:#f3dfa0}
+.section-head h3,.welcome h2{color:#f3fff7}.eyebrow{color:#d9b65b}
+.date-chip,.next-prayer{border-color:#d9b65b55;background:linear-gradient(145deg,#123d2c,#092017);color:#f3dfa0}
+.prayer,.tile{background:linear-gradient(155deg,#123d2c,#092017 75%);border-color:#285443;box-shadow:inset 0 1px #fff1,0 9px 22px #0003}
+.ico{background:linear-gradient(145deg,#d9b65b20,#1d806012);border-color:#d9b65b30;color:#e8cf7c}
+.panel{background:linear-gradient(145deg,#103526,#081c14);border-color:#285443}
+.field{background:#061713;border-color:#285443}.field:focus{border-color:#d9b65b;box-shadow:0 0 0 3px #d9b65b20}
+.bottom-nav{background:#071b14f2;border-color:#d9b65b66}.nav-btn.active{background:linear-gradient(145deg,#1b6043,#103523);color:#f3dfa0}
+.counter{border-color:#d9b65b;background:radial-gradient(circle at 40% 32%,#1b6043,#092017 73%);box-shadow:0 0 0 8px #d9b65b12,0 15px 32px #0005,inset 0 2px #fff2}
+.splash{background:radial-gradient(circle at 50% 35%,#1b684b,#061713 70%)}.splash-logo{color:#f3dfa0;text-shadow:0 0 30px #d9b65b30}
+body[data-theme="light"]{--bg:#f5fbf6;--panel:#fff;--panel2:#eaf5ed;--muted:#587765;--line:#c9dfd0;--gold:#a67d22;--gold2:#76580d;--white:#163326;background:radial-gradient(ellipse at 90% -8%,#d5eadb 0,transparent 35%),#f5fbf6;color:#163326}
+body[data-theme="light"] header,body[data-theme="light"] .bottom-nav{background:#f8fff9ed;border-color:#b99a4a55}
+body[data-theme="light"] .brand-mark{background:linear-gradient(145deg,#e3f2e7,#fff);color:#a67d22}
+body[data-theme="light"] .hero{background:linear-gradient(115deg,#d7eadb,#edf7ee 58%,#e3f0e4);border-color:#b99a4a66}
+body[data-theme="light"] .hero h2{color:#163326}body[data-theme="light"] .hero p{color:#587765}
+body[data-theme="light"] .tile,body[data-theme="light"] .prayer,body[data-theme="light"] .panel,body[data-theme="light"] .list-item{background:linear-gradient(145deg,#fff,#edf7ef);border-color:#c9dfd0;color:#163326}
+body[data-theme="light"] .tile b,body[data-theme="light"] .section-head h3,body[data-theme="light"] .welcome h2{color:#163326}
+body[data-theme="light"] .bottom-nav{box-shadow:0 12px 34px #234b301c}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
