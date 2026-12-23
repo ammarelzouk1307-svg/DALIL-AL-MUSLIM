@@ -541,6 +541,37 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
  .mushaf-play-toggle{width:40px;height:40px}
 }
 
+
+/* Six distinct Mushaf page-frame designs; the original Quran page remains unchanged */
+.mushaf-single-page{isolation:isolate;position:relative}
+.mushaf-single-page:before,.mushaf-single-page:after{content:"";position:absolute;z-index:3;inset:8px;pointer-events:none;border:1px solid color-mix(in srgb,var(--mushaf-frame) 72%,transparent);opacity:.72}
+.mushaf-single-page:after{inset:14px;border:1px solid color-mix(in srgb,var(--mushaf-frame) 34%,transparent);opacity:.6}
+.mushaf-single-page[data-mushaf-design="gold"]{border:5px double #c9a65b!important;border-radius:3px!important}
+.mushaf-single-page[data-mushaf-design="gold"]:before{inset:9px;border:2px solid #c9a65b}
+.mushaf-single-page[data-mushaf-design="gold"]:after{inset:17px;border-style:double}
+.mushaf-single-page[data-mushaf-design="emerald"]{border:6px double #5a9b72!important;border-radius:14px 14px 3px 3px!important}
+.mushaf-single-page[data-mushaf-design="emerald"]:before{inset:12px;border:2px solid #b78e45;border-radius:8px}
+.mushaf-single-page[data-mushaf-design="emerald"]:after{inset:20px;border-style:dotted;border-radius:5px}
+.mushaf-single-page[data-mushaf-design="blue"]{border:5px ridge #6d9cce!important;border-radius:11px!important}
+.mushaf-single-page[data-mushaf-design="blue"]:before{inset:10px;border:1px dashed #6d9cce;border-radius:5px}
+.mushaf-single-page[data-mushaf-design="blue"]:after{inset:18px;border:1px solid #b8d9f5;border-radius:3px}
+.mushaf-single-page[data-mushaf-design="burgundy"]{border:6px double #bd7583!important;border-radius:18px 18px 4px 4px!important}
+.mushaf-single-page[data-mushaf-design="burgundy"]:before{inset:12px;border:2px solid #bd7583;border-radius:12px 12px 2px 2px}
+.mushaf-single-page[data-mushaf-design="burgundy"]:after{inset:21px;border-style:double}
+.mushaf-single-page[data-mushaf-design="ivory"]{border:7px groove #d8cba8!important;border-radius:2px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #8a7850!important}
+.mushaf-single-page[data-mushaf-design="ivory"]:before{inset:11px;border:1px solid #8e7b51}
+.mushaf-single-page[data-mushaf-design="ivory"]:after{inset:19px;border:1px dotted #a99870}
+.mushaf-single-page[data-mushaf-design="violet"]{border:6px outset #a58bc9!important;border-radius:9px!important}
+.mushaf-single-page[data-mushaf-design="violet"]:before{inset:11px;border:2px solid #a58bc9;border-radius:4px}
+.mushaf-single-page[data-mushaf-design="violet"]:after{inset:19px;border:1px dashed #d8c8f1;border-radius:2px}
+.mushaf-style-preview{overflow:hidden}
+.mushaf-style-choice[data-style="gold"] .mushaf-style-preview{border-style:double;border-width:5px}
+.mushaf-style-choice[data-style="emerald"] .mushaf-style-preview{border-style:double;border-radius:9px 9px 2px 2px}
+.mushaf-style-choice[data-style="blue"] .mushaf-style-preview{border-style:ridge;border-radius:9px}
+.mushaf-style-choice[data-style="burgundy"] .mushaf-style-preview{border-style:double;border-width:6px;border-radius:12px 12px 2px 2px}
+.mushaf-style-choice[data-style="ivory"] .mushaf-style-preview{border-style:groove;border-width:5px}
+.mushaf-style-choice[data-style="violet"] .mushaf-style-preview{border-style:outset;border-width:5px;border-radius:8px}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -581,7 +612,7 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 <section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel" style="text-align:center"><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><div class="compass"><label>شمال</label><div class="needle" id="needle">➤</div></div><h3 id="qiblaStatus">اضغط لتحديد موقعك</h3><p class="muted" style="font-size:12px;line-height:1.9">اسمح بالوصول للموقع لحساب اتجاه القبلة من مكانك.</p><button class="gold-btn" onclick="getQibla()">تحديد اتجاه القبلة</button></div></section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
-<section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>التنبيهات</b><small>تفعيل إذن إشعارات المتصفح</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
+<section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة في موعدها</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
 </main>
 <nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
@@ -828,18 +859,19 @@ function flipMushafSpread(direction){
 }
 
 const MUSHAF_STYLES=[
- {id:'gold',name:'المدينة الذهبي',frame:'#c9a65b',chrome:'#1b1508',accent:'#f0d58b',button:'#24452e'},
- {id:'emerald',name:'الأخضر الملكي',frame:'#5a9b72',chrome:'#0c2619',accent:'#a5d8a9',button:'#245638'},
- {id:'blue',name:'الأزرق الهادئ',frame:'#6d9cce',chrome:'#0b1d32',accent:'#b8d9f5',button:'#21466e'},
- {id:'burgundy',name:'العنابي الفاخر',frame:'#bd7583',chrome:'#2b101b',accent:'#f0b8c2',button:'#642b3b'},
- {id:'ivory',name:'العاجي الكلاسيكي',frame:'#d8cba8',chrome:'#2b261b',accent:'#f1e7c8',button:'#595039'},
- {id:'violet',name:'البنفسجي الملكي',frame:'#a58bc9',chrome:'#20152e',accent:'#d8c8f1',button:'#4b326d'}
+ {id:'gold',name:'المدينة الذهبي',frame:'#c9a65b',chrome:'#1b1508',accent:'#f0d58b',button:'#24452e',design:'gold'},
+ {id:'emerald',name:'الأخضر الملكي',frame:'#5a9b72',chrome:'#0c2619',accent:'#a5d8a9',button:'#245638',design:'emerald'},
+ {id:'blue',name:'الأزرق الهادئ',frame:'#6d9cce',chrome:'#0b1d32',accent:'#b8d9f5',button:'#21466e',design:'blue'},
+ {id:'burgundy',name:'العنابي الفاخر',frame:'#bd7583',chrome:'#2b101b',accent:'#f0b8c2',button:'#642b3b',design:'burgundy'},
+ {id:'ivory',name:'العاجي الكلاسيكي',frame:'#d8cba8',chrome:'#2b261b',accent:'#f1e7c8',button:'#595039',design:'ivory'},
+ {id:'violet',name:'البنفسجي الملكي',frame:'#a58bc9',chrome:'#20152e',accent:'#d8c8f1',button:'#4b326d',design:'violet'}
 ];
 function applyMushafStyle(id){
  const style=MUSHAF_STYLES.find(item=>item.id===id)||MUSHAF_STYLES[0];
  const reader=$('mushafReader');
  if(reader){
   reader.dataset.mushafStyle=style.id;
+  const page=$('mushafSinglePage');if(page)page.dataset.mushafDesign=style.design||style.id;
   reader.style.setProperty('--mushaf-frame',style.frame);
   reader.style.setProperty('--mushaf-chrome',style.chrome);
   reader.style.setProperty('--mushaf-accent',style.accent);
@@ -1205,15 +1237,22 @@ async function loadPrayerByCity(){
   let j;
   try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}finally{clearTimeout(timer)}
   if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('Invalid prayer response');
-  showPrayer(j.data.timings);savePrayerCache(city,j.data.timings);
+  showPrayer(j.data.timings,city);savePrayerCache(city,j.data.timings);
   setPrayerStatus('تم تحديث المواقيت لمدينة '+city);
   if(j.data.date&&j.data.date.hijri){const h=j.data.date.hijri;$('hijriDate').textContent=h.day+' '+h.month.ar+' '+h.year+' هـ'}
  }catch(error){
-  if(cache&&cache.timings&&cache.city===city){showPrayer(cache.timings);setPrayerStatus('نعرض آخر مواقيت محفوظة لـ '+cache.city+' حتى يعود الاتصال')}
+  if(cache&&cache.timings&&cache.city===city){showPrayer(cache.timings,cache.city);setPrayerStatus('نعرض آخر مواقيت محفوظة لـ '+cache.city+' حتى يعود الاتصال')}
   else{setPrayerStatus('تعذر الاتصال حاليًا. تحقق من الإنترنت واضغط تحديث للمحاولة مرة أخرى.')}
  }
 }
-function showPrayer(t){const arr=prayerNames.map(([k,n])=>({n,time:cleanTime(t[k])}));$('prayerStrip').innerHTML=arr.map(p=>'<div class="prayer"><b>'+p.n+'</b><strong>'+p.time+'</strong></div>').join('');$('prayerDetails').innerHTML=arr.map(p=>'<div class="list-item"><b>'+p.n+'</b><strong style="color:var(--gold2)">'+p.time+'</strong></div>').join('');updateNextPrayer(arr)}
+function showPrayer(t,city){
+ const arr=prayerNames.map(([k,n])=>({key:k,n,time:cleanTime(t[k])}));
+ $('prayerStrip').innerHTML=arr.map(p=>'<div class="prayer"><b>'+p.n+'</b><strong>'+p.time+'</strong></div>').join('');
+ $('prayerDetails').innerHTML=arr.map(p=>'<div class="list-item"><b>'+p.n+'</b><strong style="color:var(--gold2)">'+p.time+'</strong></div>').join('');
+ updateNextPrayer(arr);
+ if(city&&$('prayerCity'))$('prayerCity').textContent=city;
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted')schedulePrayerNotifications(t,city||$('prayerCity')?.textContent||'القاهرة');
+}
 function updateNextPrayer(arr){const now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes();let next=null,minutes=0;for(const p of arr){const parts=p.time.split(':').map(Number);if(parts.length!==2||parts.some(Number.isNaN))continue;const at=parts[0]*60+parts[1];if(at>nowMinutes){next=p;minutes=at-nowMinutes;break}}if(!next&&arr.length){next=arr[0];const parts=next.time.split(':').map(Number);minutes=(24-nowMinutes)+(parts[0]*60+parts[1])}if(!next)return;$('nextPrayerName').textContent=next.n;$('nextPrayerTime').textContent=next.time;const hours=Math.floor(minutes/60),mins=minutes%60;$('nextPrayerLeft').textContent=hours?'متبقي '+hours+' س '+mins+' د':'متبقي '+mins+' دقيقة'}
 function getLocationPrayer(){
  if(!navigator.geolocation){setPrayerStatus('الموقع غير مدعوم في هذا المتصفح');return}
@@ -1224,7 +1263,7 @@ function getLocationPrayer(){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
    let j;try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}finally{clearTimeout(timer)}
    if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('Invalid timings');
-   showPrayer(j.data.timings);savePrayerCache('موقعك الحالي',j.data.timings);$('prayerCity').textContent='موقعك الحالي';setPrayerStatus('تم تحديث المواقيت حسب موقعك')
+   $('prayerCity').textContent='موقعك الحالي';showPrayer(j.data.timings,'موقعك الحالي');savePrayerCache('موقعك الحالي',j.data.timings);setPrayerStatus('تم تحديث المواقيت حسب موقعك')
   }catch(e){const cache=readPrayerCache();if(cache&&cache.timings){showPrayer(cache.timings);setPrayerStatus('تعذر تحديث موقعك؛ نعرض آخر مواقيت محفوظة')}else{setPrayerStatus('لم نتمكن من جلب المواقيت الآن. يمكنك المحاولة لاحقًا.')}}
  },()=>setPrayerStatus('لم يتم السماح بالوصول للموقع. يمكنك اختيار المدينة يدويًا.'))
 }
@@ -1247,7 +1286,70 @@ async function loadHijri(){
   try{$('hijriDate').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)+' هـ'}catch(e){$('hijriDate').textContent='التاريخ الهجري غير متاح الآن'}
  }
 }
-function requestNotifications(){if(!('Notification'in window)){showToast('المتصفح لا يدعم التنبيهات');return}Notification.requestPermission().then(p=>showToast(p==='granted'?'تم السماح بالتنبيهات':'لم يتم السماح'))}
+let prayerNotificationTimers=[];
+function prayerLocalDateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+async function showDalilNotification(title,body,tag){
+ if(!('Notification'in window)||Notification.permission!=='granted')return false;
+ const options={body,icon:'./icon.svg',badge:'./icon.svg',dir:'rtl',lang:'ar',tag:tag||'dalil-notice',renotify:true,vibrate:[180,90,180],data:{url:'./'}};
+ try{
+  if('serviceWorker'in navigator){
+   const registration=await navigator.serviceWorker.ready;
+   if(registration&&typeof registration.showNotification==='function'){
+    await registration.showNotification(title,options);return true;
+   }
+  }
+  new Notification(title,options);return true;
+ }catch(error){
+  try{new Notification(title,options);return true}catch(e){return false}
+ }
+}
+function schedulePrayerNotifications(timings,city){
+ prayerNotificationTimers.forEach(timer=>clearTimeout(timer));prayerNotificationTimers=[];
+ if(!timings||!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=Date.now(),jobs=[];
+ for(let dayOffset=0;dayOffset<=1;dayOffset++){
+  const day=new Date();day.setDate(day.getDate()+dayOffset);
+  prayerNames.forEach(([key,name])=>{
+   const time=cleanTime(timings[key]),parts=time.split(':').map(Number);
+   if(parts.length!==2||parts.some(v=>!Number.isFinite(v))||parts[0]>23||parts[1]>59)return;
+   const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),parts[0],parts[1],0,0);
+   if(at.getTime()<=now+1500)return;
+   jobs.push({key,name,at,dateKey:prayerLocalDateKey(day)});
+  });
+ }
+ jobs.forEach(job=>{
+  const delay=job.at.getTime()-Date.now();
+  const timer=setTimeout(async()=>{
+   const notifyKey='dalil_prayer_notice_'+encodeURIComponent(city||'القاهرة')+'_'+job.dateKey+'_'+job.key;
+   try{if(localStorage.getItem(notifyKey)==='1')return}catch(e){}
+   if(Date.now()-job.at.getTime()>30*60*1000)return;
+   const shown=await showDalilNotification('الصلاة','حان الآن وقت صلاة '+job.name,notifyKey);
+   if(shown){try{localStorage.setItem(notifyKey,'1')}catch(e){}}
+  },Math.max(0,delay));
+  prayerNotificationTimers.push(timer);
+ });
+ const midnight=new Date();midnight.setHours(24,0,5,0);
+ const refresh=setTimeout(()=>schedulePrayerNotifications(timings,city),Math.max(1000,midnight.getTime()-Date.now()));
+ prayerNotificationTimers.push(refresh);
+}
+async function requestNotifications(){
+ if(!('Notification'in window)){showToast('المتصفح لا يدعم الإشعارات');return}
+ try{
+  let permission=Notification.permission;
+  if(permission!=='granted')permission=await Notification.requestPermission();
+  if(permission!=='granted'){showToast('لم يتم السماح بالإشعارات');return}
+  await showDalilNotification('دليل المسلم','تم تفعيل الإشعارات التجريبية بنجاح. ستصلك تنبيهات عند دخول أوقات الصلاة.','dalil-test-'+Date.now());
+  showToast('تم إرسال إشعار تجريبي');
+  const cached=readPrayerCache();
+  if(cached&&cached.timings){
+   if($('prayerCity'))$('prayerCity').textContent=cached.city||'القاهرة';
+   showPrayer(cached.timings,cached.city||'القاهرة');
+  }else{
+   await loadPrayerByCity();
+  }
+  setPrayerStatus('الإشعارات مفعّلة؛ سيتم التنبيه عند دخول كل صلاة أثناء تشغيل التطبيق.');
+ }catch(error){showToast('تعذر تفعيل الإشعارات على هذا المتصفح')}
+}
 function clearData(){if(confirm('هل أنت متأكد؟ سيتم حذف تقدم المسبحة والإعدادات المحفوظة.')){['dalil_count','dalil_total','dalil_zikr','dalil_vibrate'].forEach(k=>localStorage.removeItem(k));count=0;total=0;$('count').textContent=0;$('totalCount').textContent=0;showToast('تم مسح البيانات المحلية')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else showToast('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية')}
 try{init()}catch(startError){console.error('App initialization error:',startError)}
