@@ -1,0 +1,9 @@
+{
+  "name": "دليل المسلم",
+  "short_name": "دليل المسلم",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07130f",
+  "theme_color": "#07130f",
+  "description": "رفيقك الإسلامي اليومي"
+}
