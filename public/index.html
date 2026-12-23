@@ -595,30 +595,15 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 @media(prefers-reduced-motion:reduce){.mushaf-flip-leaf.turn-next,.mushaf-flip-leaf.turn-previous{animation-duration:.2s}}
 
 
-/* Side-edge page grip: drag from the edge; below half it springs back, beyond half it turns */
-.mushaf-single-page{perspective:1500px}
-.mushaf-edge-grip{
- position:absolute;z-index:24;top:50%;width:19px;height:78px;padding:0;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
- border:1px solid var(--mushaf-frame,#c9a65b);
- background:linear-gradient(180deg,#251c0ddd,#080706f2);
- box-shadow:0 3px 13px #0008,inset 0 0 8px #f3d58a18;
- touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
- transition:opacity .2s,background .2s;
-}
-.mushaf-edge-grip:active{cursor:grabbing}
-.mushaf-edge-next{right:0;transform:translateY(-50%);border-right:0;border-radius:13px 0 0 13px}
-.mushaf-edge-prev{left:0;transform:translateY(-50%);border-left:0;border-radius:0 13px 13px 0}
-.mushaf-edge-grip span{display:block;width:7px;height:2px;border-radius:4px;background:var(--mushaf-accent,#f0d58b);opacity:.9;box-shadow:0 0 5px #e7c36d66}
-.mushaf-flip-leaf.drag-next::after,.mushaf-flip-leaf.drag-previous::after{
- content:"";position:absolute;z-index:3;top:0;bottom:0;width:9px;pointer-events:none;
- background:linear-gradient(90deg,#17100a55,#fff5,#17100a18);
-}
+/* Natural stacked paper edges: no controls or visible handles */
+.mushaf-paper-edge-stack{position:absolute;z-index:12;top:9%;bottom:9%;width:5px;pointer-events:none;opacity:.92;background:repeating-linear-gradient(180deg,#f8f0db 0 3px,#c8b995 3px 4px,#fff9e9 4px 6px);filter:drop-shadow(0 1px 2px #0006)}
+.mushaf-paper-edge-stack.edge-right{right:-5px;border-radius:0 3px 3px 0;box-shadow:2px 0 3px #0005}
+.mushaf-paper-edge-stack.edge-left{left:-5px;border-radius:3px 0 0 3px;box-shadow:-2px 0 3px #0005}
+.mushaf-single-page{touch-action:pan-y}
+.mushaf-flip-leaf.drag-next::after,.mushaf-flip-leaf.drag-previous::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:10px;pointer-events:none;background:linear-gradient(90deg,#17100a66,#fff8,#17100a18)}
 .mushaf-flip-leaf.drag-next::after{left:0}
 .mushaf-flip-leaf.drag-previous::after{right:0;transform:scaleX(-1)}
-@media(max-width:520px){
- .mushaf-edge-grip{width:22px;height:86px}
-}
+@media(max-width:520px){.mushaf-paper-edge-stack{width:4px}}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -671,12 +656,8 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
       <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
       <img id="mushafRightImage" alt="صفحة المصحف الشريف" draggable="false">
       <svg id="mushafRightOverlay" class="mushaf-ayah-overlay" viewBox="0 0 740 1150" preserveAspectRatio="none" aria-label="مواضع الآيات"></svg>
-      <button class="mushaf-edge-grip mushaf-edge-next" id="mushafEdgeNext" type="button" data-direction="1" aria-label="اسحب من الحافة اليمنى لقلب الصفحة التالية">
-        <span></span><span></span>
-      </button>
-      <button class="mushaf-edge-grip mushaf-edge-prev" id="mushafEdgePrev" type="button" data-direction="-1" aria-label="اسحب من الحافة اليسرى للعودة للصفحة السابقة">
-        <span></span><span></span>
-      </button>
+      <div class="mushaf-paper-edge-stack edge-right" aria-hidden="true"></div>
+      <div class="mushaf-paper-edge-stack edge-left" aria-hidden="true"></div>
       <div class="mushaf-flip-leaf" id="mushafFlipLeaf" aria-hidden="true">
         <div class="mushaf-flip-face mushaf-flip-front"><img id="mushafFlipFront" alt="" draggable="false"></div>
         <div class="mushaf-flip-face mushaf-flip-back"><img id="mushafFlipBack" alt="" draggable="false"></div>
@@ -1185,15 +1166,15 @@ function setupMushafPageTurn(){
  const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null}};
  page.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  const grip=e.target.closest('.mushaf-edge-grip');
-  if(e.target.closest('button,select')&&!grip)return;
-  if(grip){
+  if(e.target.closest('button,select'))return;
+  const rect=page.getBoundingClientRect(),edgeWidth=Math.max(25,Math.min(38,rect.width*.075));
+  const fromRight=e.clientX>=rect.right-edgeWidth,fromLeft=e.clientX<=rect.left+edgeWidth;
+  if(fromRight||fromLeft){
    if(mushafTurning)return;
-   const direction=Number(grip.dataset.direction)||1;
-   const nextPage=mushafCurrentPage+(direction>0?1:-1);
+   const direction=fromRight?1:-1,nextPage=mushafCurrentPage+(fromRight?1:-1);
    if(nextPage<1||nextPage>604)return;
    clearHold();mushafTurning=true;
-   state={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,hit:null,moved:false,longPressed:false,edgeDirection:direction,direction,nextPage,grip,progress:0,ready:false,cancelled:false,lastClientX:e.clientX};
+   state={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,hit:null,moved:false,longPressed:false,edgeDirection:direction,direction,nextPage,grip:null,progress:0,ready:false,cancelled:false,lastClientX:e.clientX};
    prepareMushafEdgeDrag(state);
    try{page.setPointerCapture(e.pointerId)}catch(err){}
    if(e.cancelable)e.preventDefault();
@@ -1206,8 +1187,7 @@ function setupMushafPageTurn(){
    const ayah=Number(hit.dataset.ayah),hitPage=Number(hit.dataset.page);
    holdTimer=setTimeout(()=>{
     if(!state||state.id!==e.pointerId||state.moved)return;
-    state.longPressed=true;
-    chooseMushafAyah(ayah,hitPage);
+    state.longPressed=true;chooseMushafAyah(ayah,hitPage);
    },1500);
   }
   try{page.setPointerCapture(e.pointerId)}catch(err){}
@@ -1236,9 +1216,6 @@ function setupMushafPageTurn(){
    return;
   }
   if(current.longPressed){if(e.cancelable)e.preventDefault();return}
-  if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.25){
-   flipMushafSpread(dx<0?1:-1);return;
-  }
   if(!current.moved)toggleMushafChrome();
  };
  page.addEventListener('pointerup',finish);
