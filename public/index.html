@@ -295,7 +295,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 <section id="home" class="page active">
 <div class="welcome"><div><div class="eyebrow">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><h2>أهلاً بك في دليل المسلم 🌙</h2><p>اجعل لقلبك نصيباً من الذكر والطمأنينة كل يوم.</p></div><div class="date-chip" id="todayDate">اليوم</div></div>
 <div class="hero"><div class="hero-content"><div class="eyebrow">✦ وَرْدُكَ اليَوْمِيّ</div><h2>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</h2><p>ابدأ يومك بذكر الله، واجعل كل لحظة فرصة لقربٍ أكبر وطمأنينةٍ أعمق.</p><button class="gold-btn" onclick="showPage('adhkar')">ابدأ أذكارك ←</button></div><img class="hero-art" src="https://images.unsplash.com/photo-1769428197781-e2f31a57c910?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="صورة فوتوغرافية لجامع الشيخ زايد الكبير في أبوظبي" loading="eager" decoding="async"><a class="mosque-photo-credit" href="https://unsplash.com/photos/grand-mosque-with-intricate-floral-floor-design-X2W2daDtGtA" target="_blank" rel="noopener noreferrer">جامع الشيخ زايد • تصوير Djordje Stanivukovic / Unsplash</a></div>
-<div class="section-head"><h3>مواقيت الصلاة</h3><span id="prayerCity">القاهرة • مصر</span></div><div class="next-prayer" id="nextPrayerCard"><div><div class="np-label">الصلاة القادمة</div><div class="np-name" id="nextPrayerName">الفجر</div></div><div><div class="np-time" id="nextPrayerTime">--:--</div><div class="np-left" id="nextPrayerLeft">يتم تحميل المواقيت</div></div></div><div class="prayer-strip" id="prayerStrip"><div class="prayer"><b>الفجر</b><strong>--:--</strong></div><div class="prayer"><b>الظهر</b><strong>--:--</strong></div><div class="prayer"><b>العصر</b><strong>--:--</strong></div><div class="prayer"><b>المغرب</b><strong>--:--</strong></div><div class="prayer"><b>العشاء</b><strong>--:--</strong></div></div>
+<div class="section-head"><h3>مواقيت الصلاة</h3><span id="prayerCity">القاهرة • مصر</span></div><div class="next-prayer" id="nextPrayerCard"><div><div class="np-label">الصلاة القادمة</div><div class="np-name" id="nextPrayerName">الفجر</div></div><div><div class="np-time" id="nextPrayerTime">--:--</div><div class="np-left" id="nextPrayerLeft">يتم تحميل المواقيت</div></div></div><div class="prayer-strip" id="prayerStrip"><div class="prayer"><b>الفجر</b><strong>--:--</strong></div><div class="prayer"><b>الظهر</b><strong>--:--</strong></div><div class="prayer"><b>العصر</b><strong>--:--</strong></div><div class="prayer"><b>المغرب</b><strong>--:--</strong></div><div class="prayer"><b>العشاء</b><strong>--:--</strong></div></div><div id="prayerStatus" class="muted" style="font-size:9px;margin-top:5px;line-height:1.7"></div>
 <div class="section-head"><h3>رفيق يومك</h3><span>كل ما تحتاجه في مكان واحد</span></div><div class="grid">
 <button class="tile" onclick="showPage('quran')"><div class="ico">۞</div><b>القرآن الكريم</b><small>تلاوة وتدبر</small></button><button class="tile" onclick="showPage('adhkar')"><div class="ico">🤲</div><b>الأذكار</b><small>صباح ومساء</small></button><button class="tile" onclick="showPage('tasbeeh')"><div class="ico">📿</div><b>المسبحة</b><small>سبّح واذكر</small></button><button class="tile" onclick="showPage('prayer')"><div class="ico">🕌</div><b>الصلاة</b><small>المواقيت والتنبيهات</small></button><button class="tile" onclick="showPage('qibla')"><div class="ico">🧭</div><b>اتجاه القبلة</b><small>اعرف اتجاهك</small></button><button class="tile" onclick="showPage('dua')"><div class="ico">✨</div><b>الأدعية</b><small>أدعية مختارة</small></button><button class="tile" onclick="showPage('calendar')"><div class="ico">🌙</div><b>التقويم الهجري</b><small>التاريخ والمناسبات</small></button><button class="tile" onclick="showPage('settings')"><div class="ico">⚙</div><b>الإعدادات</b><small>خصص تجربتك</small></button>
 </div>
@@ -370,7 +370,106 @@ function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";docume
 function changeTheme(theme){applyTheme(theme);showToast(theme==="light"?"تم تفعيل الوضع الذهبي الفاتح":"تم تفعيل الوضع الذهبي الداكن")}
 function dateInit(){const d=new Date();$('todayDate').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});$('gregDate').textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}
 function init(){applyTheme(localStorage.getItem("dalil_theme")||"dark");$('vibrateToggle').checked=localStorage.getItem('dalil_vibrate')!=='0';dateInit();$('count').textContent=count;$('totalCount').textContent=total;$('zikrSelect').value=currentZikr;surahs.forEach((s,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' - '+s;$('surahSelect').append(o)});renderAdhkar('morning');renderDuas();loadPrayerByCity();}
-async function loadSurah(){const n=Number($('surahSelect').value);$('quranText').innerHTML='<p class="muted" style="text-align:center">جارٍ تحميل السورة...</p>';try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');const j=await r.json();if(j.code!==200)throw Error();$('quranText').innerHTML='<h3 style="text-align:center;color:var(--gold)">'+j.data.name+'</h3>'+j.data.ayahs.map(a=>'<div class="ayah">'+escapeHTML(a.text)+' <span class="ayah-num">۞ '+a.numberInSurah+'</span></div>').join('')}catch(e){$('quranText').innerHTML='<p class="muted" style="text-align:center">تعذر التحميل. تحقق من الإنترنت وحاول مجدداً.</p>'}}
+
+const QURAN_API_BASES=['https://api.alquran.cloud/v1','https://alquran.api.islamic.network/v1','https://alquran.api.alislam.ru/v1'];
+function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran_'+kind+'_'+id);return raw?JSON.parse(raw).data:null}catch(e){return null}}
+function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
+async function fetchQuranJson(path,validator){let lastError=null;for(const base of QURAN_API_BASES){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){lastError=error}finally{clearTimeout(timer)}}throw lastError||new Error('Quran API unavailable')}
+
+let mushafCurrentPage=1,mushafFontScale=1,mushafBusy=false,mushafTouchX=null,mushafTouchY=null;
+function setMushafLoading(message){$('mushafPageContent').innerHTML='<div class="mushaf-loading"><span class="mushaf-spinner"></span><b>'+escapeHTML(message||'جارٍ تحميل الصفحة')+'</b><small>القرآن الكريم — برسم عثماني</small></div>'}
+function renderMushafError(page){$('mushafPageContent').innerHTML='<div class="mushaf-error"><b>لم نتمكن من تحميل الصفحة '+page+'</b><span>تأكد من الاتصال، ثم حاول مرة أخرى. الصفحات المفتوحة سابقًا محفوظة على جهازك.</span><button onclick="loadMushafPage('+page+',0)">إعادة المحاولة</button></div>'}
+function renderMushafData(page,data,offline){
+ const ayahs=data.ayahs||[];
+ if(!ayahs.length){renderMushafError(page);return}
+ const first=ayahs[0],surah=first.surah||{},juz=first.juz||1;
+ $('mushafSurahName').textContent=(surah.name||'القرآن الكريم').replace(/^سورة\s*/,'');
+ $('mushafJuzName').textContent='الجزء '+Number(juz).toLocaleString('ar-EG');
+ $('mushafPrintedPage').textContent=Number(page).toLocaleString('ar-EG');
+ $('mushafPageInput').value=page;
+ let lastSurah=0,body='';
+ for(const ayah of ayahs){
+  const current=ayah.surah||{};
+  if(current.number!==lastSurah){
+   lastSurah=current.number;
+   if(Number(ayah.numberInSurah)===1){
+    body+='<div class="mushaf-surah-title">'+escapeHTML((current.name||'سورة').replace(/^سورة\s*/,'سُورَةُ '))+'</div>';
+   }
+  }
+  body+='<span class="mushaf-verse">'+escapeHTML(String(ayah.text||'').replace(/^\uFEFF/,''))+' <span class="mushaf-verse-mark">'+Number(ayah.numberInSurah).toLocaleString('ar-EG')+'</span> </span>';
+ }
+ $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة — تعمل دون اتصال</div>':'');
+ $('mushafPageContent').style.fontSize='calc(clamp(19px,5vw,28px) * '+mushafFontScale+')';
+ $('mushafHint').textContent=offline?'صفحة محفوظة على الجهاز • اسحب لقلب الصفحة':'اسحب يمينًا أو يسارًا لقلب الصفحة';
+}
+async function fetchMushafPage(page){
+ const cached=readQuranCache('page',page);
+ try{
+  const data=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length>0);
+  writeQuranCache('page',page,data.data);
+  return {data:data.data,offline:false};
+ }catch(error){
+  if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length)return {data:cached,offline:true};
+  throw error;
+ }
+}
+async function loadMushafPage(page,direction){
+ page=Math.max(1,Math.min(604,Number(page)||1));
+ if(mushafBusy)return;
+ mushafBusy=true;
+ const paper=$('mushafPaper');
+ paper.classList.remove('turn-next','turn-prev');
+ if(direction)paper.classList.add(direction>0?'turn-next':'turn-prev');
+ setMushafLoading('جارٍ فتح صفحة المصحف '+page);
+ $('mushafPageInput').value=page;
+ try{
+  const result=await fetchMushafPage(page);
+  mushafCurrentPage=page;
+  renderMushafData(page,result.data,result.offline);
+  if(direction){paper.classList.remove('turn-next','turn-prev');void paper.offsetWidth;paper.classList.add(direction>0?'turn-next':'turn-prev');setTimeout(()=>paper.classList.remove('turn-next','turn-prev'),520)}
+  if(page<604)fetchMushafPage(page+1).catch(()=>{});
+ }catch(error){
+  renderMushafError(page);
+ }finally{mushafBusy=false}
+}
+function openMushafReader(page){
+ const reader=$('mushafReader');
+ if(!reader)return;
+ reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');
+ loadMushafPage(page||1,0);
+}
+function closeMushafReader(){
+ const reader=$('mushafReader');if(!reader)return;
+ reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+}
+function flipMushafPage(direction){if(mushafBusy)return;const next=mushafCurrentPage+(direction<0?-1:1);if(next<1||next>604)return;loadMushafPage(next,direction)}
+function goToMushafPage(value){const page=Math.max(1,Math.min(604,Math.round(Number(value)||1)));loadMushafPage(page,page>=mushafCurrentPage?1:-1)}
+function changeMushafFont(direction){mushafFontScale=Math.max(.8,Math.min(1.45,mushafFontScale+(direction>0?.1:-.1)));$('mushafPageContent').style.fontSize='calc(clamp(19px,5vw,28px) * '+mushafFontScale+')'}
+function scrollMushafPage(direction){const el=$('mushafPageContent');if(el)el.scrollBy({top:direction*el.clientHeight*.65,behavior:'smooth'})}
+(function bindMushafGestures(){
+ const stage=$('mushafStage');if(!stage)return;
+ stage.addEventListener('touchstart',e=>{if(e.touches.length===1){mushafTouchX=e.touches[0].clientX;mushafTouchY=e.touches[0].clientY}},{passive:true});
+ stage.addEventListener('touchend',e=>{if(mushafTouchX===null||mushafTouchY===null)return;const dx=e.changedTouches[0].clientX-mushafTouchX,dy=e.changedTouches[0].clientY-mushafTouchY;mushafTouchX=null;mushafTouchY=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){flipMushafPage(dx<0?1:-1)}},{passive:true});
+})();
+document.addEventListener('keydown',e=>{if(!$('mushafReader')?.classList.contains('open'))return;if(e.key==='Escape'){closeMushafReader();return}if(e.key==='ArrowLeft')flipMushafPage(1);if(e.key==='ArrowRight')flipMushafPage(-1)});
+
+async function loadSurah(){
+ const n=Number($('surahSelect').value);
+ const cached=readQuranCache('surah',n);
+ $('quranText').innerHTML='<p class="muted" style="text-align:center">جارٍ تجهيز السورة...</p>';
+ try{
+  const data=await fetchQuranJson('/surah/'+n+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length);
+  writeQuranCache('surah',n,data.data);
+  renderSurahText(data.data,false);
+ }catch(error){
+  if(cached){renderSurahText(cached,true)}
+  else{$('quranText').innerHTML='<div class="muted" style="text-align:center;line-height:1.9">الاتصال بالإنترنت غير مستقر، ولم نتمكن من تحميل السورة الآن.<br><button class="quran-retry" onclick="loadSurah()">إعادة المحاولة</button></div>'}
+ }
+}
+function renderSurahText(data,offline){
+ const ayahs=data.ayahs||[];
+ $('quranText').innerHTML='<h3 style="text-align:center;color:var(--gold)">'+escapeHTML(data.name||'القرآن الكريم')+'</h3>'+ayahs.map(a=>'<div class="ayah">'+escapeHTML(a.text||'')+' <span class="ayah-num">۞ '+a.numberInSurah+'</span></div>').join('')+(offline?'<div class="mushaf-offline-note">تم عرض نسخة محفوظة على هذا الجهاز</div>':'');
+}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const adhkar={morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],sleep:[['باسمك اللهم أموت وأحيا.',1],['اللهم قني عذابك يوم تبعث عبادك.',3],['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',34]]};
 function renderAdhkar(type){$('adhkarList').innerHTML=adhkar[type].map(a=>'<div class="list-item" style="align-items:flex-start"><div style="flex:1"><b style="font-weight:normal;line-height:2">'+a[0]+'</b><small>عدد التكرار: '+a[1]+'</small></div><button class="soft-btn" onclick="this.textContent=\'تم ✓\';this.disabled=true">تم</button></div>').join('')}
@@ -380,15 +479,61 @@ function resetTasbeeh(){count=0;$('count').textContent=0;localStorage.setItem('d
 function changeZikr(v){currentZikr=v;localStorage.setItem('dalil_zikr',v);count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0)}
 const prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 function cleanTime(t){return t?t.split(' ')[0]:'--:--'}
-async function loadPrayerByCity(){const city=$('cityInput')?.value.trim()||'Cairo';$('prayerCity').textContent=city;try{const r=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Egypt&method=5');const j=await r.json();if(j.code!==200)throw Error();showPrayer(j.data.timings);$('hijriDate').textContent=j.data.date.hijri.day+' '+j.data.date.hijri.month.ar+' '+j.data.date.hijri.year+' هـ'}catch(e){showToast('تعذر جلب المواقيت، تحقق من المدينة والإنترنت')}}
+function savePrayerCache(city,timings){try{localStorage.setItem('dalil_prayer_cache',JSON.stringify({city,timings,saved:Date.now()}))}catch(e){}}
+function readPrayerCache(){try{return JSON.parse(localStorage.getItem('dalil_prayer_cache')||'null')}catch(e){return null}}
+function setPrayerStatus(message){const el=$('prayerStatus');if(el)el.textContent=message||''}
+async function loadPrayerByCity(){
+ const city=$('cityInput')?.value.trim()||'Cairo';
+ $('prayerCity').textContent=city;setPrayerStatus('جارٍ تحديث مواقيت الصلاة...');
+ const cache=readPrayerCache();
+ try{
+  const url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Egypt&method=5';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  let j;
+  try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}finally{clearTimeout(timer)}
+  if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('Invalid prayer response');
+  showPrayer(j.data.timings);savePrayerCache(city,j.data.timings);
+  setPrayerStatus('تم تحديث المواقيت لمدينة '+city);
+  if(j.data.date&&j.data.date.hijri){const h=j.data.date.hijri;$('hijriDate').textContent=h.day+' '+h.month.ar+' '+h.year+' هـ'}
+ }catch(error){
+  if(cache&&cache.timings){showPrayer(cache.timings);setPrayerStatus('نعرض آخر مواقيت محفوظة لـ '+cache.city+' حتى يعود الاتصال')}
+  else{setPrayerStatus('تعذر الاتصال حاليًا. تحقق من الإنترنت واضغط تحديث للمحاولة مرة أخرى.')}
+ }
+}
 function showPrayer(t){const arr=prayerNames.map(([k,n])=>({n,time:cleanTime(t[k])}));$('prayerStrip').innerHTML=arr.map(p=>'<div class="prayer"><b>'+p.n+'</b><strong>'+p.time+'</strong></div>').join('');$('prayerDetails').innerHTML=arr.map(p=>'<div class="list-item"><b>'+p.n+'</b><strong style="color:var(--gold2)">'+p.time+'</strong></div>').join('');updateNextPrayer(arr)}
 function updateNextPrayer(arr){const now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes();let next=null,minutes=0;for(const p of arr){const parts=p.time.split(':').map(Number);if(parts.length!==2||parts.some(Number.isNaN))continue;const at=parts[0]*60+parts[1];if(at>nowMinutes){next=p;minutes=at-nowMinutes;break}}if(!next&&arr.length){next=arr[0];const parts=next.time.split(':').map(Number);minutes=(24-nowMinutes)+(parts[0]*60+parts[1])}if(!next)return;$('nextPrayerName').textContent=next.n;$('nextPrayerTime').textContent=next.time;const hours=Math.floor(minutes/60),mins=minutes%60;$('nextPrayerLeft').textContent=hours?'متبقي '+hours+' س '+mins+' د':'متبقي '+mins+' دقيقة'}
-function getLocationPrayer(){if(!navigator.geolocation){showToast('الموقع غير مدعوم');return}navigator.geolocation.getCurrentPosition(async pos=>{try{const r=await fetch('https://api.aladhan.com/v1/timings?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&method=5');const j=await r.json();showPrayer(j.data.timings);$('prayerCity').textContent='موقعك الحالي';showToast('تم تحديث المواقيت')}catch(e){showToast('تعذر جلب المواقيت')}},()=>showToast('لم يتم السماح بالوصول للموقع'))}
+function getLocationPrayer(){
+ if(!navigator.geolocation){setPrayerStatus('الموقع غير مدعوم في هذا المتصفح');return}
+ setPrayerStatus('جارٍ تحديد موقعك...');
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{
+   const url='https://api.aladhan.com/v1/timings?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&method=5';
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+   let j;try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}finally{clearTimeout(timer)}
+   if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('Invalid timings');
+   showPrayer(j.data.timings);savePrayerCache('موقعك الحالي',j.data.timings);$('prayerCity').textContent='موقعك الحالي';setPrayerStatus('تم تحديث المواقيت حسب موقعك')
+  }catch(e){const cache=readPrayerCache();if(cache&&cache.timings){showPrayer(cache.timings);setPrayerStatus('تعذر تحديث موقعك؛ نعرض آخر مواقيت محفوظة')}else{setPrayerStatus('لم نتمكن من جلب المواقيت الآن. يمكنك المحاولة لاحقًا.')}}
+ },()=>setPrayerStatus('لم يتم السماح بالوصول للموقع. يمكنك اختيار المدينة يدويًا.'))
+}
 function getQibla(){if(!navigator.geolocation){showToast('الموقع غير مدعوم');return}navigator.geolocation.getCurrentPosition(pos=>{const lat=pos.coords.latitude*Math.PI/180,lon=pos.coords.longitude*Math.PI/180,kaLat=21.4225*Math.PI/180,kaLon=39.8262*Math.PI/180,y=Math.sin(kaLon-lon),x=Math.cos(lat)*Math.tan(kaLat)-Math.sin(lat)*Math.cos(kaLon-lon),deg=(Math.atan2(y,x)*180/Math.PI+360)%360;$('needle').style.transform='rotate('+deg+'deg)';$('qiblaStatus').textContent='اتجاه القبلة: '+Math.round(deg)+'° من الشمال'},()=>showToast('اسمح بالوصول للموقع لحساب القبلة'))}
 const duas=[['دعاء الاستفتاح','اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقني من خطاياي كما ينقى الثوب الأبيض من الدنس، اللهم اغسلني من خطاياي بالثلج والماء والبرد.'],['دعاء الهم','اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال.'],['دعاء الوالدين','رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا.'],['دعاء العلم','رَبِّ زِدْنِي عِلْمًا.'],['دعاء التيسير','اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً.'],['دعاء المغفرة','ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين.']];
 function renderDuas(){$('duaList').innerHTML=duas.map(d=>'<div class="panel"><div class="eyebrow">'+d[0]+'</div><p style="font-size:16px;line-height:2">'+d[1]+'</p><button class="soft-btn" onclick="copyText('+JSON.stringify(d[1])+')">نسخ الدعاء</button></div>').join('')}
 async function copyText(t){try{await navigator.clipboard.writeText(t);showToast('تم نسخ الدعاء')}catch(e){showToast('تعذر النسخ على هذا المتصفح')}}
-async function loadHijri(){try{const r=await fetch('https://api.aladhan.com/v1/gToH');const j=await r.json();$('hijriDate').textContent=j.data.day+' '+j.data.month.ar+' '+j.data.year+' هـ'}catch(e){$('hijriDate').textContent='تعذر تحميل التاريخ'}}
+async function loadHijri(){
+ const now=new Date(),dd=String(now.getDate()).padStart(2,'0'),mm=String(now.getMonth()+1).padStart(2,'0'),yyyy=now.getFullYear();
+ const cacheKey='dalil_hijri_cache';
+ try{
+  const url='https://api.aladhan.com/v1/gToH/'+dd+'-'+mm+'-'+yyyy;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  let j;try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}finally{clearTimeout(timer)}
+  const h=j&&j.data&&j.data.hijri;if(!h||!h.month||!h.month.ar)throw new Error('Invalid Hijri date');
+  const formatted=h.day+' '+h.month.ar+' '+h.year+' هـ';$('hijriDate').textContent=formatted;
+  try{localStorage.setItem(cacheKey,JSON.stringify({date:dd+'-'+mm+'-'+yyyy,value:formatted}))}catch(e){}
+ }catch(error){
+  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&cached.date===dd+'-'+mm+'-'+yyyy){$('hijriDate').textContent=cached.value;return}}catch(e){}
+  try{$('hijriDate').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)+' هـ'}catch(e){$('hijriDate').textContent='التاريخ الهجري غير متاح الآن'}
+ }
+}
 function requestNotifications(){if(!('Notification'in window)){showToast('المتصفح لا يدعم التنبيهات');return}Notification.requestPermission().then(p=>showToast(p==='granted'?'تم السماح بالتنبيهات':'لم يتم السماح'))}
 function clearData(){if(confirm('هل أنت متأكد؟ سيتم حذف تقدم المسبحة والإعدادات المحفوظة.')){['dalil_count','dalil_total','dalil_zikr','dalil_vibrate'].forEach(k=>localStorage.removeItem(k));count=0;total=0;$('count').textContent=0;$('totalCount').textContent=0;showToast('تم مسح البيانات المحلية')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else showToast('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية')}
