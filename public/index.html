@@ -605,7 +605,7 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 .mushaf-flip-leaf.drag-previous::after{right:0;transform:scaleX(-1)}
 @media(max-width:520px){.mushaf-paper-edge-stack{width:4px}}
 /* A tidy physical block of adjacent paper sheets around one readable page */
-.mushaf-book-shell{position:relative;flex:none;width:min(calc(96vw - 14px),calc(58vh - 14px));aspect-ratio:740 / 1150;max-height:calc(93svh - 14px);isolation:isolate}
+.mushaf-book-shell{position:relative;flex:none;width:min(calc(100vw - 32px),calc((93svh - 14px)*.643478));aspect-ratio:740 / 1150;height:auto;max-height:calc(93svh - 14px);isolation:isolate}
 .mushaf-book-shell:before,.mushaf-book-shell:after{content:"";position:absolute;top:7px;bottom:7px;width:7px;z-index:0;pointer-events:none;background:repeating-linear-gradient(180deg,#fff9e8 0 2px,#c9b991 2px 3px,#f1e7d0 3px 4px);border-top:1px solid #c7b88f;border-bottom:1px solid #c7b88f}
 .mushaf-book-shell:before{left:-7px;border-left:1px solid #b6a47b;border-radius:3px 0 0 3px;box-shadow:-2px 1px 3px #0004}
 .mushaf-book-shell:after{right:-7px;border-right:1px solid #b6a47b;border-radius:0 3px 3px 0;box-shadow:2px 1px 3px #0004}
@@ -1176,22 +1176,10 @@ function setupMushafPageTurn(){
  page.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   if(e.target.closest('button,select'))return;
-  const rect=page.getBoundingClientRect(),edgeWidth=Math.max(25,Math.min(38,rect.width*.075));
-  const fromRight=e.clientX>=rect.right-edgeWidth,fromLeft=e.clientX<=rect.left+edgeWidth;
-  if(fromRight||fromLeft){
-   if(mushafTurning)return;
-   const direction=fromRight?1:-1,nextPage=mushafCurrentPage+(fromRight?1:-1);
-   if(nextPage<1||nextPage>604)return;
-   clearHold();mushafTurning=true;
-   state={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,hit:null,moved:false,longPressed:false,edgeDirection:direction,direction,nextPage,grip:null,progress:0,ready:false,cancelled:false,lastClientX:e.clientX};
-   prepareMushafEdgeDrag(state);
-   try{page.setPointerCapture(e.pointerId)}catch(err){}
-   if(e.cancelable)e.preventDefault();
-   return;
-  }
+  if(mushafTurning)return;
   clearHold();
   const hit=e.target.closest('.mushaf-ayah-hit');
-  state={id:e.pointerId,x:e.clientX,y:e.clientY,hit:hit||null,moved:false,longPressed:false};
+  state={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,hit:hit||null,moved:false,longPressed:false,edgeDirection:0,direction:0,nextPage:0,grip:null,progress:0,ready:false,cancelled:false,lastClientX:e.clientX};
   if(hit){
    const ayah=Number(hit.dataset.ayah),hitPage=Number(hit.dataset.page);
    holdTimer=setTimeout(()=>{
@@ -1200,27 +1188,35 @@ function setupMushafPageTurn(){
    },1500);
   }
   try{page.setPointerCapture(e.pointerId)}catch(err){}
-  if(e.cancelable)e.preventDefault();
  });
  page.addEventListener('pointermove',e=>{
   if(!state||state.id!==e.pointerId)return;
-  const dx=e.clientX-state.x,dy=e.clientY-state.y;
+  const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
+  if(!state.edgeDirection){
+   if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.12&&!state.longPressed){
+    const direction=dx<0?1:-1,nextPage=mushafCurrentPage+direction;
+    state.moved=true;clearHold();
+    if(nextPage<1||nextPage>604)return;
+    state.edgeDirection=direction;state.direction=direction;state.nextPage=nextPage;
+    mushafTurning=true;
+    prepareMushafEdgeDrag(state);
+   }else if(Math.abs(dx)>11||Math.abs(dy)>11){
+    state.moved=true;clearHold();
+   }
+  }
   if(state.edgeDirection){
-   if(Math.abs(dx)>5||Math.abs(dy)>5)state.moved=true;
    updateMushafEdgeDrag(state,e.clientX);
    if(e.cancelable)e.preventDefault();
-   return;
   }
-  if(Math.abs(dx)>11||Math.abs(dy)>11){state.moved=true;clearHold()}
  });
  const finish=e=>{
   if(!state||state.id!==e.pointerId)return;
-  const current=state,dx=e.clientX-current.x,dy=e.clientY-current.y;
+  const current=state;
   state=null;clearHold();
   try{if(page.hasPointerCapture(e.pointerId))page.releasePointerCapture(e.pointerId)}catch(err){}
   if(current.edgeDirection){
    updateMushafEdgeDrag(current,e.clientX);
-   settleMushafEdgeDrag(current,current.progress>.5);
+   settleMushafEdgeDrag(current,current.progress>.28);
    if(e.cancelable)e.preventDefault();
    return;
   }
