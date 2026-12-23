@@ -460,8 +460,23 @@ function fetchMushafScan(page){
   const tryHost=()=>{
    if(host>=MUSHAF_IMAGE_HOSTS.length){reject(new Error('Mushaf page unavailable'));return}
    const image=new Image();image.decoding='async';
-   image.onload=()=>resolve(image.src);
-   image.onerror=()=>{host++;tryHost()};
+   let settled=false;
+   let attemptTimer;
+   const retry=()=>{
+    if(settled)return;
+    settled=true;
+    clearTimeout(attemptTimer);
+    host++;
+    tryHost();
+   };
+   attemptTimer=setTimeout(retry,4200);
+   image.onload=()=>{
+    if(settled)return;
+    settled=true;
+    clearTimeout(attemptTimer);
+    resolve(image.src);
+   };
+   image.onerror=retry;
    image.src=mushafImageUrl(page,host);
   };
   tryHost();
