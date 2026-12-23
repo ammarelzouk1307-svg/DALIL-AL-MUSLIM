@@ -1222,6 +1222,46 @@ body[data-theme="light"] .mushaf-edge-bookmark.saved{background:linear-gradient(
 .mushaf-edge-bookmark{display:none!important}
 @media(max-width:430px){.mushaf-return-actions{gap:2px}.mushaf-bookmark-icon{width:31px!important;height:35px!important}.mushaf-return-actions .mushaf-return{width:34px!important}}
 /* Avoid a forced full-page reload when a new service worker takes control. */
+
+/* v55 — separate reader controls and show the crescent without a square tile */
+.brand-mark{
+  width:46px!important;height:46px!important;flex:0 0 46px!important;
+  display:grid!important;place-items:center!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+.brand-mark img{
+  display:block!important;width:52px!important;height:52px!important;
+  max-width:none!important;object-fit:contain!important;
+  filter:drop-shadow(0 0 9px #e6c36b55);
+}
+body[data-theme="light"] .brand-mark{background:transparent!important}
+.mushaf-toolbar{
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+}
+.mushaf-return-actions{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-self:end!important;flex:0 0 auto!important;gap:7px!important;
+  min-width:max-content!important;direction:ltr!important;
+}
+.mushaf-return-actions .mushaf-return{
+  position:relative!important;top:auto!important;right:auto!important;
+  bottom:auto!important;left:auto!important;inset:auto!important;
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  margin:0!important;border-radius:13px!important;
+}
+.mushaf-return-actions .mushaf-bookmark-icon{
+  position:relative!important;flex:0 0 36px!important;
+  width:36px!important;height:38px!important;margin:0!important;
+}
+@media(max-width:430px){
+  .mushaf-toolbar{grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px!important}
+  .mushaf-return-actions{gap:5px!important}
+  .mushaf-return-actions .mushaf-return{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .mushaf-return-actions .mushaf-bookmark-icon{width:33px!important;height:36px!important;flex-basis:33px!important}
+}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
