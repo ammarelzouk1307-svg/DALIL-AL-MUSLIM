@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#164c37"/><stop offset=".52" stop-color="#0a3022"/><stop offset="1" stop-color="#04170f"/></linearGradient>
+ <linearGradient id="moon" x1=".12" y1=".08" x2=".82" y2=".95"><stop stop-color="#fff4c8"/><stop offset=".32" stop-color="#f3d77d"/><stop offset=".7" stop-color="#d5a94d"/><stop offset="1" stop-color="#a87529"/></linearGradient>
+ <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#emerald)"/>
+<circle cx="233" cy="254" r="166" fill="#efcb71" opacity=".2" filter="url(#softGlow)"/>
+<circle cx="234" cy="253" r="158" fill="url(#moon)"/>
+<circle cx="311" cy="197" r="147" fill="url(#emerald)"/>
+</svg>
