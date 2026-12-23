@@ -612,7 +612,7 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 <section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel" style="text-align:center"><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><div class="compass"><label>شمال</label><div class="needle" id="needle">➤</div></div><h3 id="qiblaStatus">اضغط لتحديد موقعك</h3><p class="muted" style="font-size:12px;line-height:1.9">اسمح بالوصول للموقع لحساب اتجاه القبلة من مكانك.</p><button class="gold-btn" onclick="getQibla()">تحديد اتجاه القبلة</button></div></section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
-<section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة في موعدها</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
+<section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة، مع بقاء التطبيق مفتوحًا</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
 </main>
 <nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
@@ -1307,7 +1307,7 @@ function schedulePrayerNotifications(timings,city){
  prayerNotificationTimers.forEach(timer=>clearTimeout(timer));prayerNotificationTimers=[];
  if(!timings||!('Notification'in window)||Notification.permission!=='granted')return;
  const now=Date.now(),jobs=[];
- for(let dayOffset=0;dayOffset<=1;dayOffset++){
+ for(let dayOffset=0;dayOffset<=0;dayOffset++){
   const day=new Date();day.setDate(day.getDate()+dayOffset);
   prayerNames.forEach(([key,name])=>{
    const time=cleanTime(timings[key]),parts=time.split(':').map(Number);
@@ -1329,7 +1329,13 @@ function schedulePrayerNotifications(timings,city){
   prayerNotificationTimers.push(timer);
  });
  const midnight=new Date();midnight.setHours(24,0,5,0);
- const refresh=setTimeout(()=>schedulePrayerNotifications(timings,city),Math.max(1000,midnight.getTime()-Date.now()));
+ const refresh=setTimeout(()=>{
+  if(city==='موقعك الحالي')getLocationPrayer();
+  else{
+   const cityInput=$('cityInput');if(cityInput&&city)cityInput.value=city;
+   loadPrayerByCity();
+  }
+ },Math.max(1000,midnight.getTime()-Date.now()));
  prayerNotificationTimers.push(refresh);
 }
 async function requestNotifications(){
@@ -1338,8 +1344,8 @@ async function requestNotifications(){
   let permission=Notification.permission;
   if(permission!=='granted')permission=await Notification.requestPermission();
   if(permission!=='granted'){showToast('لم يتم السماح بالإشعارات');return}
-  await showDalilNotification('دليل المسلم','تم تفعيل الإشعارات التجريبية بنجاح. ستصلك تنبيهات عند دخول أوقات الصلاة.','dalil-test-'+Date.now());
-  showToast('تم إرسال إشعار تجريبي');
+  const testShown=await showDalilNotification('دليل المسلم','تم تفعيل الإشعارات التجريبية بنجاح. ستصلك تنبيهات عند دخول أوقات الصلاة.','dalil-test-'+Date.now());
+  showToast(testShown?'تم إرسال إشعار تجريبي':'تعذر عرض الإشعار التجريبي على هذا المتصفح');
   const cached=readPrayerCache();
   if(cached&&cached.timings){
    if($('prayerCity'))$('prayerCity').textContent=cached.city||'القاهرة';
