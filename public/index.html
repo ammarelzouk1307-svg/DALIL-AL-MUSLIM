@@ -282,6 +282,23 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 .mushaf-paper-footer{min-height:42px;padding-bottom:env(safe-area-inset-bottom)}
 .mushaf-error{padding:25px;font-size:13px}
 @media(min-width:761px){.mushaf-stage{background:#050505}.mushaf-paper{border-radius:4px;border:1px solid #d9bd79}.mushaf-paper-header{padding-top:22px}.mushaf-paper-footer{padding-bottom:0}}
+
+/* Real scanned Madinah Mushaf pages and edge-drag page turning */
+.mushaf-reader{background:#050505!important;padding:0!important;display:block!important}
+.mushaf-reader.open{opacity:1;visibility:visible;pointer-events:auto;transform:none!important}
+.mushaf-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;perspective:1500px;touch-action:pan-y!important;user-select:none;-webkit-user-select:none}
+.mushaf-paper{position:relative!important;display:block!important;flex:none!important;width:min(100vw,61.8dvh)!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:1260/2038!important;overflow:visible!important;border:0!important;border-radius:1px!important;background:transparent!important;box-shadow:0 12px 42px #000b!important;transform-style:preserve-3d;transform-origin:right center;transition:transform .3s cubic-bezier(.2,.75,.25,1),opacity .3s ease}
+.mushaf-paper:before,.mushaf-paper-ornament,.mushaf-paper-header,.mushaf-paper-footer{display:none!important}
+.mushaf-paper.is-dragging{transition:none!important;will-change:transform}
+.mushaf-scan{display:block;width:100%;height:auto;aspect-ratio:1260/2038;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none;opacity:1;transition:opacity .18s ease}
+.mushaf-scan-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px;text-align:center;color:#f4e2b8;background:#050505;font-size:14px;opacity:0;visibility:hidden;transition:opacity .18s ease;pointer-events:none}
+.mushaf-scan-loading.show{opacity:1;visibility:visible}
+.mushaf-scan-loading small{font-size:11px;color:#c7b58e;line-height:1.8}
+.mushaf-return{position:absolute;z-index:8;top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px);width:43px;height:43px;border:1px solid #d5b56b99;border-radius:50%;background:#080808c9;color:#ffe3a0;font-size:27px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 18px #0008;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);cursor:pointer}
+.mushaf-return:active{transform:scale(.92)}
+@media(max-width:420px){.mushaf-paper{width:min(100vw,61.8dvh)!important}}
+@media(prefers-reduced-motion:reduce){.mushaf-paper,.mushaf-scan,.mushaf-scan-loading{transition:none!important}}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -326,14 +343,11 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 </main>
 <nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
+  <button class="mushaf-return" type="button" aria-label="العودة" title="العودة" onclick="closeMushafReader()">&#8594;</button>
   <div class="mushaf-stage" id="mushafStage">
     <article class="mushaf-paper" id="mushafPaper">
-      <div class="mushaf-paper-ornament"></div>
-      <div class="mushaf-paper-header"><span id="mushafSurahName">القرآن الكريم</span><span id="mushafJuzName">الجزء ١</span></div>
-      <div class="mushaf-page-content" id="mushafPageContent">
-        <div class="mushaf-loading"><span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b><small>يتم تجهيز الصفحة الأولى</small></div>
-      </div>
-      <div class="mushaf-paper-footer"><span>۞</span><b id="mushafPrintedPage">١</b><span>۞</span></div>
+      <img class="mushaf-scan" id="mushafScan" alt="صفحة من المصحف الشريف" draggable="false">
+      <div class="mushaf-scan-loading show" id="mushafScanLoading"><b>فتح المصحف الشريف</b><small>جارٍ تحميل صورة الصفحة الأصلية</small></div>
     </article>
   </div>
 </div><div class="toast" id="toast"></div>
@@ -372,58 +386,53 @@ function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
 async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
-let mushafCurrentPage=1,mushafFontScale=1,mushafBusy=false,mushafTouchX=null,mushafTouchY=null,mushafTouchEdge=null,mushafHistoryActive=false;
-function setMushafLoading(message){const paper=$('mushafPaper');if(paper)paper.onclick=null;$('mushafPageContent').innerHTML='<div class="mushaf-loading"><span class="mushaf-spinner"></span><b>'+escapeHTML(message||'جارٍ تحميل الصفحة')+'</b><small>القرآن الكريم — برسم عثماني</small></div>'}
-function renderMushafError(page){$('mushafPageContent').innerHTML='<div class="mushaf-error"><b>تعذر تحميل هذه الصفحة</b><span>تحقق من اتصال الإنترنت، ثم المس الورقة لإعادة المحاولة.</span></div>';$('mushafPaper').onclick=()=>{if(!mushafBusy)loadMushafPage(page,0)}}
-function renderMushafData(page,data,offline){
- const ayahs=data.ayahs||[];
- if(!ayahs.length){renderMushafError(page);return}
- const first=ayahs[0],surah=first.surah||{},juz=first.juz||1;
- $('mushafSurahName').textContent=(surah.name||'القرآن الكريم').replace(/^سورة\s*/,'');
- $('mushafJuzName').textContent='الجزء '+Number(juz).toLocaleString('ar-EG');
- $('mushafPrintedPage').textContent=Number(page).toLocaleString('ar-EG');
- const pageInput=$('mushafPageInput');if(pageInput)pageInput.value=page;
- let lastSurah=0,body='';
- for(const ayah of ayahs){
-  const current=ayah.surah||{};
-  if(current.number!==lastSurah){
-   lastSurah=current.number;
-   if(Number(ayah.numberInSurah)===1){
-    body+='<div class="mushaf-surah-title">'+escapeHTML((current.name||'سورة').replace(/^سورة\s*/,'سُورَةُ '))+'</div>';
-   }
-  }
-  body+='<span class="mushaf-verse">'+escapeHTML(String(ayah.text||'').replace(/^\uFEFF/,''))+' <span class="mushaf-verse-mark">'+Number(ayah.numberInSurah).toLocaleString('ar-EG')+'</span> </span>';
- }
- $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة على جهازك • تفتح بسرعة</div>':'');
- applyMushafFont();
- $('mushafPaper').onclick=null;
+let mushafCurrentPage=1,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null;
+const MUSHAF_IMAGE_HOSTS=[
+ 'https://cdn.jsdelivr.net/gh/akram-seid/quran-hd-images@main/images/',
+ 'https://raw.githubusercontent.com/akram-seid/quran-hd-images/main/images/'
+];
+function mushafImageUrl(page,host=0){return MUSHAF_IMAGE_HOSTS[host]+String(page).padStart(3,'0')+'.jpg'}
+function fetchMushafScan(page){
+ return new Promise((resolve,reject)=>{
+  let host=0;
+  const tryHost=()=>{
+   if(host>=MUSHAF_IMAGE_HOSTS.length){reject(new Error('Mushaf page unavailable'));return}
+   const image=new Image();image.decoding='async';
+   image.onload=()=>resolve(image.src);
+   image.onerror=()=>{host++;tryHost()};
+   image.src=mushafImageUrl(page,host);
+  };
+  tryHost();
+ });
 }
-async function fetchMushafPage(page){
- const cached=readQuranCache('page',page);
- if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length)return {data:cached,offline:true};
- const data=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length>0);
- writeQuranCache('page',page,data.data);
- return {data:data.data,offline:false};
+function preloadMushafPage(page){
+ if(page<1||page>604)return;
+ const image=new Image();image.decoding='async';image.src=mushafImageUrl(page,0);
 }
 async function loadMushafPage(page,direction){
- page=Math.max(1,Math.min(604,Number(page)||1));
- if(mushafBusy)return;
+ page=Math.max(1,Math.min(604,Math.round(Number(page)||1)));
+ if(mushafBusy)return false;
  mushafBusy=true;
- const paper=$('mushafPaper');
- paper.classList.remove('turn-next','turn-prev');
- if(direction)paper.classList.add(direction>0?'turn-next':'turn-prev');
- setMushafLoading('جارٍ فتح صفحة المصحف '+page);
- const pageInput=$('mushafPageInput');if(pageInput)pageInput.value=page;
+ const scan=$('mushafScan'),loading=$('mushafScanLoading');
+ const hadPage=!!(scan&&scan.getAttribute('src'));
+ if(loading&&!hadPage){loading.classList.add('show');loading.innerHTML='<b>فتح المصحف الشريف</b><small>جارٍ تحميل صورة الصفحة الأصلية</small>'}
+ if(scan&&hadPage)scan.style.opacity='.72';
  try{
-  const result=await fetchMushafPage(page);
+  const src=await fetchMushafScan(page);
+  scan.src=src;scan.alt='صفحة '+page.toLocaleString('ar-EG')+' من المصحف الشريف';scan.style.opacity='1';scan.onclick=null;
+  if(loading)loading.classList.remove('show');
   mushafCurrentPage=page;
   try{localStorage.setItem('dalil_mushaf_last_page',String(page))}catch(e){}
-  renderMushafData(page,result.data,result.offline);
-  if(direction){paper.classList.remove('turn-next','turn-prev');void paper.offsetWidth;paper.classList.add(direction>0?'turn-next':'turn-prev');setTimeout(()=>paper.classList.remove('turn-next','turn-prev'),520)}
-  if(page<604)fetchMushafPage(page+1).catch(()=>{});
+  preloadMushafPage(page+1);preloadMushafPage(page-1);
+  return true;
  }catch(error){
-  renderMushafError(page);
- }finally{mushafBusy=false}
+  if(loading){loading.innerHTML='<b>تعذر تحميل الصفحة</b><small>تحقق من الإنترنت ثم المس هنا لإعادة المحاولة</small>';loading.classList.add('show')}
+  if(scan)scan.onclick=()=>loadMushafPage(page,0);
+  return false;
+ }finally{
+  if(scan&&scan.getAttribute('src'))scan.style.opacity='1';
+  mushafBusy=false;
+ }
 }
 function openMushafReader(page){
  const reader=$('mushafReader');if(!reader)return;
@@ -434,36 +443,89 @@ function openMushafReader(page){
 }
 function closeMushafReader(fromPop){
  const reader=$('mushafReader');if(!reader)return;
- const wasOpen=reader.classList.contains('open');reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+ const wasOpen=reader.classList.contains('open');
+ reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+ mushafPointerState=null;mushafTurning=false;
+ const paper=$('mushafPaper');if(paper){paper.classList.remove('is-dragging');paper.style.transform='';paper.style.transformOrigin='';paper.style.transition='';paper.style.opacity=''}
  if(!fromPop&&wasOpen&&mushafHistoryActive){mushafHistoryActive=false;try{history.back()}catch(e){}}
  else mushafHistoryActive=false;
 }
 window.addEventListener('popstate',()=>{if($('mushafReader')?.classList.contains('open'))closeMushafReader(true)});
-function flipMushafPage(direction){if(mushafBusy)return;const next=mushafCurrentPage+(direction<0?-1:1);if(next<1||next>604)return;loadMushafPage(next,direction)}
+function flipMushafPage(direction){
+ if(mushafBusy||mushafTurning)return;
+ const next=mushafCurrentPage+(direction<0?-1:1);
+ if(next<1||next>604)return;
+ loadMushafPage(next,direction);
+}
 function goToMushafPage(value){const page=Math.max(1,Math.min(604,Math.round(Number(value)||1)));loadMushafPage(page,page>=mushafCurrentPage?1:-1)}
-function applyMushafFont(){const el=$('mushafPageContent');if(!el)return;const base=Math.max(19,Math.min(28,window.innerWidth*.05));el.style.fontSize=(base*mushafFontScale)+'px'}
-function changeMushafFont(direction){mushafFontScale=Math.max(.8,Math.min(1.45,mushafFontScale+(direction>0?.1:-.1)));applyMushafFont()}
-function scrollMushafPage(direction){const el=$('mushafPageContent');if(el)el.scrollBy({top:direction*el.clientHeight*.65,behavior:'smooth'})}
+function resetMushafSheet(paper){
+ paper.classList.remove('is-dragging');
+ paper.style.transition='';paper.style.transform='';paper.style.transformOrigin='';paper.style.opacity='';
+}
+function settleMushafSwipe(paper,commit,direction){
+ paper.classList.remove('is-dragging');
+ paper.style.transition='transform .28s cubic-bezier(.2,.75,.25,1),opacity .28s ease';
+ if(commit){
+  paper.style.transformOrigin=direction>0?'right center':'left center';
+  paper.style.transform='perspective(1500px) rotateY('+(direction>0?-178:178)+'deg)';
+  paper.style.opacity='.12';
+  mushafTurning=true;
+  setTimeout(()=>{
+   resetMushafSheet(paper);mushafTurning=false;flipMushafPage(direction);
+  },290);
+ }else{
+  paper.style.transform='perspective(1500px) rotateY(0deg)';
+  paper.style.opacity='1';
+  setTimeout(()=>resetMushafSheet(paper),300);
+ }
+}
 (function bindMushafGestures(){
- const stage=$('mushafStage');if(!stage)return;
- stage.addEventListener('touchstart',e=>{
-  if(e.touches.length!==1)return;
-  const rect=stage.getBoundingClientRect(),x=e.touches[0].clientX;
-  mushafTouchX=x;mushafTouchY=e.touches[0].clientY;
-  const edge=Math.min(115,rect.width*.23);
-  mushafTouchEdge=x>=rect.right-edge?'right':(x<=rect.left+edge?'left':null);
- },{passive:true});
- stage.addEventListener('touchend',e=>{
-  if(mushafTouchX===null||mushafTouchY===null)return;
-  const dx=e.changedTouches[0].clientX-mushafTouchX,dy=e.changedTouches[0].clientY-mushafTouchY,edge=mushafTouchEdge;
-  mushafTouchX=null;mushafTouchY=null;mushafTouchEdge=null;
-  if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.2){
-   if(edge==='right'&&dx<0)flipMushafPage(1);
-   else if(edge==='left'&&dx>0)flipMushafPage(-1);
+ const paper=$('mushafPaper');if(!paper)return;
+ paper.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(mushafBusy||mushafTurning||!$('mushafReader')?.classList.contains('open'))return;
+  const rect=paper.getBoundingClientRect(),edgeWidth=Math.max(44,Math.min(100,rect.width*.18));
+  const edge=e.clientX>=rect.right-edgeWidth?'right':(e.clientX<=rect.left+edgeWidth?'left':null);
+  if(!edge)return;
+  mushafPointerState={id:e.pointerId,startX:e.clientX,startY:e.clientY,edge,rect,progress:0,horizontal:false};
+  try{paper.setPointerCapture(e.pointerId)}catch(error){}
+ });
+ paper.addEventListener('pointermove',e=>{
+  const state=mushafPointerState;if(!state||state.id!==e.pointerId||mushafBusy||mushafTurning)return;
+  const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
+  if(!state.horizontal){
+   if(Math.abs(dx)<7)return;
+   if(Math.abs(dy)>Math.abs(dx)*1.15)return;
+   state.horizontal=true;paper.classList.add('is-dragging');
   }
- },{passive:true});
+  const towardCenter=state.edge==='right'?-dx:dx;
+  state.progress=Math.max(0,Math.min(1,towardCenter/state.rect.width));
+  const degrees=(state.edge==='right'?-1:1)*state.progress*148;
+  paper.style.transformOrigin=state.edge==='right'?'right center':'left center';
+  paper.style.transform='perspective(1500px) rotateY('+degrees+'deg)';
+  paper.style.opacity=String(1-state.progress*.2);
+  if(e.cancelable)e.preventDefault();
+ });
+ const finish=(e,cancelled=false)=>{
+  const state=mushafPointerState;if(!state||state.id!==e.pointerId)return;
+  mushafPointerState=null;
+  try{if(paper.hasPointerCapture(e.pointerId))paper.releasePointerCapture(e.pointerId)}catch(error){}
+  if(!state.horizontal){resetMushafSheet(paper);return}
+  const direction=state.edge==='right'?1:-1;
+  const next=mushafCurrentPage+direction;
+  const crossedHalf=state.progress>=.5;
+  const canTurn=next>=1&&next<=604;
+  settleMushafSwipe(paper,!cancelled&&crossedHalf&&canTurn,direction);
+ };
+ paper.addEventListener('pointerup',e=>finish(e,false));
+ paper.addEventListener('pointercancel',e=>finish(e,true));
 })();
-document.addEventListener('keydown',e=>{if(!$('mushafReader')?.classList.contains('open'))return;if(e.key==='Escape'){closeMushafReader();return}if(e.key==='ArrowLeft')flipMushafPage(1);if(e.key==='ArrowRight')flipMushafPage(-1)});
+document.addEventListener('keydown',e=>{
+ if(!$('mushafReader')?.classList.contains('open'))return;
+ if(e.key==='Escape'){closeMushafReader();return}
+ if(e.key==='ArrowLeft')flipMushafPage(1);
+ if(e.key==='ArrowRight')flipMushafPage(-1);
+});
 
 async function loadSurah(){
  const n=Number($('surahSelect').value);
