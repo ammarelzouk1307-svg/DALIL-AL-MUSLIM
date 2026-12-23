@@ -1196,6 +1196,19 @@ body[data-theme="light"] .panel{background:linear-gradient(145deg,#fffdf7,#f0f6e
 body[data-theme="light"] .list-item{background:#fffdf7!important;border-color:#e7d39c!important}
 body[data-theme="light"] .bottom-nav{background:#fffaf0ed!important;border-color:#d9bd70!important}
 
+
+/* v53 — elegant page-edge bookmark control */
+.mushaf-reader-stage{position:relative!important}
+.mushaf-edge-bookmark{position:absolute;z-index:18;top:calc(88px + env(safe-area-inset-top));right:max(7px,calc((100vw - 560px)/2));display:flex;align-items:center;gap:7px;min-height:43px;padding:6px 11px 6px 9px;border:1px solid #d8b7658a;border-right:3px solid #d8b765;border-radius:13px 7px 7px 13px;background:linear-gradient(145deg,#17291dF2,#0c160fF2);color:#f4dfa0;box-shadow:0 7px 20px #0007,inset 0 1px #fff2;transition:transform .22s,background .22s,border-color .22s;direction:rtl}
+.mushaf-edge-bookmark:active{transform:scale(.95)}
+.mushaf-edge-bookmark .bookmark-ribbon{display:grid;place-items:center;width:27px;height:29px;border-radius:8px;background:#d8b76520;color:#f0d58c;font-size:20px;line-height:1}
+.mushaf-edge-bookmark .bookmark-label{font-size:10px;font-weight:800;white-space:nowrap}
+.mushaf-edge-bookmark.saved{background:linear-gradient(145deg,#d7b45d,#98702a);border-color:#ffe9a3;color:#201707;box-shadow:0 8px 24px #d8b76535,inset 0 1px #fff8}
+.mushaf-edge-bookmark.saved .bookmark-ribbon{background:#fff4c955;color:#241a08}
+.mushaf-book-shell.has-bookmark:after{content:"";position:absolute;z-index:12;top:13px;right:-1px;width:9px;height:68px;border-radius:0 0 0 7px;background:linear-gradient(180deg,#ffe8a0,#bd8b32 70%,#79551b);box-shadow:0 3px 10px #0008;pointer-events:none}
+@media(max-width:430px){.mushaf-edge-bookmark{top:calc(82px + env(safe-area-inset-top));right:5px;min-height:39px;padding:5px 8px 5px 7px;gap:5px}.mushaf-edge-bookmark .bookmark-ribbon{width:24px;height:26px;font-size:18px}.mushaf-edge-bookmark .bookmark-label{font-size:9px}}
+body[data-theme="light"] .mushaf-edge-bookmark{background:linear-gradient(145deg,#fff9e9,#f2dfad);color:#76520d;border-color:#c49a43}
+body[data-theme="light"] .mushaf-edge-bookmark.saved{background:linear-gradient(145deg,#d7b45d,#98702a);color:#201707}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -1259,12 +1272,12 @@ body[data-theme="light"] .bottom-nav{background:#fffaf0ed!important;border-color
     <div class="mushaf-toolbar-actions">
       <button class="mushaf-head-icon" type="button" aria-label="القائمة" onclick="openMushafSurahPicker()">⋮</button>
       <button class="mushaf-head-icon" type="button" aria-label="الفهرس" onclick="openMushafSurahPicker();setMushafPickerTab('surah')">◎</button>
-      <button class="mushaf-head-icon" type="button" aria-label="حفظ علامة مرجعية" onclick="toggleMushafBookmark()">♧</button>
     </div>
     <div class="mushaf-head-title"><b id="mushafCurrentSurah">القرآن الكريم</b><small id="mushafCurrentMeta">صفحة ١ · جزء ١</small></div>
     <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
+    <button class="mushaf-edge-bookmark" id="mushafBookmarkButton" type="button" aria-label="حفظ الصفحة في المرجعيات" aria-pressed="false" onclick="toggleMushafBookmark()"><span class="bookmark-ribbon">⚑</span><span class="bookmark-label">حفظ الصفحة</span></button>
     <div class="mushaf-book-shell" id="mushafBookShell">
     <div class="mushaf-single-page" id="mushafSinglePage">
       <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
@@ -1314,7 +1327,7 @@ body[data-theme="light"] .bottom-nav{background:#fffaf0ed!important;border-color
   <audio id="mushafAudio" preload="none"></audio>
 </div><div class="toast" id="toast"></div>
 <div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><label for="accountPasswordInput">كلمة المرور</label><input id="accountPasswordInput" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p></div></div>
-<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card"><div class="release-top"><span>✨</span><small id="releaseVersion">الإصدار 46</small></div><div class="eyebrow">أخبار دليل المسلم</div><h2 id="releaseTitle">التحديث الجديد وصل!</h2><p>دي أحدث الإضافات في التطبيق:</p><div class="release-news"><div><b>📿 سبحة بخرز واقعي</b><small>خرز أخضر لامع وفواصل ذهبية مع عداد محفوظ.</small></div><div><b>🏆 نقاط الاستماع</b><small>نقطة عند إكمال سماع الآية، مرة واحدة يوميًا لكل آية.</small></div><div><b>👤 حساب شخصي</b><small>حفظ الاسم والتقدم وآخر صفحة على جهازك.</small></div><div><b>🌙 هلال جديد</b><small>شعار هلال ذهبي بدون مربع خلفه.</small></div></div><button class="gold-btn release-close" onclick="closeReleaseNotes()">تمام، ابدأ</button></div></div>
+<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card"><div class="release-top"><span>✨</span><small id="releaseVersion">الإصدار 47</small></div><div class="eyebrow">أخبار دليل المسلم</div><h2 id="releaseTitle">تحديث جديد وصل!</h2><p>أهلًا بك! دي أبرز الإضافات في التحديث الجديد:</p><div class="release-news"><div><b>🔖 مرجعيات المصحف بشكل أجمل</b><small>زر حفظ مستقل على طرف الصفحة، ويتحول لشكل محفوظ عند تفعيله.</small></div><div><b>↩️ إلغاء الحفظ بسهولة</b><small>اضغط عليه مرة ثانية لإزالة الصفحة من المرجعيات، والعلامة تظهر على طرف المصحف.</small></div><div><b>📚 تنظيم المرجعيات</b><small>تقدر ترجع للصفحات المحفوظة من تبويب المرجعيات في الفهرس.</small></div><div><b>✨ تحسينات في تجربة القراءة</b><small>تحديثات بصرية بسيطة مع الحفاظ على طريقة تقليب صفحات المصحف.</small></div></div><button class="gold-btn release-close" onclick="closeReleaseNotes()">تمام، ابدأ</button></div></div>
 <script>
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
@@ -2175,14 +2188,21 @@ function setMushafPickerTab(tab){
  renderMushafSurahList();
 }
 function getMushafBookmarks(){try{return JSON.parse(localStorage.getItem('dalil_mushaf_bookmarks')||'[]')}catch(e){return []}}
+function updateMushafBookmarkUI(){
+ const page=Number(mushafCurrentPage)||1,saved=getMushafBookmarks().includes(page),button=$('mushafBookmarkButton'),shell=$('mushafBookShell');
+ if(button){button.classList.toggle('saved',saved);button.setAttribute('aria-pressed',saved?'true':'false');button.setAttribute('aria-label',saved?'إزالة الصفحة من المرجعيات':'حفظ الصفحة في المرجعيات');const label=button.querySelector('.bookmark-label');if(label)label.textContent=saved?'تم الحفظ':'حفظ الصفحة'}
+ if(shell)shell.classList.toggle('has-bookmark',saved);
+}
 function toggleMushafBookmark(){
  const page=Number(mushafCurrentPage)||1,items=getMushafBookmarks(),at=items.indexOf(page);
  if(at>=0)items.splice(at,1);else items.unshift(page);
  try{localStorage.setItem('dalil_mushaf_bookmarks',JSON.stringify(items.slice(0,100)))}catch(e){}
- showToast(at>=0?'تم حذف العلامة المرجعية':'تم حفظ الصفحة في المرجعيات');
+ updateMushafBookmarkUI();
+ showToast(at>=0?'تمت إزالة الصفحة من المرجعيات':'تم حفظ الصفحة في المرجعيات');
 }
 function toggleMushafReciterMenu(){const select=$('mushafReciterSelect');if(!select)return;select.focus();try{select.click()}catch(e){}}
 function updateMushafHeader(page){
+ updateMushafBookmarkUI();
  const meta=$('mushafCurrentMeta'),title=$('mushafCurrentSurah');if(meta)meta.textContent='صفحة '+Number(page).toLocaleString('ar-EG')+' · جارٍ تحديد الجزء';
  fetchMushafPageVerses(page).then(data=>{const first=data&&data.ayahs&&data.ayahs[0];if(!first)return;if(title)title.textContent=first.surah?.name||'القرآن الكريم';if(meta)meta.textContent='صفحة '+Number(page).toLocaleString('ar-EG')+' · جزء '+Number(first.juz||1).toLocaleString('ar-EG')}).catch(()=>{});
 }
