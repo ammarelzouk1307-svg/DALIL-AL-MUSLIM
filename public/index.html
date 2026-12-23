@@ -374,7 +374,7 @@ function init(){applyTheme(localStorage.getItem("dalil_theme")||"dark");$('vibra
 const QURAN_API_BASES=['https://api.alquran.cloud/v1','https://alquran.api.islamic.network/v1','https://alquran.api.alislam.ru/v1'];
 function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran_'+kind+'_'+id);return raw?JSON.parse(raw).data:null}catch(e){return null}}
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
-async function fetchQuranJson(path,validator){let lastError=null;for(const base of QURAN_API_BASES){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){lastError=error}finally{clearTimeout(timer)}}throw lastError||new Error('Quran API unavailable')}
+async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
 let mushafCurrentPage=1,mushafFontScale=1,mushafBusy=false,mushafTouchX=null,mushafTouchY=null;
 function setMushafLoading(message){$('mushafPageContent').innerHTML='<div class="mushaf-loading"><span class="mushaf-spinner"></span><b>'+escapeHTML(message||'جارٍ تحميل الصفحة')+'</b><small>القرآن الكريم — برسم عثماني</small></div>'}
@@ -398,20 +398,16 @@ function renderMushafData(page,data,offline){
   }
   body+='<span class="mushaf-verse">'+escapeHTML(String(ayah.text||'').replace(/^\uFEFF/,''))+' <span class="mushaf-verse-mark">'+Number(ayah.numberInSurah).toLocaleString('ar-EG')+'</span> </span>';
  }
- $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة — تعمل دون اتصال</div>':'');
+ $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة على جهازك • تفتح بسرعة</div>':'');
  $('mushafPageContent').style.fontSize='calc(clamp(19px,5vw,28px) * '+mushafFontScale+')';
  $('mushafHint').textContent=offline?'صفحة محفوظة على الجهاز • اسحب لقلب الصفحة':'اسحب يمينًا أو يسارًا لقلب الصفحة';
 }
 async function fetchMushafPage(page){
  const cached=readQuranCache('page',page);
- try{
-  const data=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length>0);
-  writeQuranCache('page',page,data.data);
-  return {data:data.data,offline:false};
- }catch(error){
-  if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length)return {data:cached,offline:true};
-  throw error;
- }
+ if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length)return {data:cached,offline:true};
+ const data=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length>0);
+ writeQuranCache('page',page,data.data);
+ return {data:data.data,offline:false};
 }
 async function loadMushafPage(page,direction){
  page=Math.max(1,Math.min(604,Number(page)||1));
@@ -498,7 +494,7 @@ async function loadPrayerByCity(){
   setPrayerStatus('تم تحديث المواقيت لمدينة '+city);
   if(j.data.date&&j.data.date.hijri){const h=j.data.date.hijri;$('hijriDate').textContent=h.day+' '+h.month.ar+' '+h.year+' هـ'}
  }catch(error){
-  if(cache&&cache.timings){showPrayer(cache.timings);setPrayerStatus('نعرض آخر مواقيت محفوظة لـ '+cache.city+' حتى يعود الاتصال')}
+  if(cache&&cache.timings&&cache.city===city){showPrayer(cache.timings);setPrayerStatus('نعرض آخر مواقيت محفوظة لـ '+cache.city+' حتى يعود الاتصال')}
   else{setPrayerStatus('تعذر الاتصال حاليًا. تحقق من الإنترنت واضغط تحديث للمحاولة مرة أخرى.')}
  }
 }
