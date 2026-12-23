@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='46';
+const VERSION='47';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null;
 const $=id=>document.getElementById(id);
 const loadUsers=()=>{try{const a=JSON.parse(localStorage.getItem('dalil_local_users')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
