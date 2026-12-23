@@ -1084,6 +1084,23 @@ body[data-theme="light"] .leaderboard-local-note{background:#f4f8f1;color:#627b6
 @media(prefers-reduced-motion:reduce){
  .tile,.list-item,.leader-row,.release-news>div,.gold-btn,.soft-btn,.quick-action,.nav-btn{transition:none!important}
 }
+
+/* Quran reader chrome inspired by the supplied reference screens */
+.mushaf-toolbar{height:calc(76px + env(safe-area-inset-top))!important;min-height:calc(76px + env(safe-area-inset-top))!important;padding:calc(8px + env(safe-area-inset-top)) 12px 8px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) 42px;gap:12px;align-items:center;justify-content:stretch!important;background:#202020!important;border-bottom:1px solid #ffffff12!important}
+.mushaf-toolbar-actions{display:flex;align-items:center;gap:10px;direction:ltr}.mushaf-head-icon{width:38px;height:42px;border:0;background:transparent;color:#f5f5f5;font-size:29px;display:grid;place-items:center;padding:0}.mushaf-head-title{min-width:0;text-align:right;direction:rtl;display:flex;flex-direction:column;gap:5px}.mushaf-head-title b{font-size:clamp(17px,4.6vw,22px);color:#fff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mushaf-head-title small{font-size:13px;color:#ddd;white-space:nowrap}.mushaf-return{width:40px!important;height:42px!important;border:0!important;background:transparent!important;color:#fff!important;font-size:34px!important;border-radius:0!important}
+.mushaf-reader-stage{padding-top:calc(76px + env(safe-area-inset-top))!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.mushaf-footer{min-height:calc(76px + env(safe-area-inset-bottom))!important;padding:9px 16px calc(9px + env(safe-area-inset-bottom))!important;display:flex!important;justify-content:center!important;gap:12px!important;background:#202020!important;border-top:1px solid #ffffff12!important}
+#mushafReciterSelect{order:2;width:min(62vw,310px)!important;height:48px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#f4f4f4!important;font-size:17px!important;text-align:center!important;appearance:none!important}
+.mushaf-play-toggle{order:3;width:48px!important;height:48px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#f5f5f5!important;font-size:25px!important;box-shadow:none!important}
+.mushaf-audio-expand{order:1;width:42px;height:44px;border:0;background:transparent;color:#f4f4f4;font-size:28px}
+.mushaf-repeat-toggle{display:none!important}
+.mushaf-surah-picker{background:#202020!important;padding:0!important;align-items:stretch!important;justify-content:stretch!important}
+.mushaf-surah-card{width:100%!important;height:100%!important;max-height:100%!important;border:0!important;border-radius:0!important;background:#292929!important;box-shadow:none!important;color:#f5f5f5!important}
+.mushaf-selector-head{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#202020}.mushaf-selector-head b{font-size:25px;color:#fff}.mushaf-selector-head button{border:0;background:transparent;color:#fff;font-size:25px}
+.mushaf-picker-tabs{height:68px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#202020;border-bottom:1px solid #444}.mushaf-picker-tabs button{border:0;border-bottom:5px solid transparent;background:transparent;color:#b59b62;font-size:17px;font-weight:700}.mushaf-picker-tabs button.active{border-bottom-color:#d8ad55;color:#e7c36f}
+.mushaf-surah-search{margin:12px 15px 8px!important;border:1px solid #555!important;border-radius:9px!important;background:#252525!important;height:43px!important}.mushaf-resume-btn{margin:0 15px 8px!important;border-radius:8px!important;background:#383838!important;border:1px solid #555!important;color:#eee!important}
+.mushaf-surah-list{display:block!important;padding:0!important;overflow:auto!important}.mushaf-surah-choice{width:100%;min-height:91px!important;padding:12px 22px!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 30px!important;grid-template-areas:"num name arrow" "num info arrow";gap:0 12px!important;border:0!important;border-radius:0!important;border-bottom:1px solid #3c3c3c!important;background:#2d2d2d!important;color:#fff!important;text-align:right!important}.mushaf-surah-choice:nth-child(even){background:#303030!important}.mushaf-surah-number{grid-area:num;width:34px!important;height:34px!important;border:0!important;border-radius:50%!important;background:#3b3b3b!important;color:#bdbdbd!important;font-size:15px!important}.mushaf-surah-name{grid-area:name;font-size:20px!important;color:#f4f4f4!important}.mushaf-surah-arrow{grid-area:arrow;color:#aaa!important;font-size:25px!important}.mushaf-surah-info{grid-area:info;color:#aaa;font-size:14px;margin-top:5px}.mushaf-surah-section{padding:13px 20px;background:#414141;color:#bdbdbd;font-size:16px;border-bottom:1px solid #555}
+@media(max-width:430px){.mushaf-toolbar{grid-template-columns:auto minmax(0,1fr) 38px;gap:7px;padding-inline:8px!important}.mushaf-toolbar-actions{gap:4px}.mushaf-head-icon{width:34px;font-size:26px}.mushaf-head-title b{font-size:17px}.mushaf-head-title small{font-size:12px}.mushaf-footer{gap:6px!important;padding-inline:10px!important}#mushafReciterSelect{width:min(65vw,270px)!important;font-size:15px!important}.mushaf-surah-choice{min-height:85px!important;padding-inline:16px!important}.mushaf-surah-name{font-size:18px!important}}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -1144,6 +1161,12 @@ body[data-theme="light"] .leaderboard-local-note{background:#f4f8f1;color:#627b6
 <nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
   <header class="mushaf-toolbar" id="mushafToolbar">
+    <div class="mushaf-toolbar-actions">
+      <button class="mushaf-head-icon" type="button" aria-label="القائمة" onclick="openMushafSurahPicker()">⋮</button>
+      <button class="mushaf-head-icon" type="button" aria-label="بحث في السور" onclick="openMushafSurahPicker();setMushafPickerTab('surah')">⌕</button>
+      <button class="mushaf-head-icon" type="button" aria-label="حفظ علامة مرجعية" onclick="toggleMushafBookmark()">♧</button>
+    </div>
+    <div class="mushaf-head-title"><b id="mushafCurrentSurah">القرآن الكريم</b><small id="mushafCurrentMeta">صفحة ١ · جزء ١</small></div>
     <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
@@ -1165,6 +1188,7 @@ body[data-theme="light"] .leaderboard-local-note{background:#f4f8f1;color:#627b6
     </div>
   </main>
   <footer class="mushaf-footer" id="mushafFooter">
+    <button class="mushaf-audio-expand" type="button" aria-label="فتح اختيار القارئ" onclick="toggleMushafReciterMenu()">⌄</button>
     <select id="mushafReciterSelect" aria-label="اختيار القارئ" onchange="changeMushafReciter(this.value)">
       <option value="ar.alafasy">مشاري راشد العفاسي</option>
       <option value="ar.minshawi">محمد صديق المنشاوي</option>
@@ -1180,11 +1204,16 @@ body[data-theme="light"] .leaderboard-local-note{background:#f4f8f1;color:#627b6
   </footer>
   <div class="mushaf-surah-picker" id="mushafSurahPicker" aria-hidden="true">
     <div class="mushaf-surah-card">
-      <div class="mushaf-surah-top"><span class="mushaf-surah-emblem">۞</span><div><small>دليل المسلم</small><h2>اختر السورة</h2><p>ابدأ القراءة من السورة التي تحبها</p></div></div>
-      <label class="mushaf-surah-search"><span>⌕</span><input id="mushafSurahSearch" type="search" placeholder="ابحث عن اسم السورة..." autocomplete="off" oninput="filterMushafSurahs(this.value)"></label>
+      <div class="mushaf-selector-head"><b>قرآن</b><button type="button" onclick="closeMushafSurahPicker()">✕</button></div>
+      <div class="mushaf-picker-tabs" role="tablist">
+        <button class="active" data-picker-tab="surah" onclick="setMushafPickerTab('surah')">سورة</button>
+        <button data-picker-tab="juz" onclick="setMushafPickerTab('juz')">الجزء</button>
+        <button data-picker-tab="bookmarks" onclick="setMushafPickerTab('bookmarks')">المرجعيات</button>
+      </div>
+      <label class="mushaf-surah-search"><span>⌕</span><input id="mushafSurahSearch" type="search" placeholder="بحث عن سورة..." autocomplete="off" oninput="filterMushafSurahs(this.value)"></label>
       <button class="mushaf-resume-btn" type="button" onclick="continueLastMushaf()">↶ متابعة آخر قراءة</button>
       <div class="mushaf-surah-list" id="mushafSurahList"></div>
-      <div class="mushaf-surah-foot">١١٤ سورة • اختر سورة لفتح صفحتها الأولى</div>
+      <div class="mushaf-surah-foot">١١٤ سورة • ٣٠ جزءًا</div>
     </div>
   </div>
   <audio id="mushafAudio" preload="none"></audio>
@@ -1385,6 +1414,7 @@ async function loadMushafSpread(page,animate){
  else if(layer)layer.replaceChildren();
  if(loading)loading.classList.add('hide');
  const pageChip=$('mushafPageChip');if(pageChip)pageChip.textContent='صفحة '+page.toLocaleString('ar-EG');
+ updateMushafHeader(page);
  return true;
 }
 function preloadMushafImageQuiet(page){if(page>=1&&page<=604)fetchMushafImage(page).catch(()=>{})}
@@ -1495,7 +1525,7 @@ function openMushafSurahPicker(){
  const modal=$('mushafSurahPicker');if(!modal)return;
  renderMushafSurahList();
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
- const search=$('mushafSurahSearch');if(search){search.value='';filterMushafSurahs('')}
+ const search=$('mushafSurahSearch');if(search){search.value='';filterMushafSurahs('')}setMushafPickerTab('surah')
 }
 function closeMushafSurahPicker(){
  const modal=$('mushafSurahPicker');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
@@ -1503,24 +1533,25 @@ function closeMushafSurahPicker(){
 function renderMushafSurahList(){
  const list=$('mushafSurahList');if(!list)return;
  list.replaceChildren();list.classList.remove('loading');
- [...surahs].map((name,index)=>({name,index})).reverse().forEach(({name,index})=>{
-  const button=document.createElement('button');
-  button.type='button';button.className='mushaf-surah-choice';
-  button.dataset.search=(name+' '+(index+1)).toLowerCase();
-  const num=document.createElement('span');num.className='mushaf-surah-number';num.textContent=String(index+1).padStart(3,'0');
-  const label=document.createElement('span');label.className='mushaf-surah-name';label.textContent=name;
-  const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='‹';
-  button.append(num,label,arrow);
-  button.addEventListener('click',()=>chooseMushafSurah(index+1));
-  list.append(button);
+ if(mushafPickerTab==='juz'){
+  const starts=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+  starts.forEach((page,index)=>{const b=document.createElement('button');b.type='button';b.className='mushaf-surah-choice';b.dataset.search=('الجزء '+(index+1)).toLowerCase();const n=document.createElement('span');n.className='mushaf-surah-number';n.textContent=String(index+1).toLocaleString('ar-EG');const name=document.createElement('span');name.className='mushaf-surah-name';name.textContent='الجزء '+(index+1).toLocaleString('ar-EG');const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent='صفحة '+page.toLocaleString('ar-EG');const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';b.append(n,name,info,arrow);b.onclick=()=>{closeMushafSurahPicker();loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(false)})};list.append(b)});return;
+ }
+ if(mushafPickerTab==='bookmarks'){
+  const marks=getMushafBookmarks();if(!marks.length){const empty=document.createElement('div');empty.className='mushaf-surah-section';empty.textContent='لا توجد صفحات محفوظة حتى الآن';list.append(empty);return}
+  marks.forEach((page,index)=>{const b=document.createElement('button');b.type='button';b.className='mushaf-surah-choice';b.dataset.search=('صفحة '+page).toLowerCase();const n=document.createElement('span');n.className='mushaf-surah-number';n.textContent=(index+1).toLocaleString('ar-EG');const name=document.createElement('span');name.className='mushaf-surah-name';name.textContent='صفحة '+page.toLocaleString('ar-EG');const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent='علامة مرجعية محفوظة';const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';b.append(n,name,info,arrow);b.onclick=()=>{closeMushafSurahPicker();loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(false)})};list.append(b)});return;
+ }
+ const sections=[{name:'الجزء ١',from:0,to:1},{name:'الجزء ٢',from:1,to:2},{name:'الجزء ٣',from:2,to:3},{name:'الجزء ٤',from:3,to:4},{name:'الجزء ٥',from:4,to:5},{name:'الجزء ٦',from:5,to:6},{name:'الجزء ٧',from:6,to:7},{name:'الجزء ٨',from:7,to:8},{name:'الجزء ٩',from:8,to:9},{name:'الجزء ١٠',from:9,to:10},{name:'باقي السور',from:10,to:114}];
+ [...surahs].forEach((name,index)=>{
+  if(index===0||[2,4,6,8,10,12,14,16,18,20].includes(index)){const heading=document.createElement('div');heading.className='mushaf-surah-section';heading.textContent=index===0?'الجزء ١':index===2?'الجزء ٣':index===4?'الجزء ٥':index===6?'الجزء ٧':index===8?'الجزء ٩':index===10?'الجزء ١١':'السور';list.append(heading)}
+  const button=document.createElement('button');button.type='button';button.className='mushaf-surah-choice';button.dataset.search=(name+' '+(index+1)).toLowerCase();
+  const num=document.createElement('span');num.className='mushaf-surah-number';num.textContent=(index+1).toLocaleString('ar-EG');
+  const label=document.createElement('span');label.className='mushaf-surah-name';label.textContent='سورة '+name;
+  const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent=(index===0||index===5||index===6?'مكية':'مدنية')+' · '+(index===0?'٧':index===1?'٢٨٦':index===2?'٢٠٠':index===3?'١٧٦':'عدد الآيات')+' آية';
+  const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';button.append(num,label,info,arrow);button.addEventListener('click',()=>chooseMushafSurah(index+1));list.append(button);
  });
 }
-function filterMushafSurahs(value){
- const query=String(value||'').trim().toLowerCase();
- document.querySelectorAll('.mushaf-surah-choice').forEach(button=>{
-  button.hidden=!!query&&!button.dataset.search.includes(query);
- });
-}
+function filterMushafSurahs(value){const query=String(value||'').trim().toLowerCase();document.querySelectorAll('.mushaf-surah-choice').forEach(button=>{button.hidden=!!query&&!button.dataset.search.includes(query)});document.querySelectorAll('.mushaf-surah-section').forEach(h=>{let next=h.nextElementSibling,show=false;while(next&&!next.classList.contains('mushaf-surah-section')){if(next.classList.contains('mushaf-surah-choice')&&!next.hidden)show=true;next=next.nextElementSibling}h.hidden=!!query&&!show})}
 async function chooseMushafSurah(number){
  number=Number(number);if(number<1||number>114)return;
  const list=$('mushafSurahList');
@@ -2041,7 +2072,27 @@ startPremiumSplash();
 setTimeout(finishPremiumSplash,1500);
 if('serviceWorker'in navigator){let hadController=!!navigator.serviceWorker.controller,refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{}))}
 </script>
-<script src="./account.js"></script>
+<script src="./account.js">
+let mushafPickerTab='surah';
+function setMushafPickerTab(tab){
+ mushafPickerTab=tab;
+ document.querySelectorAll('.mushaf-picker-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.pickerTab===tab));
+ const search=$('mushafSurahSearch');if(search){search.value='';search.placeholder=tab==='surah'?'بحث عن سورة...':tab==='juz'?'بحث عن الجزء...':'بحث في المرجعيات...'}
+ renderMushafSurahList();
+}
+function getMushafBookmarks(){try{return JSON.parse(localStorage.getItem('dalil_mushaf_bookmarks')||'[]')}catch(e){return []}}
+function toggleMushafBookmark(){
+ const page=Number(mushafCurrentPage)||1,items=getMushafBookmarks(),at=items.indexOf(page);
+ if(at>=0)items.splice(at,1);else items.unshift(page);
+ try{localStorage.setItem('dalil_mushaf_bookmarks',JSON.stringify(items.slice(0,100)))}catch(e){}
+ showToast(at>=0?'تم حذف العلامة المرجعية':'تم حفظ الصفحة في المرجعيات');
+}
+function toggleMushafReciterMenu(){const select=$('mushafReciterSelect');if(!select)return;select.focus();try{select.click()}catch(e){}}
+function updateMushafHeader(page){
+ const meta=$('mushafCurrentMeta'),title=$('mushafCurrentSurah');if(meta)meta.textContent='صفحة '+Number(page).toLocaleString('ar-EG')+' · جارٍ تحديد الجزء';
+ fetchMushafPageVerses(page).then(data=>{const first=data&&data.ayahs&&data.ayahs[0];if(!first)return;if(title)title.textContent=first.surah?.name||'القرآن الكريم';if(meta)meta.textContent='صفحة '+Number(page).toLocaleString('ar-EG')+' · جزء '+Number(first.juz||1).toLocaleString('ar-EG')}).catch(()=>{});
+}
+</script>
 <!-- Refresh production deployment: gold theme and appearance selector -->
 <!-- Fresh Pages deployment trigger after build settings save -->
 </body>
