@@ -1209,6 +1209,19 @@ body[data-theme="light"] .bottom-nav{background:#fffaf0ed!important;border-color
 @media(max-width:430px){.mushaf-edge-bookmark{top:calc(82px + env(safe-area-inset-top));right:5px;min-height:39px;padding:5px 8px 5px 7px;gap:5px}.mushaf-edge-bookmark .bookmark-ribbon{width:24px;height:26px;font-size:18px}.mushaf-edge-bookmark .bookmark-label{font-size:9px}}
 body[data-theme="light"] .mushaf-edge-bookmark{background:linear-gradient(145deg,#fff9e9,#f2dfad);color:#76520d;border-color:#c49a43}
 body[data-theme="light"] .mushaf-edge-bookmark.saved{background:linear-gradient(145deg,#d7b45d,#98702a);color:#201707}
+
+/* v54 — compact bookmark beside reader back control */
+.mushaf-return-actions{display:flex;align-items:center;gap:4px;justify-self:end;direction:ltr}
+.mushaf-return-actions .mushaf-return{flex:none}
+.mushaf-bookmark-icon{width:34px!important;height:37px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #d8b76544!important;border-radius:11px!important;background:#ffffff08!important;color:#d8b765!important;transition:background .2s,color .2s,transform .2s!important}
+.mushaf-bookmark-icon svg{width:19px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mushaf-bookmark-icon:active{transform:scale(.92)}
+.mushaf-bookmark-icon.saved{color:#ff5555!important;border-color:#ff555588!important;background:#ff33331a!important;box-shadow:0 0 13px #ff333322}
+.mushaf-bookmark-icon.saved svg{fill:#ff45452b;stroke:#ff5555}
+.mushaf-book-shell.has-bookmark:after{content:"";position:absolute;z-index:12;top:12px;right:-1px;width:5px;height:46px;border-radius:0 0 0 5px;background:linear-gradient(180deg,#ff7777,#e32636 75%,#9f1423);box-shadow:0 2px 8px #e3263655;pointer-events:none}
+.mushaf-edge-bookmark{display:none!important}
+@media(max-width:430px){.mushaf-return-actions{gap:2px}.mushaf-bookmark-icon{width:31px!important;height:35px!important}.mushaf-return-actions .mushaf-return{width:34px!important}}
+/* Avoid a forced full-page reload when a new service worker takes control. */
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -1274,10 +1287,12 @@ body[data-theme="light"] .mushaf-edge-bookmark.saved{background:linear-gradient(
       <button class="mushaf-head-icon" type="button" aria-label="الفهرس" onclick="openMushafSurahPicker();setMushafPickerTab('surah')">◎</button>
     </div>
     <div class="mushaf-head-title"><b id="mushafCurrentSurah">القرآن الكريم</b><small id="mushafCurrentMeta">صفحة ١ · جزء ١</small></div>
-    <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
+    <div class="mushaf-return-actions">
+      <button class="mushaf-bookmark-icon" id="mushafBookmarkButton" type="button" aria-label="حفظ الصفحة في المرجعيات" title="حفظ الصفحة" aria-pressed="false" onclick="toggleMushafBookmark()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4L12 16.1l-6.5 4.1V4.8a1 1 0 0 1 1-1Z"/></svg></button>
+      <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
+    </div>
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
-    <button class="mushaf-edge-bookmark" id="mushafBookmarkButton" type="button" aria-label="حفظ الصفحة في المرجعيات" aria-pressed="false" onclick="toggleMushafBookmark()"><span class="bookmark-ribbon">⚑</span><span class="bookmark-label">حفظ الصفحة</span></button>
     <div class="mushaf-book-shell" id="mushafBookShell">
     <div class="mushaf-single-page" id="mushafSinglePage">
       <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
@@ -2176,7 +2191,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 try{init()}catch(startError){console.error('App initialization error:',startError)}
 startPremiumSplash();
 setTimeout(finishPremiumSplash,1500);
-if('serviceWorker'in navigator){let hadController=!!navigator.serviceWorker.controller,refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{}))}
+if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 <script src="./account.js"></script>
 <script>
@@ -2190,7 +2205,7 @@ function setMushafPickerTab(tab){
 function getMushafBookmarks(){try{return JSON.parse(localStorage.getItem('dalil_mushaf_bookmarks')||'[]')}catch(e){return []}}
 function updateMushafBookmarkUI(){
  const page=Number(mushafCurrentPage)||1,saved=getMushafBookmarks().includes(page),button=$('mushafBookmarkButton'),shell=$('mushafBookShell');
- if(button){button.classList.toggle('saved',saved);button.setAttribute('aria-pressed',saved?'true':'false');button.setAttribute('aria-label',saved?'إزالة الصفحة من المرجعيات':'حفظ الصفحة في المرجعيات');const label=button.querySelector('.bookmark-label');if(label)label.textContent=saved?'تم الحفظ':'حفظ الصفحة'}
+ if(button){button.classList.toggle('saved',saved);button.setAttribute('aria-pressed',saved?'true':'false');button.setAttribute('aria-label',saved?'إزالة الصفحة من المرجعيات':'حفظ الصفحة في المرجعيات');button.title=saved?'إزالة من المرجعيات':'حفظ الصفحة'}
  if(shell)shell.classList.toggle('has-bookmark',saved);
 }
 function toggleMushafBookmark(){
