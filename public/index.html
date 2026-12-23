@@ -929,7 +929,7 @@ async function flipMushafSpread(direction){
   const currentSrc=image.currentSrc||image.src;
   if(!currentSrc)throw new Error('صفحة المصحف الحالية غير جاهزة');
   under.src=nextSrc;front.src=currentSrc;back.src=nextSrc;
-  leaf.className='mushaf-flip-leaf '+(direction>0?'turn-next':'turn-previous');
+  leaf.className='mushaf-flip-leaf '+(direction>0?'turn-previous':'turn-next');
   page.classList.add('is-turning');
   void leaf.offsetWidth;
   leaf.classList.add('active');
