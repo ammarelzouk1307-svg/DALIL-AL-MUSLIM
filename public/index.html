@@ -594,6 +594,31 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 @keyframes mushafTurnBackward{0%{transform:rotateY(0deg);filter:drop-shadow(0 0 0 #0000)}45%{filter:drop-shadow(12px 7px 12px #0007)}100%{transform:rotateY(180deg);filter:drop-shadow(2px 2px 4px #0003)}}
 @media(prefers-reduced-motion:reduce){.mushaf-flip-leaf.turn-next,.mushaf-flip-leaf.turn-previous{animation-duration:.2s}}
 
+
+/* Side-edge page grip: drag from the edge; below half it springs back, beyond half it turns */
+.mushaf-single-page{perspective:1500px}
+.mushaf-edge-grip{
+ position:absolute;z-index:24;top:50%;width:19px;height:78px;padding:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ border:1px solid var(--mushaf-frame,#c9a65b);
+ background:linear-gradient(180deg,#251c0ddd,#080706f2);
+ box-shadow:0 3px 13px #0008,inset 0 0 8px #f3d58a18;
+ touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+ transition:opacity .2s,background .2s;
+}
+.mushaf-edge-grip:active{cursor:grabbing}
+.mushaf-edge-next{right:0;transform:translateY(-50%);border-right:0;border-radius:13px 0 0 13px}
+.mushaf-edge-prev{left:0;transform:translateY(-50%);border-left:0;border-radius:0 13px 13px 0}
+.mushaf-edge-grip span{display:block;width:7px;height:2px;border-radius:4px;background:var(--mushaf-accent,#f0d58b);opacity:.9;box-shadow:0 0 5px #e7c36d66}
+.mushaf-flip-leaf.drag-next::after,.mushaf-flip-leaf.drag-previous::after{
+ content:"";position:absolute;z-index:3;top:0;bottom:0;width:9px;pointer-events:none;
+ background:linear-gradient(90deg,#17100a55,#fff5,#17100a18);
+}
+.mushaf-flip-leaf.drag-next::after{left:0}
+.mushaf-flip-leaf.drag-previous::after{right:0;transform:scaleX(-1)}
+@media(max-width:520px){
+ .mushaf-edge-grip{width:22px;height:86px}
+}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -646,6 +671,12 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
       <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
       <img id="mushafRightImage" alt="صفحة المصحف الشريف" draggable="false">
       <svg id="mushafRightOverlay" class="mushaf-ayah-overlay" viewBox="0 0 740 1150" preserveAspectRatio="none" aria-label="مواضع الآيات"></svg>
+      <button class="mushaf-edge-grip mushaf-edge-next" id="mushafEdgeNext" type="button" data-direction="1" aria-label="اسحب من الحافة اليمنى لقلب الصفحة التالية">
+        <span></span><span></span>
+      </button>
+      <button class="mushaf-edge-grip mushaf-edge-prev" id="mushafEdgePrev" type="button" data-direction="-1" aria-label="اسحب من الحافة اليسرى للعودة للصفحة السابقة">
+        <span></span><span></span>
+      </button>
       <div class="mushaf-flip-leaf" id="mushafFlipLeaf" aria-hidden="true">
         <div class="mushaf-flip-face mushaf-flip-front"><img id="mushafFlipFront" alt="" draggable="false"></div>
         <div class="mushaf-flip-face mushaf-flip-back"><img id="mushafFlipBack" alt="" draggable="false"></div>
@@ -1070,6 +1101,82 @@ function setMushafAyahHighlight(number,state){
   hit.classList.toggle('playing',selected&&state==='playing');
  });
 }
+function updateMushafEdgeDrag(drag,clientX){
+ const page=$('mushafSinglePage'),leaf=$('mushafFlipLeaf');
+ if(!page||!leaf)return;
+ drag.lastClientX=clientX;
+ const dx=clientX-drag.startX;
+ const distance=drag.direction>0?Math.max(0,-dx):Math.max(0,dx);
+ drag.progress=Math.max(0,Math.min(1,distance/Math.max(1,page.clientWidth)));
+ if(!drag.ready||drag.progress<.006)return;
+ page.classList.add('is-turning');
+ leaf.className='mushaf-flip-leaf active '+(drag.direction>0?'drag-next':'drag-previous');
+ leaf.style.animation='none';
+ leaf.style.transition='none';
+ leaf.style.transformOrigin=drag.direction>0?'left center':'right center';
+ const angle=drag.direction>0?-drag.progress*176:drag.progress*176;
+ leaf.style.transform='rotateY('+angle+'deg)';
+ const shade=.12+drag.progress*.35;
+ leaf.style.filter='drop-shadow('+(drag.direction>0?'-':'')+(4+drag.progress*12)+'px 3px 11px rgba(0,0,0,'+shade+') )';
+ if(drag.grip)drag.grip.style.transform='translateY(-50%) translateX('+(drag.direction>0?-1:1)*(4+drag.progress*10)+'px)';
+}
+function prepareMushafEdgeDrag(drag){
+ if(drag.preparePromise)return drag.preparePromise;
+ drag.preparePromise=(async()=>{
+  const nextSrc=await fetchMushafImage(drag.nextPage);
+  if(drag.cancelled)return false;
+  const page=$('mushafSinglePage'),image=$('mushafRightImage'),under=$('mushafUnderImage'),leaf=$('mushafFlipLeaf'),front=$('mushafFlipFront'),back=$('mushafFlipBack');
+  const currentSrc=image&&(image.currentSrc||image.src);
+  if(!page||!currentSrc||!under||!leaf||!front||!back)throw new Error('صفحة المصحف غير جاهزة للقلب');
+  under.src=nextSrc;front.src=currentSrc;back.src=nextSrc;
+  drag.ready=true;
+  updateMushafEdgeDrag(drag,drag.lastClientX);
+  return true;
+ })();
+ drag.preparePromise.catch(()=>false);
+ return drag.preparePromise;
+}
+function waitMushafTurnTransition(leaf,duration){
+ return new Promise(resolve=>{
+  let done=false;
+  const finish=()=>{if(done)return;done=true;leaf.removeEventListener('transitionend',onEnd);clearTimeout(timer);resolve()};
+  const onEnd=e=>{if(e.target===leaf&&e.propertyName==='transform')finish()};
+  const timer=setTimeout(finish,duration+100);
+  leaf.addEventListener('transitionend',onEnd);
+ });
+}
+async function settleMushafEdgeDrag(drag,commit){
+ const page=$('mushafSinglePage'),leaf=$('mushafFlipLeaf');
+ const under=$('mushafUnderImage'),front=$('mushafFlipFront'),back=$('mushafFlipBack');
+ try{
+  if(commit){
+   if(mushafAutoChain)stopMushafRecitation();
+   const ready=await prepareMushafEdgeDrag(drag);
+   if(!ready)throw new Error('تعذر تجهيز الصفحة التالية');
+   leaf.style.transition='transform .46s cubic-bezier(.22,.72,.18,1)';
+   leaf.style.transformOrigin=drag.direction>0?'left center':'right center';
+   leaf.style.transform='rotateY('+(drag.direction>0?-180:180)+'deg)';
+   await waitMushafTurnTransition(leaf,460);
+   await loadMushafSpread(drag.nextPage,false);
+  }else if(drag.ready&&drag.progress>.006){
+   leaf.style.transition='transform .32s cubic-bezier(.2,.8,.2,1)';
+   leaf.style.transform='rotateY(0deg)';
+   await waitMushafTurnTransition(leaf,320);
+  }else{
+   drag.cancelled=true;
+  }
+ }catch(error){
+  if(typeof showToast==='function')showToast('تعذر قلب الصفحة، حاول مرة أخرى');
+ }finally{
+  if(page)page.classList.remove('is-turning');
+  if(leaf){leaf.className='mushaf-flip-leaf';leaf.style.removeProperty('transform');leaf.style.removeProperty('transition');leaf.style.removeProperty('transform-origin');leaf.style.removeProperty('animation');leaf.style.removeProperty('filter')}
+  if(under)under.removeAttribute('src');
+  if(front)front.removeAttribute('src');
+  if(back)back.removeAttribute('src');
+  if(drag.grip)drag.grip.style.removeProperty('transform');
+  mushafTurning=false;
+ }
+}
 function setupMushafPageTurn(){
  const page=$('mushafSinglePage');
  if(!page||page.dataset.interactionsReady==='1')return;
@@ -1078,7 +1185,20 @@ function setupMushafPageTurn(){
  const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null}};
  page.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  if(e.target.closest('button,select'))return;
+  const grip=e.target.closest('.mushaf-edge-grip');
+  if(e.target.closest('button,select')&&!grip)return;
+  if(grip){
+   if(mushafTurning)return;
+   const direction=Number(grip.dataset.direction)||1;
+   const nextPage=mushafCurrentPage+(direction>0?1:-1);
+   if(nextPage<1||nextPage>604)return;
+   clearHold();mushafTurning=true;
+   state={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,hit:null,moved:false,longPressed:false,edgeDirection:direction,direction,nextPage,grip,progress:0,ready:false,cancelled:false,lastClientX:e.clientX};
+   prepareMushafEdgeDrag(state);
+   try{page.setPointerCapture(e.pointerId)}catch(err){}
+   if(e.cancelable)e.preventDefault();
+   return;
+  }
   clearHold();
   const hit=e.target.closest('.mushaf-ayah-hit');
   state={id:e.pointerId,x:e.clientX,y:e.clientY,hit:hit||null,moved:false,longPressed:false};
@@ -1096,6 +1216,12 @@ function setupMushafPageTurn(){
  page.addEventListener('pointermove',e=>{
   if(!state||state.id!==e.pointerId)return;
   const dx=e.clientX-state.x,dy=e.clientY-state.y;
+  if(state.edgeDirection){
+   if(Math.abs(dx)>5||Math.abs(dy)>5)state.moved=true;
+   updateMushafEdgeDrag(state,e.clientX);
+   if(e.cancelable)e.preventDefault();
+   return;
+  }
   if(Math.abs(dx)>11||Math.abs(dy)>11){state.moved=true;clearHold()}
  });
  const finish=e=>{
@@ -1103,6 +1229,12 @@ function setupMushafPageTurn(){
   const current=state,dx=e.clientX-current.x,dy=e.clientY-current.y;
   state=null;clearHold();
   try{if(page.hasPointerCapture(e.pointerId))page.releasePointerCapture(e.pointerId)}catch(err){}
+  if(current.edgeDirection){
+   updateMushafEdgeDrag(current,e.clientX);
+   settleMushafEdgeDrag(current,current.progress>.5);
+   if(e.cancelable)e.preventDefault();
+   return;
+  }
   if(current.longPressed){if(e.cancelable)e.preventDefault();return}
   if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.25){
    flipMushafSpread(dx<0?1:-1);return;
@@ -1110,7 +1242,13 @@ function setupMushafPageTurn(){
   if(!current.moved)toggleMushafChrome();
  };
  page.addEventListener('pointerup',finish);
- page.addEventListener('pointercancel',e=>{if(state&&state.id===e.pointerId){state=null;clearHold()}});
+ page.addEventListener('pointercancel',e=>{
+  if(state&&state.id===e.pointerId){
+   const current=state;state=null;clearHold();
+   try{if(page.hasPointerCapture(e.pointerId))page.releasePointerCapture(e.pointerId)}catch(err){}
+   if(current.edgeDirection)settleMushafEdgeDrag(current,false);
+  }
+ });
  page.addEventListener('contextmenu',e=>e.preventDefault());
 }
 function chooseMushafAyah(number,page){
