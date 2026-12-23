@@ -1544,7 +1544,7 @@ const adhkar={morning:[['أصبحنا وأصبح الملك لله، والحم�
 function renderAdhkar(type){$('adhkarList').innerHTML=adhkar[type].map(a=>'<div class="list-item" style="align-items:flex-start"><div style="flex:1"><b style="font-weight:normal;line-height:2">'+a[0]+'</b><small>عدد التكرار: '+a[1]+'</small></div><button class="soft-btn" onclick="this.textContent=\'تم ✓\';this.disabled=true">تم</button></div>').join('')}
 function saveVibration(enabled){localStorage.setItem('dalil_vibrate',enabled?'1':'0')}
 function incrementTasbeeh(){count++;total++;$('count').textContent=count;$('totalCount').textContent=total;localStorage.setItem('dalil_count',count);localStorage.setItem('dalil_total',total);if($('vibrateToggle').checked&&navigator.vibrate)navigator.vibrate(15);if(count%33===0)showToast('أحسنت! تقبّل الله ذكرك 🤍')}
-function resetTasbeeh(){count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0);showToast('تم تصفير العداد')}
+function resetTasbeeh(){if(!confirm('هل أنت متأكد من تصفير عداد المسبحة؟ لن يتم حذف إجمالي التسبيحات.'))return;count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0);showToast('تم تصفير العداد')}
 function changeZikr(v){currentZikr=v;localStorage.setItem('dalil_zikr',v);count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0)}
 const prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 function cleanTime(t){return t?t.split(' ')[0]:'--:--'}
