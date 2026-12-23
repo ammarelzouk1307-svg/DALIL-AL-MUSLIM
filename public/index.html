@@ -582,8 +582,8 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 .mushaf-flip-face{position:absolute;inset:0;overflow:hidden;background:#f7f0df;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mushaf-flip-face img{display:block;width:100%;height:100%;object-fit:fill}
 .mushaf-flip-back{transform:rotateY(180deg)}
-.mushaf-flip-leaf.turn-next{transform-origin:left center;animation:mushafTurnForward .68s cubic-bezier(.42,0,.23,1) forwards}
-.mushaf-flip-leaf.turn-previous{transform-origin:right center;animation:mushafTurnBackward .68s cubic-bezier(.42,0,.23,1) forwards}
+.mushaf-flip-leaf.turn-next{transform-origin:right center;animation:mushafTurnBackward .68s cubic-bezier(.42,0,.23,1) forwards}
+.mushaf-flip-leaf.turn-previous{transform-origin:left center;animation:mushafTurnForward .68s cubic-bezier(.42,0,.23,1) forwards}
 .mushaf-single-page.is-turning .mushaf-page-under{opacity:1}
 .mushaf-single-page.is-turning>#mushafRightImage,.mushaf-single-page.is-turning>#mushafRightOverlay{visibility:hidden}
 .mushaf-single-page.is-turning .mushaf-page-under{z-index:2}
