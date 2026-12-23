@@ -1900,7 +1900,8 @@ function incrementTasbeeh(){count++;total++;$('count').textContent=count;$('tota
 function resetTasbeeh(){if(!confirm('هل أنت متأكد من تصفير عداد المسبحة؟ لن يتم حذف إجمالي التسبيحات.'))return;count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0);showToast('تم تصفير العداد')}
 function changeZikr(v){currentZikr=v;localStorage.setItem('dalil_zikr',v);count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0)}
 const prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
-function cleanTime(t){return t?t.split(' ')[0]:'--:--'}
+function cleanTime24(t){return t?t.split(' ')[0]:'--:--'}
+function cleanTime(t){const raw=cleanTime24(t);const parts=raw.split(':').map(Number);if(parts.length<2||parts.some(Number.isNaN))return raw;const h=parts[0],suffix=h<12?'ص':'م',hour=h%12||12;return String(hour).padStart(2,'0')+':'+String(parts[1]).padStart(2,'0')+' '+suffix}
 function savePrayerCache(city,timings){try{localStorage.setItem('dalil_prayer_cache',JSON.stringify({city,timings,saved:Date.now()}))}catch(e){}}
 function readPrayerCache(){try{return JSON.parse(localStorage.getItem('dalil_prayer_cache')||'null')}catch(e){return null}}
 function setPrayerStatus(message){const el=$('prayerStatus');if(el)el.textContent=message||''}
@@ -1923,14 +1924,14 @@ async function loadPrayerByCity(){
  }
 }
 function showPrayer(t,city){
- const arr=prayerNames.map(([k,n])=>({key:k,n,time:cleanTime(t[k])}));
+ const arr=prayerNames.map(([k,n])=>({key:k,n,time:cleanTime(t[k]),time24:cleanTime24(t[k])}));
  $('prayerStrip').innerHTML=arr.map(p=>'<div class="prayer"><b>'+p.n+'</b><strong>'+p.time+'</strong></div>').join('');
  $('prayerDetails').innerHTML=arr.map(p=>'<div class="list-item"><b>'+p.n+'</b><strong style="color:var(--gold2)">'+p.time+'</strong></div>').join('');
  updateNextPrayer(arr);
  if(city&&$('prayerCity'))$('prayerCity').textContent=city;
  if(typeof Notification!=='undefined'&&Notification.permission==='granted')schedulePrayerNotifications(t,city||$('prayerCity')?.textContent||'القاهرة');
 }
-function updateNextPrayer(arr){const now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes();let next=null,minutes=0;for(const p of arr){const parts=p.time.split(':').map(Number);if(parts.length!==2||parts.some(Number.isNaN))continue;const at=parts[0]*60+parts[1];if(at>nowMinutes){next=p;minutes=at-nowMinutes;break}}if(!next&&arr.length){next=arr[0];const parts=next.time.split(':').map(Number);minutes=(24-nowMinutes)+(parts[0]*60+parts[1])}if(!next)return;$('nextPrayerName').textContent=next.n;$('nextPrayerTime').textContent=next.time;const hours=Math.floor(minutes/60),mins=minutes%60;$('nextPrayerLeft').textContent=hours?'متبقي '+hours+' س '+mins+' د':'متبقي '+mins+' دقيقة'}
+function updateNextPrayer(arr){const now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes();let next=null,minutes=0;for(const p of arr){const parts=p.time24.split(':').map(Number);if(parts.length!==2||parts.some(Number.isNaN))continue;const at=parts[0]*60+parts[1];if(at>nowMinutes){next=p;minutes=at-nowMinutes;break}}if(!next&&arr.length){next=arr[0];const parts=next.time.split(':').map(Number);minutes=(24-nowMinutes)+(parts[0]*60+parts[1])}if(!next)return;$('nextPrayerName').textContent=next.n;$('nextPrayerTime').textContent=next.time;const hours=Math.floor(minutes/60),mins=minutes%60;$('nextPrayerLeft').textContent=hours?'متبقي '+hours+' س '+mins+' د':'متبقي '+mins+' دقيقة'}
 function getLocationPrayer(){
  if(!navigator.geolocation){setPrayerStatus('الموقع غير مدعوم في هذا المتصفح');return}
  setPrayerStatus('جارٍ تحديد موقعك...');
