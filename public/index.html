@@ -269,6 +269,19 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 }
 @media(prefers-reduced-motion:reduce){.mushaf-paper,.mushaf-reader{transition:none!important}.mushaf-paper.turn-next,.mushaf-paper.turn-prev{animation:none!important}.mushaf-spinner{animation:none!important}}
 
+
+/* Immersive Mushaf: only the page is visible; turn pages from either edge */
+.mushaf-reader{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#050505}
+.mushaf-stage{width:100%;flex:1;min-height:0;padding:0;perspective:1900px;touch-action:pan-y;overflow:hidden}
+.mushaf-paper{width:min(100%,760px);max-width:760px;height:100%;max-height:none;border-radius:0;border-left:1px solid #b99a5d;border-right:1px solid #b99a5d;box-shadow:0 0 48px #000b,inset 9px 0 18px #6b50161b,inset -9px 0 18px #9f7b3922}
+.mushaf-paper:before{inset:8px}
+.mushaf-paper.turn-next{transform-origin:right center}
+.mushaf-paper.turn-prev{transform-origin:left center}
+.mushaf-page-content{padding:clamp(15px,3.5vh,30px) clamp(17px,5vw,42px);font-size:clamp(21px,5.5vw,31px);line-height:2.18}
+.mushaf-paper-header{padding:calc(22px + env(safe-area-inset-top)) 23px 12px;font-size:12px}
+.mushaf-paper-footer{min-height:42px;padding-bottom:env(safe-area-inset-bottom)}
+.mushaf-error{padding:25px;font-size:13px}
+@media(min-width:761px){.mushaf-stage{background:#050505}.mushaf-paper{border-radius:4px;border:1px solid #d9bd79}.mushaf-paper-header{padding-top:22px}.mushaf-paper-footer{padding-bottom:0}}
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -302,7 +315,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 <div class="quick-actions"><button class="quick-action" onclick="showPage('qibla')"><span>🧭</span> اتجاه القبلة</button><button class="quick-action" onclick="showPage('dua')"><span>🤲</span> أدعية</button><button class="quick-action" onclick="showPage('calendar')"><span>🌙</span> هجري</button></div>
 <div class="section-head"><h3>لحظة تدبّر</h3><span>رسالة اليوم</span></div><div class="panel" style="text-align:center"><img class="quran-feature-photo" src="https://images.unsplash.com/photo-1792317917628-cc2e18613c87?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="افتح المصحف الشريف للقراءة" loading="lazy" decoding="async" role="button" tabindex="0" title="افتح المصحف" onclick="openMushafReader()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMushafReader()}"><a class="quran-photo-credit" href="https://unsplash.com/photos/open-quran-on-wooden-stand-Bw6XBfb8m6U" target="_blank" rel="noopener noreferrer">صورة المصحف: AmirHadi Manavi Moghadam · Unsplash</a><div style="font-size:18px;line-height:2">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div><div class="muted" style="font-size:11px;margin-top:8px">سورة هود • 88</div></div>
 </section>
-<section id="quran" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>القرآن الكريم</h2></div><div class="panel"><div class="eyebrow">كِتَابُ اللهِ</div><h3>اقرأ بتدبر وطمأنينة</h3><p class="muted" style="font-size:12px;line-height:1.9">اختر سورة لعرض آياتها. يحتاج تحميل النص إلى اتصال بالإنترنت.</p><button class="gold-btn mushaf-launch-btn" onclick="openMushafReader()">📖 افتح المصحف كاملًا — ٦٠٤ صفحة</button><div class="row"><select id="surahSelect" class="field" style="flex:1"><option>جارٍ تجهيز السور...</option></select><button class="gold-btn" onclick="loadSurah()">اقرأ السورة</button></div><div id="quranText" style="margin-top:15px"><div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="muted" style="text-align:center;font-size:12px">اختر سورة للبدء</p></div></div></section>
+<section id="quran" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>القرآن الكريم</h2></div><div class="panel"><div class="eyebrow">كِتَابُ اللهِ</div><h3>اقرأ بتدبر وطمأنينة</h3><p class="muted" style="font-size:12px;line-height:1.9">اختر سورة لعرض آياتها. يحتاج تحميل النص إلى اتصال بالإنترنت.</p><div class="row"><select id="surahSelect" class="field" style="flex:1"><option>جارٍ تجهيز السور...</option></select><button class="gold-btn" onclick="loadSurah()">اقرأ السورة</button></div><div id="quranText" style="margin-top:15px"><div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="muted" style="text-align:center;font-size:12px">اختر سورة للبدء</p></div></div></section>
 <section id="adhkar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأذكار اليومية</h2></div><div class="row"><button class="soft-btn" onclick="renderAdhkar('morning')">أذكار الصباح</button><button class="soft-btn" onclick="renderAdhkar('evening')">أذكار المساء</button><button class="soft-btn" onclick="renderAdhkar('sleep')">أذكار النوم</button></div><div id="adhkarList" class="list"></div></section>
 <section id="tasbeeh" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>المسبحة الإلكترونية</h2></div><div class="panel counter-wrap"><div class="eyebrow">اجعل لسانك رطباً بذكر الله</div><select id="zikrSelect" class="field" onchange="changeZikr(this.value)"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option></select><div class="counter" onclick="incrementTasbeeh()"><div><strong id="count">0</strong><small>اضغط للتسبيح</small></div></div><div class="row" style="justify-content:center"><button class="gold-btn" onclick="incrementTasbeeh()">تسبيحة +</button><button class="soft-btn" onclick="resetTasbeeh()">إعادة العداد</button></div><p class="muted" style="font-size:11px">إجمالي تسبيحاتك المحفوظة: <b id="totalCount">0</b></p></div></section>
 <section id="prayer" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>مواقيت الصلاة</h2></div><div class="panel"><div class="eyebrow">مَوَاقِيتُ الصَّلَاةِ</div><h3>صلاتك أولويتك 🤍</h3><p class="muted" style="font-size:12px;line-height:1.9">المواقيت تُجلب حسب موقعك أو المدينة المختارة. تأكد من مطابقتها للتقويم المعتمد في منطقتك.</p><div class="row"><input id="cityInput" class="field" value="Cairo" placeholder="اكتب المدينة" style="flex:1"><button class="gold-btn" onclick="loadPrayerByCity()">تحديث</button></div><div id="prayerDetails" class="list"></div><button class="soft-btn" style="margin-top:14px" onclick="getLocationPrayer()">استخدم موقعي الحالي</button></div></section>
@@ -311,18 +324,9 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
 <section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>التنبيهات</b><small>تفعيل إذن إشعارات المتصفح</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div></section>
 </main>
-<nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="showPage('quran')"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
+<nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
-  <div class="mushaf-topbar">
-    <button class="mushaf-back" onclick="closeMushafReader()" aria-label="رجوع">‹</button>
-    <div class="mushaf-heading"><b>مصحف المدينة</b><small>برواية حفص عن عاصم</small></div>
-    <div class="mushaf-top-tools">
-      <button onclick="scrollMushafPage(-1)" aria-label="تحريك لأعلى">↑</button>
-      <button onclick="scrollMushafPage(1)" aria-label="تحريك لأسفل">↓</button>
-    </div>
-  </div>
   <div class="mushaf-stage" id="mushafStage">
-    <button class="mushaf-side-control mushaf-prev" onclick="flipMushafPage(-1)" aria-label="الصفحة السابقة">‹</button>
     <article class="mushaf-paper" id="mushafPaper">
       <div class="mushaf-paper-ornament"></div>
       <div class="mushaf-paper-header"><span id="mushafSurahName">القرآن الكريم</span><span id="mushafJuzName">الجزء ١</span></div>
@@ -331,15 +335,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
       </div>
       <div class="mushaf-paper-footer"><span>۞</span><b id="mushafPrintedPage">١</b><span>۞</span></div>
     </article>
-    <button class="mushaf-side-control mushaf-next" onclick="flipMushafPage(1)" aria-label="الصفحة التالية">›</button>
   </div>
-  <div class="mushaf-bottom">
-    <button class="mushaf-action" onclick="flipMushafPage(-1)" aria-label="السابق">السابق ‹</button>
-    <label class="mushaf-page-jump"><input id="mushafPageInput" type="number" min="1" max="604" value="1" inputmode="numeric" onchange="goToMushafPage(this.value)"><span>/ ٦٠٤</span></label>
-    <button class="mushaf-action" onclick="flipMushafPage(1)" aria-label="التالي">› التالي</button>
-    <div class="mushaf-font-tools"><button onclick="changeMushafFont(-1)" aria-label="تصغير الخط">A−</button><button onclick="changeMushafFont(1)" aria-label="تكبير الخط">A+</button></div>
-  </div>
-  <div class="mushaf-hint" id="mushafHint">اسحب الصفحة يمينًا أو يسارًا لقلبها</div>
 </div><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
@@ -376,9 +372,9 @@ function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
 async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
-let mushafCurrentPage=1,mushafFontScale=1,mushafBusy=false,mushafTouchX=null,mushafTouchY=null;
-function setMushafLoading(message){$('mushafPageContent').innerHTML='<div class="mushaf-loading"><span class="mushaf-spinner"></span><b>'+escapeHTML(message||'جارٍ تحميل الصفحة')+'</b><small>القرآن الكريم — برسم عثماني</small></div>'}
-function renderMushafError(page){$('mushafPageContent').innerHTML='<div class="mushaf-error"><b>لم نتمكن من تحميل الصفحة '+page+'</b><span>تأكد من الاتصال، ثم حاول مرة أخرى. الصفحات المفتوحة سابقًا محفوظة على جهازك.</span><button onclick="loadMushafPage('+page+',0)">إعادة المحاولة</button></div>'}
+let mushafCurrentPage=1,mushafFontScale=1,mushafBusy=false,mushafTouchX=null,mushafTouchY=null,mushafTouchEdge=null,mushafHistoryActive=false;
+function setMushafLoading(message){const paper=$('mushafPaper');if(paper)paper.onclick=null;$('mushafPageContent').innerHTML='<div class="mushaf-loading"><span class="mushaf-spinner"></span><b>'+escapeHTML(message||'جارٍ تحميل الصفحة')+'</b><small>القرآن الكريم — برسم عثماني</small></div>'}
+function renderMushafError(page){$('mushafPageContent').innerHTML='<div class="mushaf-error"><b>تعذر تحميل هذه الصفحة</b><span>تحقق من اتصال الإنترنت، ثم المس الورقة لإعادة المحاولة.</span></div>';$('mushafPaper').onclick=()=>{if(!mushafBusy)loadMushafPage(page,0)}}
 function renderMushafData(page,data,offline){
  const ayahs=data.ayahs||[];
  if(!ayahs.length){renderMushafError(page);return}
@@ -386,7 +382,7 @@ function renderMushafData(page,data,offline){
  $('mushafSurahName').textContent=(surah.name||'القرآن الكريم').replace(/^سورة\s*/,'');
  $('mushafJuzName').textContent='الجزء '+Number(juz).toLocaleString('ar-EG');
  $('mushafPrintedPage').textContent=Number(page).toLocaleString('ar-EG');
- $('mushafPageInput').value=page;
+ const pageInput=$('mushafPageInput');if(pageInput)pageInput.value=page;
  let lastSurah=0,body='';
  for(const ayah of ayahs){
   const current=ayah.surah||{};
@@ -400,7 +396,7 @@ function renderMushafData(page,data,offline){
  }
  $('mushafPageContent').innerHTML=body+(offline?'<div class="mushaf-offline-note">صفحة محفوظة على جهازك • تفتح بسرعة</div>':'');
  applyMushafFont();
- $('mushafHint').textContent=offline?'صفحة محفوظة على الجهاز • اسحب لقلب الصفحة':'اسحب يمينًا أو يسارًا لقلب الصفحة';
+ $('mushafPaper').onclick=null;
 }
 async function fetchMushafPage(page){
  const cached=readQuranCache('page',page);
@@ -417,7 +413,7 @@ async function loadMushafPage(page,direction){
  paper.classList.remove('turn-next','turn-prev');
  if(direction)paper.classList.add(direction>0?'turn-next':'turn-prev');
  setMushafLoading('جارٍ فتح صفحة المصحف '+page);
- $('mushafPageInput').value=page;
+ const pageInput=$('mushafPageInput');if(pageInput)pageInput.value=page;
  try{
   const result=await fetchMushafPage(page);
   mushafCurrentPage=page;
@@ -430,16 +426,19 @@ async function loadMushafPage(page,direction){
  }finally{mushafBusy=false}
 }
 function openMushafReader(page){
- const reader=$('mushafReader');
- if(!reader)return;
+ const reader=$('mushafReader');if(!reader)return;
+ if(!reader.classList.contains('open')){try{history.pushState({dalilMushaf:true},'',location.pathname+location.search+'#mushaf');mushafHistoryActive=true}catch(e){}}
  reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');
  let saved=1;try{saved=Number(localStorage.getItem('dalil_mushaf_last_page'))||1}catch(e){}
  loadMushafPage(Number(page)||saved,0);
 }
-function closeMushafReader(){
+function closeMushafReader(fromPop){
  const reader=$('mushafReader');if(!reader)return;
- reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+ const wasOpen=reader.classList.contains('open');reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.classList.remove('mushaf-open');
+ if(!fromPop&&wasOpen&&mushafHistoryActive){mushafHistoryActive=false;try{history.back()}catch(e){}}
+ else mushafHistoryActive=false;
 }
+window.addEventListener('popstate',()=>{if($('mushafReader')?.classList.contains('open'))closeMushafReader(true)});
 function flipMushafPage(direction){if(mushafBusy)return;const next=mushafCurrentPage+(direction<0?-1:1);if(next<1||next>604)return;loadMushafPage(next,direction)}
 function goToMushafPage(value){const page=Math.max(1,Math.min(604,Math.round(Number(value)||1)));loadMushafPage(page,page>=mushafCurrentPage?1:-1)}
 function applyMushafFont(){const el=$('mushafPageContent');if(!el)return;const base=Math.max(19,Math.min(28,window.innerWidth*.05));el.style.fontSize=(base*mushafFontScale)+'px'}
@@ -447,8 +446,22 @@ function changeMushafFont(direction){mushafFontScale=Math.max(.8,Math.min(1.45,m
 function scrollMushafPage(direction){const el=$('mushafPageContent');if(el)el.scrollBy({top:direction*el.clientHeight*.65,behavior:'smooth'})}
 (function bindMushafGestures(){
  const stage=$('mushafStage');if(!stage)return;
- stage.addEventListener('touchstart',e=>{if(e.touches.length===1){mushafTouchX=e.touches[0].clientX;mushafTouchY=e.touches[0].clientY}},{passive:true});
- stage.addEventListener('touchend',e=>{if(mushafTouchX===null||mushafTouchY===null)return;const dx=e.changedTouches[0].clientX-mushafTouchX,dy=e.changedTouches[0].clientY-mushafTouchY;mushafTouchX=null;mushafTouchY=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){flipMushafPage(dx<0?1:-1)}},{passive:true});
+ stage.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  const rect=stage.getBoundingClientRect(),x=e.touches[0].clientX;
+  mushafTouchX=x;mushafTouchY=e.touches[0].clientY;
+  const edge=Math.min(115,rect.width*.23);
+  mushafTouchEdge=x>=rect.right-edge?'right':(x<=rect.left+edge?'left':null);
+ },{passive:true});
+ stage.addEventListener('touchend',e=>{
+  if(mushafTouchX===null||mushafTouchY===null)return;
+  const dx=e.changedTouches[0].clientX-mushafTouchX,dy=e.changedTouches[0].clientY-mushafTouchY,edge=mushafTouchEdge;
+  mushafTouchX=null;mushafTouchY=null;mushafTouchEdge=null;
+  if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.2){
+   if(edge==='right'&&dx<0)flipMushafPage(1);
+   else if(edge==='left'&&dx>0)flipMushafPage(-1);
+  }
+ },{passive:true});
 })();
 document.addEventListener('keydown',e=>{if(!$('mushafReader')?.classList.contains('open'))return;if(e.key==='Escape'){closeMushafReader();return}if(e.key==='ArrowLeft')flipMushafPage(1);if(e.key==='ArrowRight')flipMushafPage(-1)});
 
