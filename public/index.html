@@ -445,6 +445,41 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:620px){.mushaf-book-wrap{width:min(98vw,82vh)!important;aspect-ratio:1.479!important}}
 @media(max-height:520px){.mushaf-book-wrap{width:min(96vw,67vh)!important}}
 
+
+/* Single-page Mushaf reader: centred page, exact verse polygons, no vertical scrolling */
+.mushaf-reader{position:fixed!important;inset:0!important;z-index:5000!important;display:block!important;overflow:hidden!important;padding:0!important;background:#050505!important;touch-action:none!important}
+.mushaf-reader.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+.mushaf-reader-stage{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;touch-action:none!important;overscroll-behavior:none!important}
+.mushaf-single-page{position:relative;flex:none;width:min(96vw,calc(93svh * 740 / 1150));aspect-ratio:740 / 1150;max-height:93svh;overflow:hidden;border:1px solid #b99a5d;border-radius:3px;background:#f8f2e5;box-shadow:0 12px 45px #000b,0 0 0 1px #e2c87b33;touch-action:none;user-select:none;-webkit-user-select:none}
+.mushaf-single-page>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.mushaf-ayah-overlay{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;overflow:visible;pointer-events:auto!important;touch-action:none!important}
+.mushaf-ayah-hit{pointer-events:all;cursor:pointer}
+.mushaf-ayah-hit polygon{fill:transparent;stroke:transparent;stroke-width:1;transition:fill .13s,stroke .13s}
+.mushaf-ayah-hit.selected polygon{fill:rgba(34,190,83,.28);stroke:rgba(21,150,64,.38);stroke-width:1.5}
+.mushaf-ayah-hit.playing polygon{fill:rgba(49,137,255,.34);stroke:rgba(63,157,255,.72);stroke-width:2;filter:drop-shadow(0 0 4px #308bff55)}
+.mushaf-page-arrive{animation:mushafSingleTurn .38s cubic-bezier(.2,.72,.2,1)}
+@keyframes mushafSingleTurn{0%{opacity:.25;transform:translateX(24px) rotateY(-7deg) scale(.985)}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1)}}
+.mushaf-toolbar{position:absolute!important;z-index:60!important;top:0!important;left:0!important;right:0!important;min-height:0!important;height:54px!important;padding:calc(7px + env(safe-area-inset-top)) 12px 6px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background:linear-gradient(180deg,#050505ef,#080808c9)!important;border:0!important;border-bottom:1px solid #b58b3d55!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(-115%)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility .22s!important}
+.mushaf-reader.chrome-visible .mushaf-toolbar{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
+.mushaf-return{width:38px!important;height:38px!important;border-radius:13px!important;border:1px solid #b58b3d99!important;background:#211906!important;color:#f6d77b!important;font-size:28px!important;display:grid!important;place-items:center!important}
+.mushaf-footer{position:absolute!important;z-index:60!important;left:0!important;right:0!important;bottom:0!important;min-height:66px!important;height:auto!important;padding:9px 14px calc(9px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;background:linear-gradient(0deg,#050505f5,#090909df)!important;border:0!important;border-top:1px solid #b58b3d55!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(120%)!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility .22s!important}
+.mushaf-reader.chrome-visible .mushaf-footer{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
+#mushafReciterSelect{width:min(76vw,330px);height:42px;padding:0 14px;border:1px solid #97752e;border-radius:13px;background:#12100b;color:#f2d995;font:700 12px Tahoma,Arial,sans-serif;text-align:center;outline:none}
+.mushaf-play-toggle{flex:none;width:42px;height:42px;border:1px solid #8b6b2c;border-radius:14px;background:linear-gradient(145deg,#274d34,#102417);color:#f5dc9a;font-size:17px;font-weight:900;box-shadow:0 4px 14px #0008}
+.mushaf-play-toggle:disabled{opacity:.34;filter:grayscale(1)}
+#mushafAudio{display:none!important}
+.mushaf-loading{position:absolute!important;z-index:40!important;inset:0!important;height:auto!important;display:flex;align-items:center;justify-content:center;gap:12px;background:#050806;color:#e9d49d;font-family:Tahoma,Arial,sans-serif;transition:opacity .25s,visibility .25s}
+.mushaf-loading.hide{opacity:0;visibility:hidden;pointer-events:none}
+.mushaf-atmosphere,.mushaf-reader-hint,.mushaf-audio-dock,.mushaf-reciter-modal{display:none!important}
+body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+@media(max-width:430px){
+ .mushaf-single-page{width:min(96vw,calc(92svh * 740 / 1150));max-height:92svh}
+ .mushaf-footer{min-height:62px!important;padding-inline:10px!important}
+ #mushafReciterSelect{height:40px;font-size:11px}
+ .mushaf-play-toggle{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.mushaf-page-arrive{animation:none!important}.mushaf-toolbar,.mushaf-footer{transition:none!important}}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -489,61 +524,31 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 </main>
 <nav class="bottom-nav"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button><button class="nav-btn" data-page="quran" onclick="openMushafReader()"><span>۞</span>القرآن</button><button class="nav-btn" data-page="adhkar" onclick="showPage('adhkar')"><span>🤲</span>الأذكار</button><button class="nav-btn" data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>📿</span>المسبحة</button><button class="nav-btn" data-page="prayer" onclick="showPage('prayer')"><span>🕌</span>الصلاة</button></nav>
 <div class="mushaf-reader" id="mushafReader" aria-hidden="true">
-  <div class="mushaf-atmosphere" aria-hidden="true"><i></i><i></i><i></i><span class="mushaf-glow"></span></div>
-  <header class="mushaf-toolbar">
-    <button class="mushaf-return" type="button" aria-label="العودة" title="العودة" onclick="closeMushafReader()">&#8594;</button>
-    <div class="mushaf-brand"><span class="mushaf-brand-mark">۞</span><div><b>مصحف المدينة المنورة</b><small>رواية حفص • صفحات أصلية</small></div></div>
-    <div class="mushaf-page-chip" id="mushafPageChip">صفحة ١ – ٢</div>
+  <header class="mushaf-toolbar" id="mushafToolbar">
+    <button class="mushaf-return" type="button" aria-label="رجوع" title="رجوع" onclick="closeMushafReader()">&#8594;</button>
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
-    <div class="mushaf-book-wrap" id="mushafBookWrap">
-      <div class="mushaf-spread-shadow" aria-hidden="true"></div>
-      <div class="mushaf-spread" id="mushafSpread">
-        <img class="mushaf-under-reveal" id="mushafUnderReveal" alt="" aria-hidden="true" draggable="false">
-        <section class="mushaf-leaf mushaf-left-leaf" id="mushafLeftLeaf" aria-label="الصفحة اليسرى">
-          <img id="mushafLeftImage" alt="صفحة المصحف اليسرى" draggable="false">
-          <div class="mushaf-ayah-overlay" id="mushafLeftOverlay"></div>
-          <span class="mushaf-leaf-number" id="mushafLeftNumber">٢</span>
-        </section>
-        <section class="mushaf-leaf mushaf-right-leaf" id="mushafRightLeaf" aria-label="الصفحة اليمنى">
-          <img id="mushafRightImage" alt="صفحة المصحف اليمنى" draggable="false">
-          <div class="mushaf-ayah-overlay" id="mushafRightOverlay"></div>
-          <span class="mushaf-leaf-number" id="mushafRightNumber">١</span>
-        </section>
-      </div>
-      <div class="mushaf-center-binding" aria-hidden="true"></div>
-      <div class="mushaf-turn-leaf" id="mushafTurnLeaf" aria-hidden="true">
-        <div class="mushaf-turn-face mushaf-turn-front"><img id="mushafTurnFront" alt="" draggable="false"></div>
-        <div class="mushaf-turn-face mushaf-turn-back"><img id="mushafTurnBack" alt="" draggable="false"></div>
-      </div>
+    <div class="mushaf-single-page" id="mushafSinglePage">
+      <img id="mushafRightImage" alt="صفحة المصحف الشريف" draggable="false">
+      <svg id="mushafRightOverlay" class="mushaf-ayah-overlay" viewBox="0 0 740 1150" preserveAspectRatio="none" aria-label="مواضع الآيات"></svg>
     </div>
     <div class="mushaf-loading" id="mushafLoading">
-      <span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b><small>نحمّل الصفحات الأصلية ومواضع الآيات</small>
+      <span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b>
     </div>
-    <div class="mushaf-reader-hint" id="mushafReaderHint">اسحب من حافة الصفحة لقلب الورقة • اضغط على الآية للاستماع</div>
   </main>
-  <footer class="mushaf-footer">
-    <button class="mushaf-nav-arrow" type="button" onclick="flipMushafSpread(-1)" aria-label="الصفحتان السابقتان">‹</button>
-    <div class="mushaf-progress-wrap">
-      <div class="mushaf-progress-label"><span id="mushafPageRange">١ – ٢ من ٦٠٤</span><span id="mushafLoadStatus">جاهز للقراءة</span></div>
-      <div class="mushaf-progress-track"><span id="mushafProgress"></span></div>
-    </div>
-    <button class="mushaf-nav-arrow" type="button" onclick="flipMushafSpread(1)" aria-label="الصفحتان التاليتان">›</button>
+  <footer class="mushaf-footer" id="mushafFooter">
+    <select id="mushafReciterSelect" aria-label="اختيار القارئ" onchange="changeMushafReciter(this.value)">
+      <option value="ar.alafasy">مشاري راشد العفاسي</option>
+      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+      <option value="ar.husary">محمود خليل الحصري</option>
+      <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+      <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+      <option value="ar.shaatree">أبو بكر الشاطري</option>
+    </select>
+    <button class="mushaf-play-toggle" id="mushafPlaybackToggle" type="button" onclick="toggleMushafPlayback()" aria-label="تشغيل التلاوة" title="تشغيل التلاوة" disabled>▶</button>
   </footer>
-  <div class="mushaf-reciter-modal" id="mushafReciterModal" aria-hidden="true">
-    <div class="mushaf-reciter-card">
-      <div class="mushaf-reciter-head"><div><b>استمع إلى الآية</b><small id="mushafSelectedAyahMeta">اختر القارئ المفضل لديك</small></div><button type="button" onclick="closeMushafReciterModal()">✕</button></div>
-      <div class="mushaf-selected-ayah" id="mushafSelectedAyahText">جارٍ تجهيز الآية...</div>
-      <div class="mushaf-reciter-grid" id="mushafReciterChoices"></div>
-      <div class="mushaf-reciter-note">بعد اختيار القارئ، ينتقل التحديد للأزرق وتستمر التلاوة آيةً بعد آية.</div>
-    </div>
-  </div>
-  <div class="mushaf-audio-dock" id="mushafAudioDock">
-    <div class="mushaf-audio-dock-label"><span class="mushaf-audio-live-dot"></span><div><b id="mushafNowReciter">التلاوة</b><small id="mushafNowAyah">جاهز للاستماع</small></div></div>
-    <audio id="mushafAudio" controls preload="none"></audio>
-    <button class="mushaf-audio-stop" type="button" onclick="stopMushafRecitation()" aria-label="إيقاف التلاوة">■</button>
-  </div>
-</div><div class="toast" id="toast"></div>
+  <audio id="mushafAudio" preload="none"></audio>
+</div><div class="toast"</div><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
@@ -594,14 +599,14 @@ async function fetchQuranJson(path,validator){const controllers=[];const tasks=Q
 
 let mushafCurrentPage=1,mushafSpreadStart=1,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0;
 const MUSHAF_PAGE_BASES=[
- 'https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/',
- 'https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/'
+ 'https://cdn.jsdelivr.net/gh/MoKhawatmi/tajweed-mushaf-verse-maps@master/Quran%20Pages%20Images/p_',
+ 'https://raw.githubusercontent.com/MoKhawatmi/tajweed-mushaf-verse-maps/master/Quran%20Pages%20Images/p_'
 ];
 const MUSHAF_COORD_URLS=[
- 'https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/data/data.csv',
- 'https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/data/data.csv'
+ 'https://cdn.jsdelivr.net/gh/MoKhawatmi/tajweed-mushaf-verse-maps@master/versePolygons.min.json',
+ 'https://raw.githubusercontent.com/MoKhawatmi/tajweed-mushaf-verse-maps/master/versePolygons.min.json'
 ];
-const MUSHAF_COORD_WIDTH=700,MUSHAF_COORD_HEIGHT=1124;
+const MUSHAF_COORD_WIDTH=740,MUSHAF_COORD_HEIGHT=1150;
 const mushafImageCache=new Map(),mushafVerseCache=new Map();
 let mushafCoordsByPage=new Map(),mushafPageByAyah=new Map(),mushafCoordsReady=null,mushafSpreadToken=0;
 const MUSHAF_RECITERS=[
@@ -612,7 +617,7 @@ const MUSHAF_RECITERS=[
  {id:'ar.abdulbasitmurattal',name:'عبد الباسط عبد الصمد',bitrate:192},
  {id:'ar.shaatree',name:'أبو بكر الشاطري',bitrate:128}
 ];
-function mushafImageUrl(page,host=0){return MUSHAF_PAGE_BASES[host]+Math.max(1,Math.min(604,Number(page)||1))+'.jpg'}
+function mushafImageUrl(page,host=0){return MUSHAF_PAGE_BASES[host]+Math.max(1,Math.min(604,Number(page)||1))+'.webp'}
 function fetchMushafImage(page){
  page=Math.max(1,Math.min(604,Math.round(Number(page)||1)));
  if(mushafImageCache.has(page))return mushafImageCache.get(page);
