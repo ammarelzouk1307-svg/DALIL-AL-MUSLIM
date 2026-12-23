@@ -1120,8 +1120,8 @@ function updateMushafEdgeDrag(drag,clientX){
  if(!drag.ready)return;
  page.classList.add('is-turning');
  if(leaf)leaf.className='mushaf-flip-leaf';
- const outgoing=(drag.direction>0?-1:1)*drag.progress*100;
- const incoming=(drag.direction>0?1:-1)*(1-drag.progress)*100;
+ const outgoing=(drag.direction>0?1:-1)*drag.progress*100;
+ const incoming=(drag.direction>0?-1:1)*(1-drag.progress)*100;
  image.style.transition='none';
  if(layer)layer.style.transition='none';
  under.style.transition='none';
@@ -1163,7 +1163,7 @@ async function settleMushafEdgeDrag(drag,commit){
    if(mushafAutoChain)stopMushafRecitation();
    const ready=await prepareMushafEdgeDrag(drag);
    if(!ready)throw new Error('تعذر تجهيز الصفحة التالية');
-   const outgoing=(drag.direction>0?-100:100);
+   const outgoing=(drag.direction>0?100:-100);
    image.style.transition='transform .38s cubic-bezier(.22,.72,.18,1)';
    if(layer)layer.style.transition='transform .38s cubic-bezier(.22,.72,.18,1)';
    under.style.transition='transform .38s cubic-bezier(.22,.72,.18,1)';
@@ -1178,7 +1178,7 @@ async function settleMushafEdgeDrag(drag,commit){
    under.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
    image.style.transform='translate3d(0,0,0)';
    if(layer)layer.style.transform='translate3d(0,0,0)';
-   under.style.transform='translate3d('+(drag.direction>0?100:-100)+'%,0,0)';
+   under.style.transform='translate3d('+(drag.direction>0?-100:100)+'%,0,0)';
    await waitMushafTurnTransition(under,280);
   }else{
    drag.cancelled=true;
