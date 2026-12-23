@@ -542,35 +542,57 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
 }
 
 
-/* Six distinct Mushaf page-frame designs; the original Quran page remains unchanged */
-.mushaf-single-page{isolation:isolate;position:relative}
-.mushaf-single-page:before,.mushaf-single-page:after{content:"";position:absolute;z-index:3;inset:8px;pointer-events:none;border:1px solid color-mix(in srgb,var(--mushaf-frame) 72%,transparent);opacity:.72}
-.mushaf-single-page:after{inset:14px;border:1px solid color-mix(in srgb,var(--mushaf-frame) 34%,transparent);opacity:.6}
-.mushaf-single-page[data-mushaf-design="gold"]{border:5px double #c9a65b!important;border-radius:3px!important}
-.mushaf-single-page[data-mushaf-design="gold"]:before{inset:9px;border:2px solid #c9a65b}
-.mushaf-single-page[data-mushaf-design="gold"]:after{inset:17px;border-style:double}
-.mushaf-single-page[data-mushaf-design="emerald"]{border:6px double #5a9b72!important;border-radius:14px 14px 3px 3px!important}
-.mushaf-single-page[data-mushaf-design="emerald"]:before{inset:12px;border:2px solid #b78e45;border-radius:8px}
-.mushaf-single-page[data-mushaf-design="emerald"]:after{inset:20px;border-style:dotted;border-radius:5px}
-.mushaf-single-page[data-mushaf-design="blue"]{border:5px ridge #6d9cce!important;border-radius:11px!important}
-.mushaf-single-page[data-mushaf-design="blue"]:before{inset:10px;border:1px dashed #6d9cce;border-radius:5px}
-.mushaf-single-page[data-mushaf-design="blue"]:after{inset:18px;border:1px solid #b8d9f5;border-radius:3px}
-.mushaf-single-page[data-mushaf-design="burgundy"]{border:6px double #bd7583!important;border-radius:18px 18px 4px 4px!important}
-.mushaf-single-page[data-mushaf-design="burgundy"]:before{inset:12px;border:2px solid #bd7583;border-radius:12px 12px 2px 2px}
-.mushaf-single-page[data-mushaf-design="burgundy"]:after{inset:21px;border-style:double}
-.mushaf-single-page[data-mushaf-design="ivory"]{border:7px groove #d8cba8!important;border-radius:2px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #8a7850!important}
-.mushaf-single-page[data-mushaf-design="ivory"]:before{inset:11px;border:1px solid #8e7b51}
-.mushaf-single-page[data-mushaf-design="ivory"]:after{inset:19px;border:1px dotted #a99870}
-.mushaf-single-page[data-mushaf-design="violet"]{border:6px outset #a58bc9!important;border-radius:9px!important}
-.mushaf-single-page[data-mushaf-design="violet"]:before{inset:11px;border:2px solid #a58bc9;border-radius:4px}
-.mushaf-single-page[data-mushaf-design="violet"]:after{inset:19px;border:1px dashed #d8c8f1;border-radius:2px}
+/* Six premium Quran page designs with the same mapped Quran scan for precise ayah hits */
+.mushaf-single-page{isolation:isolate;position:relative;overflow:hidden;background:#f8f0dc}
+.mushaf-single-page:before,.mushaf-single-page:after{content:"";position:absolute;z-index:4;pointer-events:none}
+.mushaf-single-page:before{inset:9px;border:1px solid color-mix(in srgb,var(--mushaf-frame) 78%,transparent)}
+.mushaf-single-page:after{inset:16px;border:1px solid color-mix(in srgb,var(--mushaf-frame) 38%,transparent)}
+.mushaf-single-page[data-mushaf-design="gold"]{border:7px double #c9a65b!important;border-radius:5px!important;box-shadow:0 12px 45px #000b,0 0 0 2px #e8cb7a55!important}
+.mushaf-single-page[data-mushaf-design="gold"]:before{inset:11px;border:2px solid #c9a65b;outline:1px solid #e8d7a0;outline-offset:3px}
+.mushaf-single-page[data-mushaf-design="gold"]:after{inset:20px;border:1px solid #a98135;box-shadow:inset 0 0 0 3px #c9a65b44}
+.mushaf-single-page[data-mushaf-design="emerald"]{border:8px double #4d8e69!important;border-radius:18px 18px 4px 4px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #e3cb8a!important}
+.mushaf-single-page[data-mushaf-design="emerald"]:before{inset:12px;border:2px solid #b58b43;border-radius:11px 11px 2px 2px;outline:1px dotted #5c9d76;outline-offset:4px}
+.mushaf-single-page[data-mushaf-design="emerald"]:after{inset:23px;border:1px dotted #97713a;border-radius:6px 6px 1px 1px}
+.mushaf-single-page[data-mushaf-design="blue"]{border:7px ridge #6d9cce!important;border-radius:12px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #d9e8f4!important}
+.mushaf-single-page[data-mushaf-design="blue"]:before{inset:10px;border:2px solid #6d9cce;outline:1px dashed #b8d9f5;outline-offset:4px}
+.mushaf-single-page[data-mushaf-design="blue"]:after{inset:22px;border:1px solid #4878a9;background:repeating-linear-gradient(45deg,transparent 0 7px,#6d9cce12 7px 8px)}
+.mushaf-single-page[data-mushaf-design="burgundy"]{border:8px double #a94f68!important;border-radius:22px 22px 5px 5px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #e4b7bf!important}
+.mushaf-single-page[data-mushaf-design="burgundy"]:before{inset:13px;border:2px solid #bd7583;border-radius:15px 15px 2px 2px;outline:1px solid #ecc4c8;outline-offset:4px}
+.mushaf-single-page[data-mushaf-design="burgundy"]:after{inset:24px;border:1px double #8a3f55;border-radius:7px 7px 1px 1px}
+.mushaf-single-page[data-mushaf-design="ivory"]{border:9px groove #c6b890!important;border-radius:3px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 3px #8a7850!important}
+.mushaf-single-page[data-mushaf-design="ivory"]:before{inset:12px;border:1px solid #8e7b51;outline:1px solid #d9cba6;outline-offset:4px}
+.mushaf-single-page[data-mushaf-design="ivory"]:after{inset:23px;border:1px dotted #a99870}
+.mushaf-single-page[data-mushaf-design="violet"]{border:8px outset #9274bd!important;border-radius:13px!important;box-shadow:0 12px 45px #000b,inset 0 0 0 2px #e0d1f2!important}
+.mushaf-single-page[data-mushaf-design="violet"]:before{inset:12px;border:2px solid #a58bc9;border-radius:6px;outline:1px dashed #d8c8f1;outline-offset:4px}
+.mushaf-single-page[data-mushaf-design="violet"]:after{inset:23px;border:1px solid #8368aa;background:repeating-linear-gradient(-45deg,transparent 0 8px,#a58bc911 8px 9px)}
 .mushaf-style-preview{overflow:hidden}
-.mushaf-style-choice[data-style="gold"] .mushaf-style-preview{border-style:double;border-width:5px}
-.mushaf-style-choice[data-style="emerald"] .mushaf-style-preview{border-style:double;border-radius:9px 9px 2px 2px}
+.mushaf-style-choice[data-style="gold"] .mushaf-style-preview{border-style:double;border-width:6px}
+.mushaf-style-choice[data-style="emerald"] .mushaf-style-preview{border-style:double;border-radius:11px 11px 2px 2px}
 .mushaf-style-choice[data-style="blue"] .mushaf-style-preview{border-style:ridge;border-radius:9px}
-.mushaf-style-choice[data-style="burgundy"] .mushaf-style-preview{border-style:double;border-width:6px;border-radius:12px 12px 2px 2px}
-.mushaf-style-choice[data-style="ivory"] .mushaf-style-preview{border-style:groove;border-width:5px}
-.mushaf-style-choice[data-style="violet"] .mushaf-style-preview{border-style:outset;border-width:5px;border-radius:8px}
+.mushaf-style-choice[data-style="burgundy"] .mushaf-style-preview{border-style:double;border-width:7px;border-radius:14px 14px 2px 2px}
+.mushaf-style-choice[data-style="ivory"] .mushaf-style-preview{border-style:groove;border-width:6px}
+.mushaf-style-choice[data-style="violet"] .mushaf-style-preview{border-style:outset;border-width:6px;border-radius:9px}
+/* A real single-sheet 3D turn: next page is revealed below while the sheet folds away */
+.mushaf-page-under{position:absolute;z-index:0;inset:0;overflow:hidden;opacity:0;pointer-events:none;background:#f7f0df}
+.mushaf-page-under img{display:block;width:100%;height:100%;object-fit:fill}
+#mushafRightImage{z-index:1;transition:opacity .12s}
+#mushafRightOverlay{z-index:2}
+.mushaf-flip-leaf{position:absolute;z-index:8;inset:0;display:none;pointer-events:none;transform-style:preserve-3d;perspective:1800px;backface-visibility:visible}
+.mushaf-flip-leaf.active{display:block}
+.mushaf-flip-face{position:absolute;inset:0;overflow:hidden;background:#f7f0df;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mushaf-flip-face img{display:block;width:100%;height:100%;object-fit:fill}
+.mushaf-flip-back{transform:rotateY(180deg)}
+.mushaf-flip-leaf.turn-next{transform-origin:left center;animation:mushafTurnForward .68s cubic-bezier(.42,0,.23,1) forwards}
+.mushaf-flip-leaf.turn-previous{transform-origin:right center;animation:mushafTurnBackward .68s cubic-bezier(.42,0,.23,1) forwards}
+.mushaf-single-page.is-turning .mushaf-page-under{opacity:1}
+.mushaf-single-page.is-turning>#mushafRightImage,.mushaf-single-page.is-turning>#mushafRightOverlay{visibility:hidden}
+.mushaf-single-page.is-turning .mushaf-page-under{z-index:2}
+.mushaf-single-page.is-turning .mushaf-flip-leaf{z-index:5}
+.mushaf-flip-leaf.turn-next .mushaf-flip-front,.mushaf-flip-leaf.turn-previous .mushaf-flip-front{box-shadow:inset 0 0 25px #44331735}
+.mushaf-flip-leaf.turn-next .mushaf-flip-back,.mushaf-flip-leaf.turn-previous .mushaf-flip-back{box-shadow:inset 0 0 22px #44331728}
+@keyframes mushafTurnForward{0%{transform:rotateY(0deg);filter:drop-shadow(0 0 0 #0000)}45%{filter:drop-shadow(-12px 7px 12px #0007)}100%{transform:rotateY(-180deg);filter:drop-shadow(-2px 2px 4px #0003)}}
+@keyframes mushafTurnBackward{0%{transform:rotateY(0deg);filter:drop-shadow(0 0 0 #0000)}45%{filter:drop-shadow(12px 7px 12px #0007)}100%{transform:rotateY(180deg);filter:drop-shadow(2px 2px 4px #0003)}}
+@media(prefers-reduced-motion:reduce){.mushaf-flip-leaf.turn-next,.mushaf-flip-leaf.turn-previous{animation-duration:.2s}}
 
 </style></head>
 <body>
@@ -621,8 +643,13 @@ body.mushaf-open{position:fixed!important;inset:0!important;width:100%!important
   </header>
   <main class="mushaf-reader-stage" id="mushafStage">
     <div class="mushaf-single-page" id="mushafSinglePage">
+      <div class="mushaf-page-under" id="mushafPageUnder" aria-hidden="true"><img id="mushafUnderImage" alt="" draggable="false"></div>
       <img id="mushafRightImage" alt="صفحة المصحف الشريف" draggable="false">
       <svg id="mushafRightOverlay" class="mushaf-ayah-overlay" viewBox="0 0 740 1150" preserveAspectRatio="none" aria-label="مواضع الآيات"></svg>
+      <div class="mushaf-flip-leaf" id="mushafFlipLeaf" aria-hidden="true">
+        <div class="mushaf-flip-face mushaf-flip-front"><img id="mushafFlipFront" alt="" draggable="false"></div>
+        <div class="mushaf-flip-face mushaf-flip-back"><img id="mushafFlipBack" alt="" draggable="false"></div>
+      </div>
     </div>
     <div class="mushaf-loading" id="mushafLoading">
       <span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b>
@@ -849,13 +876,39 @@ async function loadMushafSpread(page,animate){
  return true;
 }
 function preloadMushafImageQuiet(page){if(page>=1&&page<=604)fetchMushafImage(page).catch(()=>{})}
-function flipMushafSpread(direction){
+async function flipMushafSpread(direction){
  if(mushafTurning)return;
  const next=mushafCurrentPage+(direction>0?1:-1);
  if(next<1||next>604)return;
  if(mushafAutoChain)stopMushafRecitation();
+ const page=$('mushafSinglePage'),image=$('mushafRightImage'),under=$('mushafUnderImage'),leaf=$('mushafFlipLeaf'),front=$('mushafFlipFront'),back=$('mushafFlipBack');
+ if(!page||!image||!under||!leaf||!front||!back){loadMushafSpread(next,true);return}
  mushafTurning=true;
- loadMushafSpread(next,true).finally(()=>{mushafTurning=false});
+ try{
+  const nextSrc=await fetchMushafImage(next);
+  const currentSrc=image.currentSrc||image.src;
+  if(!currentSrc)throw new Error('صفحة المصحف الحالية غير جاهزة');
+  under.src=nextSrc;front.src=currentSrc;back.src=nextSrc;
+  leaf.className='mushaf-flip-leaf '+(direction>0?'turn-next':'turn-previous');
+  page.classList.add('is-turning');
+  void leaf.offsetWidth;
+  leaf.classList.add('active');
+  await new Promise(resolve=>{
+   let done=false;
+   const finish=()=>{if(done)return;done=true;leaf.removeEventListener('animationend',finish);resolve()};
+   leaf.addEventListener('animationend',finish,{once:true});
+   setTimeout(finish,780);
+  });
+  await loadMushafSpread(next,false);
+ }catch(error){
+  if(typeof showToast==='function')showToast('تعذر قلب الصفحة، حاول مرة أخرى');
+ }finally{
+  page.classList.remove('is-turning');
+  leaf.className='mushaf-flip-leaf';
+  under.removeAttribute('src');
+  front.removeAttribute('src');back.removeAttribute('src');
+  mushafTurning=false;
+ }
 }
 
 const MUSHAF_STYLES=[
