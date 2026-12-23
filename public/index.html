@@ -1226,7 +1226,7 @@ function setupMushafPageTurn(){
   const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
   if(!state.edgeDirection){
    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.12&&!state.longPressed){
-    const direction=dx<0?-1:1,nextPage=mushafCurrentPage+(direction>0?1:-1);
+    const direction=dx<0?1:-1,nextPage=mushafCurrentPage+direction;
     state.moved=true;clearHold();
     if(nextPage<1||nextPage>604)return;
     state.edgeDirection=direction;state.direction=direction;state.nextPage=nextPage;
