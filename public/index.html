@@ -1153,7 +1153,7 @@ async function settleMushafEdgeDrag(drag,commit){
    const ready=await prepareMushafEdgeDrag(drag);
    if(!ready)throw new Error('تعذر تجهيز الصفحة التالية');
    leaf.style.transition='transform .46s cubic-bezier(.22,.72,.18,1)';
-   leaf.style.transformOrigin=drag.direction>0?'left center':'right center';
+   leaf.style.transformOrigin=drag.direction>0?'right center':'left center';
    leaf.style.transform='rotateY('+(drag.direction>0?-180:180)+'deg)';
    await waitMushafTurnTransition(leaf,460);
    await loadMushafSpread(drag.nextPage,false);
