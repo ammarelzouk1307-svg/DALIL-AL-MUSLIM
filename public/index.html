@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d06"><meta name="description" content="دليل المسلم — رفيقك اليومي للقرآن والأذكار والصلاة">
 <title>دليل المسلم | نورٌ في يومك</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preload" as="image" href="https://images.unsplash.com/photo-1792399071659-13076bd2f2b0?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" fetchpriority="high"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#100d06;--panel:#211a0b;--panel2:#30230b;--gold:#e1bd68;--gold2:#f6dfa0;--green:#c28a12;--muted:#bcae8b;--line:#66501d;--white:#fff8e8;--shadow:0 18px 50px #0007}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding-bottom:100px;background:radial-gradient(ellipse at 90% -8%,#5e430b 0,transparent 34%),radial-gradient(ellipse at 0 45%,#3b2a08 0,transparent 30%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -144,9 +144,72 @@ body[data-theme="light"] .backline h2{color:#4b350b}
 }
 @media(min-width:700px){.prayer{padding:15px}.tile{min-height:140px}.hero{min-height:270px}}
 
+
+/* Premium Quran-first launch experience */
+.splash-premium{isolation:isolate;overflow:hidden;min-height:100svh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 38%,#5a400e 0%,#211704 34%,#100d06 74%);color:#fff0c8;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+.splash-premium.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-premium:before{content:"";position:absolute;inset:-35%;z-index:-2;background:repeating-conic-gradient(from 15deg at 50% 50%,#f6d77b08 0deg 3deg,transparent 3deg 15deg);mask-image:radial-gradient(circle,#000 0%,transparent 62%);animation:premiumPattern 65s linear infinite}
+.splash-premium:after{content:"";position:absolute;inset:12px;z-index:-1;border:1px solid #f3d17b20;border-radius:28px;pointer-events:none}
+.splash-light{position:absolute;width:70vw;height:70vw;max-width:540px;max-height:540px;border-radius:50%;filter:blur(55px);opacity:.18;pointer-events:none}
+.splash-light-one{top:4%;left:-25%;background:#f5c653;animation:lightDrift 9s ease-in-out infinite alternate}
+.splash-light-two{right:-28%;bottom:0;background:#a56c16;animation:lightDrift 11s ease-in-out infinite alternate-reverse}
+.premium-loading-content{width:min(100%,430px);margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.premium-loading-brand{display:flex;align-items:center;gap:9px;color:#e9cb83;font-size:10px;font-weight:800;letter-spacing:3px;margin:3px 0 20px}
+.premium-brand-symbol{display:grid;place-items:center;width:32px;height:32px;border:1px solid #d9b65d77;border-radius:11px;color:#f8dfa0;font-size:20px;background:linear-gradient(145deg,#9d741f55,#3b290855);box-shadow:0 0 24px #e7c66a1b}
+.premium-loading-brand i{width:6px;height:6px;border-radius:50%;background:#f1d48e;box-shadow:0 0 12px #f1d48e;animation:softPulse 1.8s infinite}
+.premium-quran-frame{width:min(78vw,330px);aspect-ratio:1/1.08;position:relative;margin:0 auto 19px;padding:8px;border:1px solid #d9b35c99;border-radius:27px;background:linear-gradient(145deg,#f7e3a633,#6b4a0b33);box-shadow:0 24px 65px #0009,0 0 0 7px #d9b35c0d,0 0 45px #d9b35c16;animation:quranFloat 5s ease-in-out infinite}
+.premium-quran-frame:before{content:"";position:absolute;inset:4px;border:1px solid #fff2;border-radius:22px;z-index:3;pointer-events:none}
+.premium-quran-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;border-radius:19px;filter:saturate(.88) contrast(1.04);background:linear-gradient(135deg,#5b410d,#160f04)}
+.premium-quran-halo{position:absolute;inset:-17px;border:1px solid #f1d38b34;border-radius:34px;transform:rotate(3deg);pointer-events:none}
+.premium-image-shade{position:absolute;inset:8px;border-radius:19px;background:linear-gradient(180deg,#0d080008 35%,#0c08004d 67%,#080600d9 100%);pointer-events:none}
+.premium-frame-corner{position:absolute;z-index:4;width:27px;height:27px;border-color:#ffe4a0;border-style:solid;filter:drop-shadow(0 0 5px #edc45e77)}
+.corner-one{top:15px;right:15px;border-width:2px 2px 0 0;border-radius:0 10px 0 0}
+.corner-two{bottom:15px;left:15px;border-width:0 0 2px 2px;border-radius:0 0 0 10px}
+.premium-frame-caption{position:absolute;z-index:4;bottom:20px;left:20px;right:20px;display:flex;flex-direction:column;gap:4px;color:#fff1cf;text-shadow:0 2px 10px #000;align-items:center}
+.premium-frame-caption span{font-size:10px;letter-spacing:2px;color:#f1d58f}
+.premium-frame-caption b{font-size:17px;font-weight:800}
+.premium-loading-title{font-size:clamp(28px,8vw,36px);font-weight:900;letter-spacing:.3px;color:#fff1c9;text-shadow:0 3px 20px #0008;margin-top:1px}
+.premium-loading-subtitle{margin-top:6px;font-size:11px;color:#d9c18b;letter-spacing:.4px}
+.premium-ayah{font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:2;color:#f5dca1;margin:19px 0 18px;text-shadow:0 2px 9px #0007}
+.premium-loading-track{height:4px;width:min(68vw,250px);position:relative;overflow:hidden;border-radius:20px;background:#fff2;border:1px solid #f3d78b28}
+.premium-loading-track span{display:block;position:absolute;top:0;bottom:0;width:38%;border-radius:20px;background:linear-gradient(90deg,transparent,#f3d17b,#fff1c7,#e4b64c,transparent);filter:drop-shadow(0 0 7px #f3d17b);animation:premiumSweep 1.55s cubic-bezier(.55,.05,.35,.95) infinite}
+.premium-loading-status{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:13px;min-height:18px;color:#e8d4a4;font-size:10px}
+.premium-loading-dots{display:flex;gap:4px}.premium-loading-dots i{width:4px;height:4px;background:#f1d48e;border-radius:50%;animation:dotBeat 1s infinite}.premium-loading-dots i:nth-child(2){animation-delay:.15s}.premium-loading-dots i:nth-child(3){animation-delay:.3s}
+.premium-loading-footer{font-size:9px;letter-spacing:1px;color:#b99a58;margin-top:24px;opacity:.85}
+.quran-feature-photo{display:block;width:100%;height:clamp(190px,48vw,270px);object-fit:cover;object-position:center 48%;border-radius:17px;border:1px solid #c59b4c88;box-shadow:0 12px 25px #0004}
+.quran-photo-credit{display:block;text-align:center;font-size:9px;color:var(--muted);margin-top:9px;text-decoration:none}
+.quran-photo-credit:active{color:var(--gold)}
+@keyframes premiumSweep{0%{transform:translateX(270%)}100%{transform:translateX(-270%)}}
+@keyframes quranFloat{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-7px) rotate(.7deg)}}
+@keyframes premiumPattern{to{transform:rotate(360deg)}}
+@keyframes lightDrift{to{transform:translate(14vw,-9vh) scale(1.18)}}
+@keyframes softPulse{50%{opacity:.38;transform:scale(.8)}}
+@keyframes dotBeat{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:390px){.splash-premium{padding-top:18px}.premium-loading-brand{margin-bottom:15px}.premium-quran-frame{width:min(73vw,285px);margin-bottom:15px}.premium-loading-title{font-size:29px}.premium-ayah{font-size:13px;margin:15px 0}.premium-loading-footer{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.splash-premium:before,.splash-light,.premium-quran-frame,.premium-loading-brand i,.premium-loading-track span,.premium-loading-dots i{animation:none!important}.premium-loading-track span{width:100%;transform:none;opacity:.75}.splash-premium{transition:opacity .2s ease,visibility .2s ease}}
+body[data-theme="light"] .premium-loading-content{color:#4a3308}
+
 </style></head>
 <body>
-<div class="splash" id="splash"><div style="text-align:center"><div class="splash-logo">☾</div><h1>دليل المسلم</h1><p>نورٌ في يومك، وسكينةٌ في قلبك</p><div class="loader"></div></div></div>
+<div class="splash splash-premium" id="splash" role="status" aria-live="polite">
+  <div class="splash-light splash-light-one"></div><div class="splash-light splash-light-two"></div>
+  <div class="premium-loading-content">
+    <div class="premium-loading-brand"><span class="premium-brand-symbol">۞</span><span>DALIL AL-MUSLIM</span><i></i></div>
+    <div class="premium-quran-frame">
+      <div class="premium-quran-halo"></div>
+      <img id="splashQuranImage" src="https://images.unsplash.com/photo-1792399071659-13076bd2f2b0?auto=format&fit=crop&w=1200&q=82" alt="مصحف مفتوح بزخارف إسلامية على صفحاته" fetchpriority="high" decoding="async">
+      <div class="premium-image-shade"></div>
+      <div class="premium-frame-corner corner-one"></div><div class="premium-frame-corner corner-two"></div>
+      <div class="premium-frame-caption"><span>كِتَابُ اللهِ</span><b>نورٌ وطمأنينة</b></div>
+    </div>
+    <div class="premium-loading-title">دليل المسلم</div>
+    <div class="premium-loading-subtitle">رفيقك إلى السكينة كل يوم</div>
+    <div class="premium-ayah">﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴾</div>
+    <div class="premium-loading-track"><span></span></div>
+    <div class="premium-loading-status"><span id="splashStatus">نجهّز لك مساحة من السكينة</span><b class="premium-loading-dots"><i></i><i></i><i></i></b></div>
+    <div class="premium-loading-footer">اللَّهُمَّ اجْعَلِ الْقُرْآنَ رَبِيعَ قُلُوبِنَا</div>
+  </div>
+</div>
 <header><div class="brand"><div class="brand-mark">☾</div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
 <section id="home" class="page active">
@@ -157,7 +220,7 @@ body[data-theme="light"] .backline h2{color:#4b350b}
 <button class="tile" onclick="showPage('quran')"><div class="ico">۞</div><b>القرآن الكريم</b><small>تلاوة وتدبر</small></button><button class="tile" onclick="showPage('adhkar')"><div class="ico">🤲</div><b>الأذكار</b><small>صباح ومساء</small></button><button class="tile" onclick="showPage('tasbeeh')"><div class="ico">📿</div><b>المسبحة</b><small>سبّح واذكر</small></button><button class="tile" onclick="showPage('prayer')"><div class="ico">🕌</div><b>الصلاة</b><small>المواقيت والتنبيهات</small></button><button class="tile" onclick="showPage('qibla')"><div class="ico">🧭</div><b>اتجاه القبلة</b><small>اعرف اتجاهك</small></button><button class="tile" onclick="showPage('dua')"><div class="ico">✨</div><b>الأدعية</b><small>أدعية مختارة</small></button><button class="tile" onclick="showPage('calendar')"><div class="ico">🌙</div><b>التقويم الهجري</b><small>التاريخ والمناسبات</small></button><button class="tile" onclick="showPage('settings')"><div class="ico">⚙</div><b>الإعدادات</b><small>خصص تجربتك</small></button>
 </div>
 <div class="quick-actions"><button class="quick-action" onclick="showPage('qibla')"><span>🧭</span> اتجاه القبلة</button><button class="quick-action" onclick="showPage('dua')"><span>🤲</span> أدعية</button><button class="quick-action" onclick="showPage('calendar')"><span>🌙</span> هجري</button></div>
-<div class="section-head"><h3>لحظة تدبّر</h3><span>رسالة اليوم</span></div><div class="panel" style="text-align:center"><img src="./quran-art.svg" alt="مصحف مفتوح" style="width:100%;height:115px;object-fit:contain;margin-bottom:4px"><div style="font-size:18px;line-height:2">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div><div class="muted" style="font-size:11px;margin-top:8px">سورة هود • 88</div></div>
+<div class="section-head"><h3>لحظة تدبّر</h3><span>رسالة اليوم</span></div><div class="panel" style="text-align:center"><img class="quran-feature-photo" src="https://images.unsplash.com/photo-1792399071659-13076bd2f2b0?auto=format&fit=crop&w=1200&q=82" alt="مصحف مفتوح بزخارف إسلامية" loading="lazy" decoding="async"><a class="quran-photo-credit" href="https://unsplash.com/photos/open-quran-with-ornate-floral-borders-0kHtVX0jcDo" target="_blank" rel="noopener noreferrer">صورة المصحف: AmirHadi Manavi Moghadam · Unsplash</a><div style="font-size:18px;line-height:2">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div><div class="muted" style="font-size:11px;margin-top:8px">سورة هود • 88</div></div>
 </section>
 <section id="quran" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>القرآن الكريم</h2></div><div class="panel"><div class="eyebrow">كِتَابُ اللهِ</div><h3>اقرأ بتدبر وطمأنينة</h3><p class="muted" style="font-size:12px;line-height:1.9">اختر سورة لعرض آياتها. يحتاج تحميل النص إلى اتصال بالإنترنت.</p><div class="row"><select id="surahSelect" class="field" style="flex:1"><option>جارٍ تجهيز السور...</option></select><button class="gold-btn" onclick="loadSurah()">اقرأ السورة</button></div><div id="quranText" style="margin-top:15px"><div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="muted" style="text-align:center;font-size:12px">اختر سورة للبدء</p></div></div></section>
 <section id="adhkar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأذكار اليومية</h2></div><div class="row"><button class="soft-btn" onclick="renderAdhkar('morning')">أذكار الصباح</button><button class="soft-btn" onclick="renderAdhkar('evening')">أذكار المساء</button><button class="soft-btn" onclick="renderAdhkar('sleep')">أذكار النوم</button></div><div id="adhkarList" class="list"></div></section>
@@ -172,12 +235,15 @@ body[data-theme="light"] .backline h2{color:#4b350b}
 <script>
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+
+function finishPremiumSplash(){const splash=$('splash');if(!splash||splash.dataset.finished==='1')return;splash.dataset.finished='1';const status=$('splashStatus');if(status)status.textContent='أهلاً بك في دليل المسلم';splash.classList.add('hide');setTimeout(()=>{if(splash.isConnected)splash.remove()},1000)}
+function startPremiumSplash(){const splash=$('splash');if(!splash)return;const image=$('splashQuranImage');const imageReady=(!image||image.complete)?Promise.resolve():new Promise(resolve=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',resolve,{once:true})});const pageReady=document.readyState==='complete'?Promise.resolve():new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));Promise.all([imageReady,pageReady]).then(()=>{const status=$('splashStatus');if(status)status.textContent='اكتمل التجهيز';setTimeout(finishPremiumSplash,320)});setTimeout(finishPremiumSplash,4800)}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri()}
 function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";document.body.dataset.theme=safeTheme;localStorage.setItem("dalil_theme",safeTheme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=safeTheme==="light"?"#fff8e8":"#100d06";if($("themeSelect"))$("themeSelect").value=safeTheme}
 function changeTheme(theme){applyTheme(theme);showToast(theme==="light"?"تم تفعيل الوضع الذهبي الفاتح":"تم تفعيل الوضع الذهبي الداكن")}
 function dateInit(){const d=new Date();$('todayDate').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});$('gregDate').textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}
-function init(){applyTheme(localStorage.getItem("dalil_theme")||"dark");$('vibrateToggle').checked=localStorage.getItem('dalil_vibrate')!=='0';dateInit();$('count').textContent=count;$('totalCount').textContent=total;$('zikrSelect').value=currentZikr;surahs.forEach((s,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' - '+s;$('surahSelect').append(o)});renderAdhkar('morning');renderDuas();loadPrayerByCity();setTimeout(()=>$('splash').classList.add('hide'),1250)}
+function init(){applyTheme(localStorage.getItem("dalil_theme")||"dark");$('vibrateToggle').checked=localStorage.getItem('dalil_vibrate')!=='0';dateInit();$('count').textContent=count;$('totalCount').textContent=total;$('zikrSelect').value=currentZikr;surahs.forEach((s,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' - '+s;$('surahSelect').append(o)});renderAdhkar('morning');renderDuas();loadPrayerByCity();}
 async function loadSurah(){const n=Number($('surahSelect').value);$('quranText').innerHTML='<p class="muted" style="text-align:center">جارٍ تحميل السورة...</p>';try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');const j=await r.json();if(j.code!==200)throw Error();$('quranText').innerHTML='<h3 style="text-align:center;color:var(--gold)">'+j.data.name+'</h3>'+j.data.ayahs.map(a=>'<div class="ayah">'+escapeHTML(a.text)+' <span class="ayah-num">۞ '+a.numberInSurah+'</span></div>').join('')}catch(e){$('quranText').innerHTML='<p class="muted" style="text-align:center">تعذر التحميل. تحقق من الإنترنت وحاول مجدداً.</p>'}}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const adhkar={morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],sleep:[['باسمك اللهم أموت وأحيا.',1],['اللهم قني عذابك يوم تبعث عبادك.',3],['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',34]]};
@@ -201,6 +267,7 @@ function requestNotifications(){if(!('Notification'in window)){showToast('الم
 function clearData(){if(confirm('هل أنت متأكد؟ سيتم حذف تقدم المسبحة والإعدادات المحفوظة.')){['dalil_count','dalil_total','dalil_zikr','dalil_vibrate'].forEach(k=>localStorage.removeItem(k));count=0;total=0;$('count').textContent=0;$('totalCount').textContent=0;showToast('تم مسح البيانات المحلية')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else showToast('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية')}
 init();
+startPremiumSplash();
 if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 <!-- Refresh production deployment: gold theme and appearance selector -->
