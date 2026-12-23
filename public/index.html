@@ -324,6 +324,14 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:420px){.mushaf-book{width:min(100vw,61.8dvh)}}
 @media(prefers-reduced-motion:reduce){.mushaf-paper,.mushaf-scan,.mushaf-scan-loading,.premium-loading-track span{transition:none!important}}
 
+
+/* Printed reverse side of each leaf: the turned page remains physically joined to its next side */
+.mushaf-paper{backface-visibility:visible!important}
+.mushaf-scan{backface-visibility:hidden!important}
+.mushaf-sheet-back{position:absolute;inset:0;z-index:2;overflow:hidden;transform:rotateY(180deg);backface-visibility:hidden;background:#f2e5c7;box-shadow:inset 0 0 20px #886f3d22}
+.mushaf-sheet-back img{display:block;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mushaf-paper.is-dragging .mushaf-sheet-back{filter:brightness(.96)}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -375,6 +383,7 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
       <div class="mushaf-page-stack" aria-hidden="true"></div>
       <article class="mushaf-paper" id="mushafPaper">
         <img class="mushaf-scan" id="mushafScan" alt="صفحة من المصحف الشريف" draggable="false">
+        <div class="mushaf-sheet-back" aria-hidden="true"><img id="mushafBackScan" alt="" draggable="false"></div>
         <div class="mushaf-scan-loading show" id="mushafScanLoading"><b>فتح المصحف الشريف</b><small>جارٍ تحميل صورة الصفحة الأصلية</small></div>
       </article>
       <div class="mushaf-binding" aria-hidden="true"></div>
@@ -409,7 +418,7 @@ async function startPremiumSplash(){
   {label:'نجهّز صورة البداية',run:()=>preloadSplashAsset($('splashQuranImage')?.src)},
   {label:'نحمّل صورة المسجد',run:()=>preloadSplashAsset(document.querySelector('.hero-art')?.src)},
   {label:'نجهّز صورة المصحف',run:()=>preloadSplashAsset(document.querySelector('.quran-feature-photo')?.src)},
-  {label:'نحمّل أول صفحة من المصحف',run:()=>fetchMushafScan(1)},
+  {label:'نجهّز أول صفحات المصحف',run:()=>Promise.all([fetchMushafScan(1),fetchMushafScan(2),fetchMushafScan(3)])},
   {label:'نحدّث مواقيت الصلاة والتاريخ',run:()=>Promise.allSettled([window.dalilPrayerReady,window.dalilHijriReady].filter(Boolean))}
  ];
  let finished=0;
@@ -459,37 +468,45 @@ function fetchMushafScan(page){
  });
  mushafScanCache.set(page,task);
  task.catch(()=>mushafScanCache.delete(page));
- if(mushafScanCache.size>18){const first=[...mushafScanCache.keys()].find(k=>k!==page);if(first!==undefined)mushafScanCache.delete(first)}
+ if(mushafScanCache.size>24){const first=[...mushafScanCache.keys()].find(k=>k!==page);if(first!==undefined)mushafScanCache.delete(first)}
  return task;
 }
 function preloadMushafPage(page){if(page>=1&&page<=604)fetchMushafScan(page).catch(()=>{})}
-async function setMushafUnderPage(page){
- const under=$('mushafUnderScan');if(!under)return;
+async function prepareMushafLayers(page,direction){
+ const backPage=Math.max(1,Math.min(604,page+direction));
+ const underPage=Math.max(1,Math.min(604,page+direction*2));
  const token=++mushafUnderRequest;
- page=Math.max(1,Math.min(604,Number(page)||mushafCurrentPage));
- try{
-  const src=await fetchMushafScan(page);
-  if(token===mushafUnderRequest){under.src=src;under.dataset.page=String(page)}
- }catch(e){
-  if(token===mushafUnderRequest){const current=$('mushafScan');if(current&&current.src)under.src=current.src}
- }
+ const [backResult,underResult]=await Promise.allSettled([fetchMushafScan(backPage),fetchMushafScan(underPage)]);
+ if(token!==mushafUnderRequest||mushafCurrentPage!==page)return;
+ const current=$('mushafScan')?.src||'';
+ const back=$('mushafBackScan'),under=$('mushafUnderScan');
+ if(back)back.src=backResult.status==='fulfilled'?backResult.value:current;
+ if(under)under.src=underResult.status==='fulfilled'?underResult.value:(back?.src||current);
 }
 async function loadMushafPage(page,direction){
  page=Math.max(1,Math.min(604,Math.round(Number(page)||1)));
  if(mushafBusy)return false;
  mushafBusy=true;
- const scan=$('mushafScan'),loading=$('mushafScanLoading'),paper=$('mushafPaper');
+ const scan=$('mushafScan'),back=$('mushafBackScan'),under=$('mushafUnderScan'),loading=$('mushafScanLoading');
  const hadPage=!!(scan&&scan.getAttribute('src'));
  if(loading&&!hadPage){loading.classList.add('show');loading.innerHTML='<b>فتح المصحف الشريف</b><small>جارٍ تحميل صورة الصفحة الأصلية</small>'}
  if(scan&&hadPage)scan.style.opacity='.72';
  try{
-  const src=await fetchMushafScan(page);
+  const backPage=page<604?page+1:page;
+  const underPage=page<603?page+2:backPage;
+  const [mainResult,backResult,underResult]=await Promise.allSettled([
+   fetchMushafScan(page),fetchMushafScan(backPage),fetchMushafScan(underPage)
+  ]);
+  if(mainResult.status!=='fulfilled')throw mainResult.reason||new Error('Page unavailable');
+  const src=mainResult.value;
   scan.src=src;scan.alt='صفحة '+page.toLocaleString('ar-EG')+' من المصحف الشريف';scan.style.opacity='1';scan.onclick=null;
+  if(back)back.src=backResult.status==='fulfilled'?backResult.value:src;
+  if(under)under.src=underResult.status==='fulfilled'?underResult.value:(back?back.src:src);
   if(loading){loading.classList.remove('show');loading.onclick=null}
   mushafCurrentPage=page;
+  mushafUnderRequest++;
   try{localStorage.setItem('dalil_mushaf_last_page',String(page))}catch(e){}
-  await setMushafUnderPage(page<604?page+1:page);
-  preloadMushafPage(page+1);preloadMushafPage(page-1);
+  preloadMushafPage(page-1);preloadMushafPage(page-2);preloadMushafPage(page+1);preloadMushafPage(page+2);
   return true;
  }catch(error){
   if(loading){loading.innerHTML='<b>تعذر تحميل الصفحة</b><small>تحقق من الإنترنت ثم المس هنا لإعادة المحاولة</small>';loading.classList.add('show');loading.onclick=()=>{if(!mushafBusy)loadMushafPage(page,0)}}
@@ -534,7 +551,7 @@ function resetMushafSheet(paper){
 }
 function settleMushafSwipe(paper,commit,direction){
  paper.classList.remove('is-dragging');
- paper.style.transition='transform .34s cubic-bezier(.2,.72,.2,1),filter .34s ease';
+ paper.style.transition='transform .38s cubic-bezier(.2,.72,.2,1),filter .38s ease';
  if(commit){
   const hinge=direction>0?'left center':'right center';
   const angle=direction>0?180:-180;
@@ -545,10 +562,10 @@ function settleMushafSwipe(paper,commit,direction){
    const next=mushafCurrentPage+(direction>0?1:-1);
    await loadMushafPage(next,0);
    resetMushafSheet(paper);mushafTurning=false;
-  },350);
+  },390);
  }else{
   paper.style.transform='perspective(1800px) rotateY(0deg)';
-  setTimeout(()=>resetMushafSheet(paper),350);
+  setTimeout(()=>resetMushafSheet(paper),390);
  }
 }
 (function bindMushafGestures(){
@@ -561,7 +578,7 @@ function settleMushafSwipe(paper,commit,direction){
   if(!edge)return;
   const direction=edge==='right'?1:-1;
   const target=mushafCurrentPage+direction;
-  if(target>=1&&target<=604)setMushafUnderPage(target);
+  if(target>=1&&target<=604)prepareMushafLayers(mushafCurrentPage,direction);
   mushafPointerState={id:e.pointerId,startX:e.clientX,startY:e.clientY,edge,rect,progress:0,horizontal:false};
   try{paper.setPointerCapture(e.pointerId)}catch(error){}
  });
@@ -601,7 +618,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')flipMushafPage(1);
  if(e.key==='ArrowRight')flipMushafPage(-1);
 });
-
 
 async function loadSurah(){
  const n=Number($('surahSelect').value);
