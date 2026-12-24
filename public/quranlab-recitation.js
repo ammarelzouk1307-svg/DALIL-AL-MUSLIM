@@ -806,7 +806,14 @@
       }
       if (!isCurrent()) return;
 
-      let judgement = { status: "unclear", flags: [], reason: "تعذر إنهاء تحليل الصوت." };
+      let judgement = {
+        status: "unclear", flags: [],
+        reason: finishError
+          ? "تعذر إنهاء تحليل الصوت."
+          : speechChunks === 0
+            ? "لم نلتقط صوت تلاوة واضحًا."
+            : "تعذر إكمال التحكيم."
+      };
       if (!finishError && wholeTakeHeads && calibration && speechChunks > 0) {
         try {
           judgement = await qlBuildJudgement(
@@ -878,7 +885,46 @@
         setMushafRecitationHeard(heardMessage, judgement.status === "mixed" ? "error" :
           judgement.status === "correct" ? "good" : "");
       }
-      if (typeof setMushafMemorizeDockStatus === "function") {
+      const nextIndex = appSession.index + 1;
+      const hasNextAyah = nextIndex < appSession.verses.length;
+      if (hasNextAyah) {
+        appSession.index = nextIndex;
+        appSession.wordIndex = 0;
+        appSession.expectedWords = null;
+        appSession.expectedRawWords = null;
+        appSession.partialText = "";
+        appSession.processing = false;
+        appSession.tashkeelDetected = false;
+        appSession.mistakes = 0;
+
+        const nextVerse = appSession.verses[nextIndex];
+        const nextGlobalAyah = Number(nextVerse?.number || 0);
+        const nextPage = Number(mushafPageByAyah.get(nextGlobalAyah) || mushafCurrentPage);
+        if (activeTake === take) activeTake = null;
+        if (nextPage && nextPage !== mushafCurrentPage) {
+          await loadMushafSpread(nextPage, true);
+        }
+        if (!isCurrent()) return;
+        if (nextGlobalAyah) {
+          mushafSelectedAyah = nextGlobalAyah;
+          mushafSelectedPage = nextPage || mushafCurrentPage;
+          setMushafAyahHighlight(nextGlobalAyah, "selected");
+          refreshMushafRecitationVerseVisuals();
+        }
+        setMushafRecitationHeard(
+          "انتهى تسميع الآية السابقة. استعد للآية التالية.",
+          ""
+        );
+        if (typeof setMushafMemorizeDockStatus === "function") {
+          setMushafMemorizeDockStatus(
+            "الآية التالية جاهزة. سيبدأ الاستماع تلقائيًا — اقرأ من بداية الآية."
+          );
+        }
+        window.setTimeout(() => {
+          if (!isCurrent() || !appSession.active || getAppSession() !== appSession) return;
+          window.startMushafRecitationRecognition();
+        }, 1200);
+      } else if (typeof setMushafMemorizeDockStatus === "function") {
         setMushafMemorizeDockStatus(
           judgement.status === "unclear"
             ? "لم يصدر حكم. " + (judgement.reason || "أعد التسميع.")
@@ -900,7 +946,14 @@
 
   window.stopMushafRecitation = function () {
     takeSequence++;
+    const pendingTake = activeTake;
     activeTake = null;
+    if (pendingTake && typeof pendingTake.cancel === "function") {
+      try {
+        const cancelled = pendingTake.cancel();
+        if (cancelled && typeof cancelled.catch === "function") cancelled.catch(() => {});
+      } catch (_) {}
+    }
     if (typeof arabicStop === "function") return arabicStop.apply(this, arguments);
   };
 })();
