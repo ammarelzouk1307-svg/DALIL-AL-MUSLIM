@@ -81,6 +81,14 @@ export async function createSession(env, userId) {
   return sessionCookie(token);
 }
 
+export async function deleteCurrentSession(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token) return false;
+  const tokenHash = await sha256Hex(token);
+  await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(tokenHash).run();
+  return true;
+}
+
 export async function getSessionUser(request, env) {
   const token = getCookie(request, SESSION_COOKIE);
   if (!token) return null;
