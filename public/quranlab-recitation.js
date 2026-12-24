@@ -788,7 +788,6 @@
         // Strict calibration is measured against the CPU engine. Accelerated
         // backends can shift the CTC heads enough to create false site flags.
         backend: "cpu",
-        pace: "fast",
         heads: ["log_probs", "inter1_log_probs", "timing_log_probs", "gem", "attr_qalqalah"]
       });
       activeTake = take;
