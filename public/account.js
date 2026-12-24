@@ -1,12 +1,21 @@
 (function(){
 'use strict';
-const VERSION='57';
+const VERSION='58';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;
 const PHOTO_DB='dalil-account-photos';
 function openPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('تخزين الصور غير مدعوم في هذا المتصفح.'));return}const request=indexedDB.open(PHOTO_DB,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos')};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('تعذر فتح مساحة حفظ الصور.'))})}
 async function saveStoredPhoto(userId,blob){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(blob,userId);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||new Error('تعذر حفظ الصورة.'))};tx.onabort=()=>{db.close();reject(tx.error||new Error('تم إيقاف حفظ الصورة.'))}})}
 async function readStoredPhoto(userId){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readonly'),request=tx.objectStore('photos').get(userId);request.onsuccess=()=>{const value=request.result||null;db.close();resolve(value)};request.onerror=()=>{db.close();reject(request.error||new Error('تعذر قراءة الصورة.'))}})}
+async function deleteStoredPhoto(userId){
+ const db=await openPhotoDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(userId);
+  tx.oncomplete=()=>{db.close();resolve(true)};
+  tx.onerror=()=>{db.close();reject(tx.error||new Error('تعذر حذف صورة الحساب.'))};
+  tx.onabort=()=>{db.close();reject(tx.error||new Error('تم إيقاف حذف صورة الحساب.'))};
+ });
+}
 async function preparePhoto(file){if(!file||!file.type||!file.type.startsWith('image/'))throw new Error('اختار ملف صورة صالح.');if(file.size>12*1024*1024)throw new Error('حجم الصورة كبير؛ اختار صورة أقل من 12 ميجابايت.');if(typeof createImageBitmap!=='function')throw new Error('المتصفح لا يدعم تجهيز الصور محليًا.');const bitmap=await createImageBitmap(file);const scale=Math.min(1,640/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');if(!ctx){bitmap.close();throw new Error('تعذر تجهيز الصورة.')}ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));if(!blob)throw new Error('تعذر ضغط الصورة.');return blob}
 function clearPhotoPreview(){if(selectedPhotoUrl){URL.revokeObjectURL(selectedPhotoUrl);selectedPhotoUrl=null}const box=$('accountPhotoPreview');if(box)box.textContent='👤'}
 function previewAccountPhoto(input){const file=input&&input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){$('accountError').textContent='اختار ملف صورة صالح.';input.value='';return}if(file.size>12*1024*1024){$('accountError').textContent='حجم الصورة كبير؛ اختار صورة أقل من 12 ميجابايت.';input.value='';return}selectedPhotoFile=file;$('accountError').textContent='';if(selectedPhotoUrl)URL.revokeObjectURL(selectedPhotoUrl);selectedPhotoUrl=URL.createObjectURL(file);const box=$('accountPhotoPreview');if(box)box.innerHTML='<img src="'+selectedPhotoUrl+'" alt="معاينة صورة الحساب">'}
@@ -69,7 +78,26 @@ function showGate(){setAccountMode(loadUsers().length?'login':'register');$('acc
 function finishLogin(user){currentUser=user;localStorage.setItem('dalil_active_user',user.id);$('accountGate').classList.remove('open');$('accountNameLabel').textContent='مرحبًا، '+user.name;$('welcomeUserTitle').textContent='أهلاً بك يا '+user.name+' 🌙';markUserActive();saveUser();showStoredPhoto(user);startLeaderboardLive();const page=user.lastPage||'home';if(page==='quran'){window.showPage('home');const pg=Number(localStorage.getItem('dalil_mushaf_last_page'))||604;setTimeout(()=>{if(typeof window.openMushafReader==='function')window.openMushafReader(pg)},260)}else window.showPage(document.getElementById(page)?page:'home');renderLeaderboard();setTimeout(()=>{if(localStorage.getItem('dalil_seen_release_version')!==VERSION)openReleaseNotes(false)},750)}
 async function submitAccount(){if(accountBusy)return;const name=$('accountNameInput').value.trim().replace(/\s+/g,' '),password=$('accountPasswordInput').value;if(name.length<2){$('accountError').textContent='اكتب اسمًا من حرفين على الأقل.';return}if(password.length<6){$('accountError').textContent='كلمة المرور لازم تكون 6 أحرف على الأقل.';return}accountBusy=true;$('accountSubmitButton').disabled=true;$('accountSubmitButton').textContent='جارٍ التحقق...';try{const users=loadUsers(),key=name.toLocaleLowerCase();let user=users.find(u=>(u.name||'').toLocaleLowerCase()===key);if(accountMode==='register'){if(user){$('accountError').textContent='الاسم ده مسجل بالفعل على هذا الجهاز. ادخل لحسابك أو اختار اسمًا آخر.';return}const salt=hex(crypto.getRandomValues(new Uint8Array(16))),passwordHash=await hashPassword(password,salt);user={id:'u-'+Date.now().toString(36)+'-'+hex(crypto.getRandomValues(new Uint8Array(5))),name,salt,passwordHash,points:0,listenSeconds:0,claims:{},lastPage:'home',createdAt:Date.now()};users.push(user);saveUsers(users);if(selectedPhotoFile){try{const photo=await preparePhoto(selectedPhotoFile);await saveStoredPhoto(user.id,photo)}catch(photoError){showToast(photoError.message||'تم إنشاء الحساب لكن تعذر حفظ الصورة.')}}}else{if(!user){$('accountError').textContent='الحساب غير موجود على هذا الجهاز. أنشئ حسابًا جديدًا أولًا.';return}const check=await hashPassword(password,user.salt);if(check!==user.passwordHash){$('accountError').textContent='كلمة المرور غير صحيحة.';return}if(selectedPhotoFile){try{const photo=await preparePhoto(selectedPhotoFile);await saveStoredPhoto(user.id,photo);invalidateLeaderboardPhoto(user.id)}catch(photoError){showToast(photoError.message||'تعذر حفظ صورة البروفايل.')}}}finishLogin(user);if(localStorage.getItem('dalil_seen_release_version')!==VERSION)pendingAccountCardUser=user;else setTimeout(()=>showAccountCard(user),900)}catch(error){$('accountError').textContent=error.message||'تعذر إكمال العملية. حاول مرة أخرى.'}finally{accountBusy=false;$('accountSubmitButton').disabled=false;$('accountSubmitButton').textContent=accountMode==='register'?'إنشاء الحساب':'دخول'}}
 function restoreSession(){const id=localStorage.getItem('dalil_active_user'),user=loadUsers().find(u=>u.id===id);if(user){finishLogin(user)}else{localStorage.removeItem('dalil_active_user');showGate()}}
-function logout(){if(!confirm('هل أنت متأكد من تسجيل الخروج؟ سيظل حسابك وتقدمك محفوظين على هذا الجهاز.'))return;saveUser();localStorage.removeItem('dalil_active_user');currentUser=null;stopClock();stopLeaderboardLive();showGate()}
+async function logout(){
+ if(!currentUser){showGate();return}
+ const user=currentUser,userId=user.id;
+ if(!confirm('تأكيد حذف الحساب نهائيًا؟ سيتم حذف اسم الحساب وكلمة مروره المحفوظة وتقدمه ونقاطه وسجل الاستماع وصورة الملف الشخصي من هذا الجهاز. لن يمكن استرجاعها.'))return;
+ stopClock();stopLeaderboardLive();
+ localStorage.removeItem('dalil_active_user');
+ const users=loadUsers().filter(item=>item.id!==userId);saveUsers(users);
+ currentUser=null;pendingAccountCardUser=null;accountCardBlob=null;
+ if(accountCardObjectUrl){URL.revokeObjectURL(accountCardObjectUrl);accountCardObjectUrl=null}
+ const cardPreview=$('accountCardPreview');if(cardPreview)cardPreview.removeAttribute('src');
+ $('accountCardModal')?.classList.remove('open');
+ invalidateLeaderboardPhoto(userId);
+ if(settingsPhotoUrl){URL.revokeObjectURL(settingsPhotoUrl);settingsPhotoUrl=null}
+ const avatar=$('accountSettingsAvatar');if(avatar)avatar.textContent='👤';
+ $('accountNameLabel').textContent='الحساب الشخصي';
+ $('welcomeUserTitle').textContent='أهلاً بك في دليل المسلم 🌙';
+ try{await deleteStoredPhoto(userId);showToast('تم حذف الحساب وبياناته وصورته نهائيًا من هذا الجهاز.')}
+ catch(error){showToast('تم حذف الحساب، لكن تعذر حذف صورة الحساب من التخزين المحلي.')}
+ renderLeaderboard();showGate();
+}
 function openReleaseNotes(manual){$('releaseVersion').textContent='الإصدار '+VERSION;$('releaseModal').classList.add('open');if(manual)$('releaseModal').dataset.manual='1'}
 function closeReleaseNotes(){localStorage.setItem('dalil_seen_release_version',VERSION);$('releaseModal').classList.remove('open');delete $('releaseModal').dataset.manual;if(pendingAccountCardUser){const user=pendingAccountCardUser;pendingAccountCardUser=null;setTimeout(()=>showAccountCard(user),260)}}
 function secondsLabel(n){n=Math.max(0,Math.floor(n||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+' س '+m+' د':m?m+' د '+s+' ث':s+' ث'}
