@@ -1756,6 +1756,8 @@ body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
 .prayer-notify-status{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.7}
 .prayer-notify-status.enabled{color:#9fe2b0}
 .mushaf-ayah-hit.heard polygon{fill:rgba(255,255,255,.48);stroke:rgba(255,255,255,.95);stroke-width:2;filter:drop-shadow(0 0 5px #fff9);animation:mushafHeardFlash .75s cubic-bezier(.2,.8,.2,1) both}
+.mushaf-ayah-hit.hearing polygon{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.82);stroke-width:1.5;filter:drop-shadow(0 0 5px #fff8);animation:mushafHearingPulse .95s ease-in-out infinite}
+@keyframes mushafHearingPulse{50%{fill:rgba(255,255,255,.45);filter:drop-shadow(0 0 9px #fff)}}
 @keyframes mushafHeardFlash{0%{fill:rgba(255,255,255,0);opacity:.35;filter:drop-shadow(0 0 0 #fff0)}45%{fill:rgba(255,255,255,.72);opacity:1;filter:drop-shadow(0 0 10px #fff)}100%{fill:rgba(255,255,255,.48);opacity:1;filter:drop-shadow(0 0 5px #fff9)}}
 .mushaf-recitation-controls{display:grid;grid-template-columns:1fr;gap:7px;width:100%;padding:7px;border:1px solid #d9bb7055;border-radius:12px;background:#ffffff08}
 .mushaf-recitation-controls[hidden]{display:none!important}
@@ -2793,6 +2795,7 @@ async function acceptMushafRecitationVerse(session,heard){
  if(best>=0.84||combinedNorm===expectedNorm||combinedNorm.includes(expectedNorm)){
   const accepted=Number(current.number);
   session.heard.add(accepted);session.partialText='';
+  document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
   const visiblePage=mushafPageByAyah.get(accepted)||mushafCurrentPage;
   if(visiblePage===mushafCurrentPage)setMushafAyahHighlight(accepted,'heard');
   setMushafRecitationHeard('ممتاز! تم تسميع الآية '+accepted.toLocaleString('ar-EG')+' بنجاح.','good');
@@ -2814,6 +2817,7 @@ async function acceptMushafRecitationVerse(session,heard){
   setMushafMemorizeDockStatus('سمعت جزءًا من الآية. كمّل القراءة، ولم يتم احتسابها بعد.');
  }else{
   session.partialText='';
+  document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
   setMushafRecitationHeard('خلط في الآية '+Number(current.number).toLocaleString('ar-EG')+': '+heard,'error');
   setMushafMemorizeDockStatus('فيه اختلاف في الكلمات. راجع الآية وحاول مرة ثانية.');
  }
@@ -2842,6 +2846,8 @@ function startMushafRecitationRecognition(){
   }
   if(interim){
    setMushafRecitationHeard('أسمعك: '+interim,'');
+   const current=session.verses[session.index];
+   if(current)document.querySelectorAll('.mushaf-ayah-hit').forEach(hit=>hit.classList.toggle('hearing',Number(hit.dataset.ayah)===Number(current.number)));
    setMushafMemorizeDockStatus('ممتاز، كمّل الآية. يظهر النص هنا أثناء التسميع.');
   }
   if(finalText)acceptMushafRecitationVerse(session,finalText);
@@ -2950,7 +2956,7 @@ function repeatMushafMemorizeAyah(){
 function stopMushafMemorize(){
  if(mushafMemorizeSession)mushafMemorizeSession.active=false;
  mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
- document.querySelectorAll('.mushaf-ayah-hit.heard').forEach(hit=>hit.classList.remove('heard'));
+ document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('heard','hearing'));
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
  $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode');closeMushafModeMenu();updateMushafModeMenu();
  const heard=$('mushafRecitationHeard');if(heard){heard.textContent='النص الذي يسمعه التطبيق سيظهر هنا.';heard.className='mushaf-recitation-heard'}
