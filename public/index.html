@@ -1827,6 +1827,9 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
  fill:rgba(232,54,54,.46)!important;stroke:rgba(255,82,82,.96)!important;stroke-width:2!important;filter:drop-shadow(0 0 4px rgba(232,54,54,.32))!important;
 }
 </style>
+<style id="mushaf-recitation-count-compact">
+.mushaf-recitation-range select{max-width:112px!important;min-height:27px!important;padding:3px 6px!important;font-size:9px!important}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -1938,7 +1941,7 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
         <div class="mushaf-recitation-range">
           <label for="mushafRecitationCount">عدد الآيات اللي هتسمّعها</label>
           <select id="mushafRecitationCount" class="field" onchange="updateMushafRecitationRange()">
-            <option value="1" selected>آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option><option value="5">٥ آيات</option><option value="10">١٠ آيات</option><option value="15">١٥ آية</option><option value="20">٢٠ آية</option><option value="30">٣٠ آية</option>
+            <option value="page">الصفحة كاملة</option><option value="1" selected>آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option><option value="5">٥ آيات</option><option value="10">١٠ آيات</option><option value="15">١٥ آية</option><option value="20">٢٠ آية</option><option value="30">٣٠ آية</option>
           </select>
         </div>
         <div id="mushafRecitationRangeLabel" class="mushaf-recitation-range-label">حدد آية من المصحف لتحديد البداية.</div>
@@ -2809,9 +2812,15 @@ function getMushafRecitationStart(){
 function updateMushafRecitationRange(){
  const label=$('mushafRecitationRangeLabel'),countSelect=$('mushafRecitationCount');
  if(!label||!countSelect)return;
- const start=getMushafRecitationStart(),count=Math.max(1,Math.min(30,Number(countSelect.value)||5));
+ const start=getMushafRecitationStart(),isWholePage=countSelect.value==='page',count=Math.max(1,Math.min(30,Number(countSelect.value)||5));
  if(!start){label.textContent='حدد آية من المصحف لتحديد البداية.';return}
- const end=Math.min(6236,start+count-1);
+ let end=Math.min(6236,start+count-1);
+ if(isWholePage){
+  const page=mushafPageByAyah.get(start),items=(mushafCoordsByPage.get(Number(page))||[]).slice().sort((a,b)=>a.ayah-b.ayah);
+  if(items.length)end=Math.max(...items.map(item=>Number(item.ayah)));
+  label.textContent='الصفحة كاملة: من الآية '+(items.length?Math.min(...items.map(item=>Number(item.ayah))):start).toLocaleString('ar-EG')+' إلى '+end.toLocaleString('ar-EG');
+  return;
+ }
  label.textContent='من الآية '+start.toLocaleString('ar-EG')+' إلى الآية '+end.toLocaleString('ar-EG')+' — '+(end-start+1).toLocaleString('ar-EG')+' آيات';
 }
 function setMushafRecitationHeard(text,state){
@@ -2853,11 +2862,19 @@ async function startMushafRecitationSession(){
  if(!SpeechRecognitionCtor){setMushafMemorizeDockStatus('التعرّف الصوتي غير مدعوم في هذا المتصفح.');return}
  const start=getMushafRecitationStart();
  if(!start){setMushafMemorizeDockStatus('حدد آية من المصحف أولًا بالضغط عليها.');return}
- const count=Math.max(1,Math.min(30,Number($('mushafRecitationCount')?.value)||5));
- const end=Math.min(6236,start+count-1);
+ const selectedCount=$('mushafRecitationCount')?.value||'5';
+ const isWholePage=selectedCount==='page';
+ const count=Math.max(1,Math.min(30,Number(selectedCount)||5));
+ let end=Math.min(6236,start+count-1);
  try{
   await loadMushafCoordinates();
-  const firstPage=mushafPageByAyah.get(start),lastPage=mushafPageByAyah.get(end);
+  const firstPage=mushafPageByAyah.get(start);
+  if(isWholePage){
+   const pageAyahs=(mushafCoordsByPage.get(Number(firstPage))||[]).map(item=>Number(item.ayah));
+   if(!pageAyahs.length)throw new Error('تعذر تحديد آيات الصفحة.');
+   end=Math.max(...pageAyahs);
+  }
+  const lastPage=mushafPageByAyah.get(end);
   if(!firstPage||!lastPage)throw new Error('تعذر تحديد صفحات الآيات المختارة.');
   const pages=[];
   for(let page=firstPage;page<=lastPage;page++){
