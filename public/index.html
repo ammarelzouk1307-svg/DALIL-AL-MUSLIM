@@ -3123,7 +3123,8 @@ async function acceptMushafRecitationVerse(session,heard){
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
-    setMushafRecitationVerseVisual(number,'correct');
+    const tashkeelVerified=!!session.tashkeelDetected;
+    setMushafRecitationVerseVisual(number,tashkeelVerified?'correct':'masked');
     session.wordIndex=0;
     session.mistakes=0;
     session.expectedWords=null;
@@ -3142,7 +3143,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard('ممتاز! تم تسميع الآية السابقة — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','good');
+    setMushafRecitationHeard(tashkeelVerified?'ممتاز! تم تسميع كلمات الآية السابقة. التشكيل والتجويد لم يتم التحقق منهما صوتيًا — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.':'تم مطابقة الكلمات، لكن المتصفح لم يرسل الحركات؛ لن أعتبر التشكيل أو التجويد صحيحًا من غير تحقق صوتي — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','');
    }
   }
  }finally{session.processing=false}
