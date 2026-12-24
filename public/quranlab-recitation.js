@@ -131,6 +131,18 @@
       }
       const reference = await model.reference.units(surahNumber, ayahNumber);
       if (!reference) throw new Error("مرجع الآية غير متاح حاليًا.");
+
+      // V4.1+ exposes every accepted word form (stop/continue/reading variants).
+      // Keep this data ready for the scorer; never compare one spelling form blindly.
+      let referenceWords = null;
+      if (typeof model.reference.words === "function") {
+        try {
+          referenceWords = await model.reference.words(surahNumber, ayahNumber);
+        } catch (_) {
+          referenceWords = null;
+        }
+      }
+
       const calibration = model.calibration || null;
       if (!isCurrent()) return;
 
@@ -161,37 +173,79 @@
       }
 
       let wholeTakeHeads = null;
+      let finishError = null;
       if (isCurrent() && take && typeof take.finish === "function") {
-        wholeTakeHeads = await take.finish();
+        try {
+          wholeTakeHeads = await take.finish();
+        } catch (error) {
+          finishError = error;
+        }
       }
       if (!isCurrent()) return;
 
-      // Do not label a recitation correct or wrong until the official calibrated
-      // comparison engine has been implemented and checked against its vectors.
+      // The SDK's recited-ayah counter is separate from our judgement.
+      // Report only the ayah the learner selected; never invent an outcome.
+      if (chunksSeen && take && typeof take.reportRecited === "function") {
+        try { take.reportRecited(surahNumber, ayahNumber, ayahNumber); } catch (_) {}
+      }
+
+      const headInfo = {};
+      if (wholeTakeHeads) {
+        ["log_probs", "inter1_log_probs", "timing_log_probs", "gem", "attr_qalqalah"].forEach(name => {
+          let head = null;
+          try {
+            head = typeof wholeTakeHeads.get === "function"
+              ? wholeTakeHeads.get(name)
+              : wholeTakeHeads[name];
+          } catch (_) {}
+          if (head) headInfo[name] = {
+            frames: Number(head.frames) || 0,
+            classes: Number(head.classes) || 0
+          };
+        });
+      }
+
+      const unitCount = ArrayBuffer.isView(reference)
+        ? reference.length
+        : Array.isArray(reference) ? reference.length
+        : Array.isArray(reference?.units) || ArrayBuffer.isView(reference?.units)
+          ? reference.units.length : 0;
+
       appSession.lastQuranLabTake = {
+        surahNumber,
+        ayahNumber,
         chunksSeen,
         tokenCount: Array.isArray(finalDecoded?.tokens) ? finalDecoded.tokens.length : 0,
         referenceLoaded: true,
+        referenceUnitCount: unitCount,
+        referenceWordCount: Array.isArray(referenceWords) ? referenceWords.length : 0,
         calibrationAvailable: !!calibration,
         calibrationSha256: calibration?.sha256 || null,
         headsAvailable: !!wholeTakeHeads,
+        headInfo,
+        finishError: finishError ? String(finishError.message || "finish failed") : null,
         completedAt: Date.now()
       };
+
       if (typeof setMushafRecitationHeard === "function") {
         setMushafRecitationHeard(
-          chunksSeen
-            ? "تم التقاط التلاوة بنجاح. نتيجة الحركات والتجويد لم تُعتمد بعد."
-            : "لم نلتقط قراءة واضحة. حاول مرة أخرى.",
-          ""
+          finishError
+            ? "تم التقاط الصوت، لكن تعذر إنهاء تحليل الآية. أعد المحاولة."
+            : chunksSeen
+              ? "تم الاستماع للآية. نتيجة «صح / فيه خلط» لم تُعتمد بعد."
+              : "لم نلتقط قراءة واضحة. حاول مرة أخرى.",
+          finishError ? "error" : ""
         );
       }
       if (typeof setMushafMemorizeDockStatus === "function") {
         setMushafMemorizeDockStatus(
           !calibration
-            ? "تم التقاط الصوت، لكن إصدار المحرك لا يوفّر بيانات المعايرة؛ لن نصدر أحكامًا."
-            : chunksSeen
-              ? "انتهى الاستماع للآية. نتيجة الحركات والتجويد تحتاج محرك المقارنة المعتمد."
-              : "لم يصل صوت واضح؛ حاول مرة أخرى."
+            ? "بيانات المعايرة غير متاحة لهذا الإصدار؛ لن نصدر حكمًا تخمينيًا."
+            : finishError
+              ? "تعذر إكمال تحليل الصوت. اضغط إعادة المحاولة."
+              : chunksSeen
+                ? "تم تجهيز بيانات الصوت والمرجع. لم يتم اعتماد حكم آلي بعد."
+                : "لم يصل صوت واضح؛ حاول مرة أخرى."
         );
       }
     } catch (error) {
