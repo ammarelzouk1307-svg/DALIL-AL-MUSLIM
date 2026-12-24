@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='64';
+const VERSION='65';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;let cloudSyncTimer=null,cloudSyncBusy=false;
 const PHOTO_DB='dalil-account-photos';
@@ -123,18 +123,16 @@ function setAccountMode(mode){
  $('accountLoginTab').classList.toggle('active',!registering);
  $('accountRegisterTab').classList.toggle('active',registering);
  $('accountSubmitButton').textContent=registering?'إنشاء الحساب':'دخول';
- $('accountGateTitle').textContent=registering?'إنشاء حساب بالبريد الإلكتروني':'دخول إلى حسابك';
+ $('accountGateTitle').textContent=registering?'إنشاء حساب جديد':'دخول إلى حسابك';
  $('accountError').textContent='';
  $('accountPasswordInput').value='';
  $('accountPasswordInput').type='password';
  $('accountPasswordToggle').textContent='إظهار';
  $('accountPasswordToggle').setAttribute('aria-pressed','false');
  $('accountPasswordInput').autocomplete=registering?'new-password':'current-password';
- const nameField=$('accountNameField'),nameInput=$('accountNameInput'),photoControl=$('accountPhotoControl');
- if(nameField)nameField.hidden=!registering;
- if(nameInput){nameInput.required=registering;nameInput.disabled=!registering;nameInput.autocomplete='name'}
- if(photoControl)photoControl.hidden=!registering;
- const email=$('accountEmailInput');if(email){email.required=true;email.autocomplete='email'}
+ const usernameInput=$('accountUsernameInput'),photoControl=$('accountPhotoControl');
+ if(usernameInput){usernameInput.required=true;usernameInput.disabled=false;usernameInput.autocomplete='username'}
+ if(photoControl)photoControl.hidden=!registering
  selectedPhotoFile=null;clearPhotoPreview();
  const photoInput=$('accountPhotoInput');if(photoInput)photoInput.value='';
 }
@@ -142,8 +140,7 @@ function toggleAccountPassword(){const input=$('accountPasswordInput'),button=$(
 function showGate(){
  setAccountMode('login');
  $('accountGate').classList.add('open');
- if($('accountNameInput'))$('accountNameInput').value='';
- if($('accountEmailInput'))$('accountEmailInput').value='';
+ if($('accountUsernameInput'))$('accountUsernameInput').value='';
  $('accountPasswordInput').value='';
 }
 function finishLogin(user){
@@ -165,14 +162,10 @@ function finishLogin(user){
 }
 async function submitAccount(){
  if(accountBusy)return;
- const name=$('accountNameInput').value.trim().replace(/\s+/g,' ');
- const email=$('accountEmailInput').value.trim().toLowerCase();
+ const username=$('accountUsernameInput').value.trim().replace(/\s+/g,' ').toLowerCase();
  const password=$('accountPasswordInput').value;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){
-  $('accountError').textContent='اكتب بريدًا إلكترونيًا صحيحًا.';return;
- }
- if(accountMode==='register'&&(name.length<2||name.length>28)){
-  $('accountError').textContent='اكتب اسمًا من حرفين إلى ٢٨ حرفًا.';return;
+ if(username.length<2||username.length>28){
+  $('accountError').textContent='اسم المستخدم لازم يكون من حرفين إلى ٢٨ حرفًا.';return;
  }
  if(password.length<8||password.length>128){
   $('accountError').textContent='كلمة المرور لازم تكون ٨ أحرف على الأقل.';return;
@@ -183,7 +176,7 @@ async function submitAccount(){
   const response=await fetch(endpoint,{
    method:'POST',credentials:'same-origin',cache:'no-store',
    headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(accountMode==='register'?{name,email,password}:{email,password})
+   body:JSON.stringify({username,password})
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.user)throw new Error(result.error||'تعذر الاتصال بخدمة الحسابات السحابية.');
@@ -219,7 +212,7 @@ async function restoreSession(){
 async function logout(){
  if(!currentUser){showGate();return}
  const user=currentUser,userId=user.id;
- if(!confirm('تسجيل الخروج هنا سيحذف الحساب نهائيًا من الخادم، بما يشمل البريد والتقدم، ويمنع دخوله من كل الأجهزة. هل أنت متأكد؟'))return;
+ if(!confirm('تسجيل الخروج هنا سيحذف الحساب نهائيًا من الخادم، بما يشمل بيانات الحساب والتقدم، ويمنع دخوله من كل الأجهزة. هل أنت متأكد؟'))return;
  stopClock();stopLeaderboardLive();
  if(cloudSyncTimer){clearTimeout(cloudSyncTimer);cloudSyncTimer=null}
  await syncCloudUserNow();
