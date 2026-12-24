@@ -39,7 +39,7 @@ export async function passwordHash(password, saltHex) {
     ["deriveBits"]
   );
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: fromHex(saltHex), iterations: 180000, hash: "SHA-256" },
+    { name: "PBKDF2", salt: fromHex(saltHex), iterations: 100000, hash: "SHA-256" },
     key,
     256
   );
