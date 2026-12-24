@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='62';
+const VERSION='63';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;
 const PHOTO_DB='dalil-account-photos';
@@ -127,13 +127,13 @@ async function deleteAllLocalAccounts(){
  const avatar=$('accountSettingsAvatar');if(avatar)avatar.textContent='👤';
  const nameLabel=$('accountNameLabel');if(nameLabel)nameLabel.textContent='الحساب الشخصي';
  const welcome=$('welcomeUserTitle');if(welcome)welcome.textContent='أهلاً بك في دليل المسلم 🌙';
+ renderLeaderboard();showGate();
  try{
   await clearAllStoredPhotos();
   $('accountError').textContent='تم مسح جميع الحسابات وصورها من هذا الجهاز. يمكنك إنشاء حساب جديد الآن.';
  }catch(error){
   $('accountError').textContent='تم مسح الحسابات، لكن تعذر حذف صور الملفات الشخصية من التخزين. حاول مرة أخرى.';
  }
- renderLeaderboard();showGate();
 }
 function openReleaseNotes(manual){$('releaseVersion').textContent='الإصدار '+VERSION;$('releaseModal').classList.add('open');if(typeof window.renderReleaseArchivePage==='function')window.renderReleaseArchivePage(0);if(manual)$('releaseModal').dataset.manual='1'}
 function closeReleaseNotes(){localStorage.setItem('dalil_seen_release_version',VERSION);$('releaseModal').classList.remove('open');delete $('releaseModal').dataset.manual;if(pendingAccountCardUser){const user=pendingAccountCardUser;pendingAccountCardUser=null;setTimeout(()=>showAccountCard(user),260)}}
