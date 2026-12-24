@@ -31,8 +31,17 @@
     if (msg.includes("QURANLAB_KEY")) return msg;
     if (code === "needs_connection") {
       return cause.needs === "model"
-        ? "أول تشغيل يحتاج إنترنت لتنزيل نموذج التسميع من Quran Lab (حوالي 55.5 ميجابايت)."
-        : "النموذج يحتاج اتصالًا بالإنترنت للتحقق من صلاحية التشغيل. اتصل وحاول مرة أخرى.";
+        ? "النموذج لم يُنزّل بعد. وصّل الإنترنت وسيبدأ التنزيل تلقائيًا عند الضغط على «ابدأ التسميع»؛ لا تحتاج تنزيل أي ملف بنفسك."
+        : "النموذج يحتاج اتصالًا بالإنترنت للتحقق من صلاحية التشغيل. اتصل ثم اضغط إعادة تشغيل الميكروفون.";
+    }
+    if (code === "download_failed") {
+      return "انقطع تنزيل النموذج. وصّل إنترنت ثابتًا واضغط إعادة تشغيل الميكروفون؛ سيحاول استكمال التنزيل من حيث توقف.";
+    }
+    if (code === "storage_full") {
+      return "مساحة تخزين المتصفح غير كافية لحفظ نموذج التسميع. أفرغ مساحة في الجهاز ثم أعد المحاولة.";
+    }
+    if (code === "storage_failed") {
+      return "المتصفح لم يستطع حفظ نموذج التسميع. اسمح للتطبيق باستخدام مساحة الموقع، ثم أعد المحاولة.";
     }
     if (/key|origin|app_rejected/i.test(code + " " + msg)) {
       return "Quran Lab لم يقبل المفتاح أو عنوان الموقع. تأكد أن المفتاح Web وأن Origin هو https://dalil-al-muslim.pages.dev";
@@ -93,6 +102,25 @@
       }
 
       const client = await clientPromise;
+      if (typeof client.prefetch === "function") {
+        await client.prefetch({
+          onProgress: progress => {
+            const done = Math.max(0, Number(progress && progress.bytesDone) || 0);
+            const total = Math.max(0, Number(progress && progress.bytesTotal) || 0);
+            if (total > 0) {
+              const percent = Math.max(0, Math.min(100, Math.round(done / total * 100)));
+              const sizeDone = (done / 1048576).toFixed(1);
+              const sizeTotal = (total / 1048576).toFixed(1);
+              if (typeof setMushafMemorizeDockStatus === "function") {
+                setMushafMemorizeDockStatus("جاري تنزيل نموذج التسميع تلقائيًا: " + percent + "% (" + sizeDone + " من " + sizeTotal + " ميجابايت). اترك التطبيق مفتوحًا.");
+              }
+              setHeard("جاري تجهيز نموذج التسميع: " + percent + "%\\n" + sizeDone + " / " + sizeTotal + " ميجابايت", "");
+            } else {
+              if (typeof setMushafMemorizeDockStatus === "function") setMushafMemorizeDockStatus("جاري تجهيز نموذج التسميع تلقائيًا...");
+            }
+          }
+        });
+      }
       const model = await client.model();
       window.__dalilQuranLabClient = client;
       window.__dalilQuranLabModel = model;
