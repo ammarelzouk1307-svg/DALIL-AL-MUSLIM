@@ -1815,6 +1815,18 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
 }
 
 </style>
+<style id="mushaf-electronic-recitation-colors">
+/* Electronic recitation: white fully conceals the selected ayah; results stay translucent. */
+.mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.recit-masked polygon{
+ fill:#fff!important;stroke:#fff!important;stroke-width:1.8!important;opacity:1!important;filter:none!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.recit-correct polygon{
+ fill:rgba(24,178,77,.48)!important;stroke:rgba(28,190,83,.96)!important;stroke-width:2!important;filter:drop-shadow(0 0 4px rgba(24,178,77,.35))!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.recit-wrong polygon{
+ fill:rgba(232,54,54,.46)!important;stroke:rgba(255,82,82,.96)!important;stroke-width:2!important;filter:drop-shadow(0 0 4px rgba(232,54,54,.32))!important;
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -1924,7 +1936,7 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
       <div class="mushaf-memorize-head"><b id="mushafMemorizeTitle">الحفظ الصوتي</b><button type="button" onclick="stopMushafMemorize()" aria-label="إنهاء الوضع">إنهاء</button></div>
       <div id="mushafRecitationControls" class="mushaf-recitation-controls" hidden>
         <div class="mushaf-recitation-range">
-          <label for="mushafRecitationCount">عدد الآيات من الآية المحددة</label>
+          <label for="mushafRecitationCount">عدد الآيات اللي هتسمّعها</label>
           <select id="mushafRecitationCount" class="field" onchange="updateMushafRecitationRange()">
             <option value="1" selected>آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option><option value="5">٥ آيات</option><option value="10">١٠ آيات</option><option value="15">١٥ آية</option><option value="20">٢٠ آية</option><option value="30">٣٠ آية</option>
           </select>
@@ -2089,7 +2101,9 @@ function renderMushafAyahHits(page,layer){
  const ns='http://www.w3.org/2000/svg',fragment=document.createDocumentFragment();
  verses.forEach(verse=>{
   const group=document.createElementNS(ns,'g');
-  group.setAttribute('class','mushaf-ayah-hit'+(mushafMemorizeSession&&mushafMemorizeSession.type==='recitation'&&mushafMemorizeSession.heard&&mushafMemorizeSession.heard.has(Number(verse.ayah))?' heard':''));
+  const heard=mushafMemorizeSession&&mushafMemorizeSession.type==='recitation'&&mushafMemorizeSession.heard&&mushafMemorizeSession.heard.has(Number(verse.ayah));
+  const visualState=getMushafRecitationVerseVisualState(Number(verse.ayah));
+  group.setAttribute('class','mushaf-ayah-hit'+(heard?' heard':'')+(visualState?' recit-'+visualState:''));
   group.setAttribute('data-ayah',String(verse.ayah));
   group.setAttribute('data-page',String(page));
   group.setAttribute('role','button');
@@ -2376,6 +2390,30 @@ function setMushafChrome(visible){
 function toggleMushafChrome(force){
  const reader=$('mushafReader');if(!reader)return;
  setMushafChrome(typeof force==='boolean'?force:!reader.classList.contains('chrome-visible'));
+}
+function getMushafRecitationVerseVisualState(number){
+ const session=mushafMemorizeSession,n=Number(number);
+ if(!session||session.type!=='recitation')return '';
+ if(session.verseVisualStates&&session.verseVisualStates.has(n))return session.verseVisualStates.get(n)||'';
+ return session.selectedAyahs&&session.selectedAyahs.has(n)?'masked':'';
+}
+function refreshMushafRecitationVerseVisuals(){
+ const session=mushafMemorizeSession;
+ if(!session||session.type!=='recitation')return;
+ document.querySelectorAll('.mushaf-ayah-hit').forEach(hit=>{
+  const state=getMushafRecitationVerseVisualState(Number(hit.dataset.ayah));
+  hit.classList.toggle('recit-masked',state==='masked');
+  hit.classList.toggle('recit-correct',state==='correct');
+  hit.classList.toggle('recit-wrong',state==='wrong');
+ });
+}
+function setMushafRecitationVerseVisual(number,state){
+ const session=mushafMemorizeSession,n=Number(number);
+ if(!session||session.type!=='recitation'||!n)return;
+ if(!session.verseVisualStates)session.verseVisualStates=new Map();
+ if(state)session.verseVisualStates.set(n,state);
+ else session.verseVisualStates.delete(n);
+ refreshMushafRecitationVerseVisuals();
 }
 function setMushafAyahHighlight(number,state){
  document.querySelectorAll('.mushaf-ayah-hit').forEach(hit=>{
@@ -2828,11 +2866,11 @@ async function startMushafRecitationSession(){
   const verses=pages.filter(item=>Number(item.number)>=start&&Number(item.number)<=end).sort((a,b)=>Number(a.number)-Number(b.number));
   if(verses.length!==end-start+1)throw new Error('لم تكتمل آيات النطاق المختار. حاول مرة أخرى.');
   stopMushafRecitation();
-  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),wordIndex:0,expectedWords:null,mistakes:0,partialText:'',processing:false};
+  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),selectedAyahs:new Set(verses.map(item=>Number(item.number))),verseVisualStates:new Map(),wordIndex:0,expectedWords:null,mistakes:0,partialText:'',processing:false};
   mushafMode='recitation';mushafRecitationModeActive=true;
   mushafSelectedAyah=start;mushafSelectedPage=firstPage;
   if(mushafCurrentPage!==firstPage)await loadMushafSpread(firstPage,true);
-  setMushafAyahHighlight(start,'selected');updateMushafModeMenu();updateMushafMemorizeDock();
+  setMushafAyahHighlight(start,'selected');refreshMushafRecitationVerseVisuals();updateMushafModeMenu();updateMushafMemorizeDock();
   setMushafRecitationHeard('ابدأ القراءة من الآية المحددة. سيظهر النص الذي يلتقطه الميكروفون هنا.');
   setMushafMemorizeDockStatus('جاهز للتسميع من '+start.toLocaleString('ar-EG')+' إلى '+end.toLocaleString('ar-EG')+'. اقرأ بوضوح.');
   startMushafRecitationRecognition();
@@ -2865,6 +2903,7 @@ async function acceptMushafRecitationVerse(session,heard){
      session.wordIndex++;
     }else{
      session.mistakes=Number(session.mistakes)||0;
+     setMushafRecitationVerseVisual(Number(current.number),'wrong');
      if(session.mistakes<3){
       session.mistakes++;
       session.wordIndex++;
@@ -2875,6 +2914,7 @@ async function acceptMushafRecitationVerse(session,heard){
       session.wordIndex=0;
       session.mistakes=0;
       session.expectedWords=normalizeMushafSpeechWords(current.text);
+      setMushafRecitationVerseVisual(Number(current.number),'masked');
       session.partialText='';
       document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
       setMushafAyahHighlight(Number(current.number),'selected');
@@ -2895,6 +2935,7 @@ async function acceptMushafRecitationVerse(session,heard){
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
+    setMushafRecitationVerseVisual(number,'correct');
     session.wordIndex=0;
     session.mistakes=0;
     session.expectedWords=null;
@@ -3062,7 +3103,7 @@ function repeatMushafMemorizeAyah(){
 function stopMushafMemorize(){
  if(mushafMemorizeSession){mushafMemorizeSession.active=false;if(mushafMemorizeSession.recitationRestartTimer)clearTimeout(mushafMemorizeSession.recitationRestartTimer);}
  mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
- document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('heard','hearing'));
+ document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing,.mushaf-ayah-hit.recit-masked,.mushaf-ayah-hit.recit-correct,.mushaf-ayah-hit.recit-wrong').forEach(hit=>hit.classList.remove('heard','hearing','recit-masked','recit-correct','recit-wrong'));
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
  $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode','mushaf-recit-running');closeMushafModeMenu();updateMushafModeMenu();
  const heard=$('mushafRecitationHeard');if(heard){heard.textContent='النص الذي يسمعه التطبيق سيظهر هنا.';heard.className='mushaf-recitation-heard'}
