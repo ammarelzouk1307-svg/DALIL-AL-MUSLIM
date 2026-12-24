@@ -3095,8 +3095,6 @@ function previewMushafRecitationProgress(session,heardText){
 }
 async function startMushafRecitationSession(){
  if(!mushafRecitationModeActive)return;
- const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognitionCtor){setMushafMemorizeDockStatus('التعرّف الصوتي غير مدعوم في هذا المتصفح.');return}
  const start=getMushafRecitationStart();
  if(!start){setMushafMemorizeDockStatus('حدد آية من المصحف أولًا بالضغط عليها.');return}
  const selectedCount=$('mushafRecitationCount')?.value||'5';
