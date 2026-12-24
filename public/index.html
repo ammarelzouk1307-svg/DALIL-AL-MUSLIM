@@ -2924,13 +2924,49 @@ function setMushafRecitationHeard(text,state){
 }
 function normalizeMushafSpeechWords(value){
  return String(value||'').normalize('NFKD')
-  .replace(/[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u08D3-\\u08FF]/g,'')
+  .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF]/g,'')
   .replace(/[ۖۗۘۙۚۛۜ۞۩۝ۣ۟۠ۡۢۤۥۦۧۨ۩۪ۭ۫۬]/g,'')
   .replace(/ـ/g,'').replace(/[أإآٱٲٳٵ]/g,'ا').replace(/ى/g,'ي')
   .replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').replace(/ة/g,'ه')
   .replace(/[ک]/g,'ك').replace(/[ی]/g,'ي')
-  .replace(/[\\u0640\\u200C\\u200D]/g,'')
-  .replace(/[^\\u0621-\\u064A0-9]+/g,' ').trim().split(/\\s+/).filter(Boolean);
+  .replace(/[\u0640\u200C\u200D]/g,'')
+  .replace(/[^\u0621-\u064A0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+}
+function normalizeMushafSpeechRawWords(value){
+ return String(value||'').normalize('NFKD')
+  .replace(/[\u0610-\u061A\u06D6-\u06ED\u08D3-\u08FF]/g,'')
+  .replace(/[ۖۗۘۙۚۛۜ۞۩۝ۣ۟۠ۡۢۤۥۦۧۨ۩۪ۭ۫۬]/g,'')
+  .replace(/ـ/g,'').replace(/[أإآٱٲٳٵ]/g,'ا').replace(/ى/g,'ي')
+  .replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').replace(/ة/g,'ه')
+  .replace(/[ک]/g,'ك').replace(/[ی]/g,'ي')
+  .replace(/[\u0640\u200C\u200D]/g,'')
+  .replace(/[^\u0621-\u064A\u064B-\u0652\u0670 0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+}
+function mushafWordTashkeelInfo(value){
+ const letters=[],vowels=[];
+ const source=String(value||'').normalize('NFKD')
+  .replace(/[\u0610-\u061A\u06D6-\u06ED\u08D3-\u08FF]/g,'');
+ for(const character of source){
+  if(character==='\u064E'||character==='\u064F'||character==='\u0650'){
+   if(letters.length)vowels[letters.length-1]=character;
+   continue;
+  }
+  if(/[\u064B-\u0652\u0670]/.test(character))continue;
+  if(/[\u0621-\u064A\u0671]/.test(character)){letters.push(character);vowels.push('')}
+ }
+ return {base:normalizeMushafSpeechWords(letters.join(''))[0]||'',vowels};
+}
+function mushafWordHasShortVowels(value){
+ return /[\u064E\u064F\u0650]/.test(String(value||'').normalize('NFKD'));
+}
+function mushafRecitationTashkeelMismatch(expected,heard){
+ if(!mushafWordHasShortVowels(heard))return false;
+ const target=mushafWordTashkeelInfo(expected),spoken=mushafWordTashkeelInfo(heard);
+ if(!target.base||target.base!==spoken.base||target.vowels.length!==spoken.vowels.length)return false;
+ for(let i=0;i<spoken.vowels.length;i++){
+  if(spoken.vowels[i]&&spoken.vowels[i]!==target.vowels[i])return true;
+ }
+ return false;
 }
 function mushafRecitationWordMatches(expected,heard){
  if(!expected||!heard)return false;
@@ -3000,12 +3036,12 @@ async function startMushafRecitationSession(){
   const verses=pages.filter(item=>Number(item.number)>=start&&Number(item.number)<=end).sort((a,b)=>Number(a.number)-Number(b.number));
   if(verses.length!==end-start+1)throw new Error('لم تكتمل آيات النطاق المختار. حاول مرة أخرى.');
   stopMushafRecitation();
-  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),selectedAyahs:new Set(verses.map(item=>Number(item.number))),verseVisualStates:new Map(),wordIndex:0,expectedWords:null,mistakes:0,partialText:'',processing:false};
+  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),selectedAyahs:new Set(verses.map(item=>Number(item.number))),verseVisualStates:new Map(),wordIndex:0,expectedWords:null,expectedRawWords:null,mistakes:0,partialText:'',processing:false,tashkeelDetected:false};
   mushafMode='recitation';mushafRecitationModeActive=true;
   mushafSelectedAyah=start;mushafSelectedPage=firstPage;
   if(mushafCurrentPage!==firstPage)await loadMushafSpread(firstPage,true);
   setMushafAyahHighlight(start,'selected');refreshMushafRecitationVerseVisuals();updateMushafModeMenu();updateMushafMemorizeDock();
-  setMushafRecitationHeard('ابدأ القراءة من الآية المحددة. سيظهر النص الذي يلتقطه الميكروفون هنا.');
+  setMushafRecitationHeard('ابدأ القراءة. سأراجع الفتحة والضمة والكسرة إذا أرسلها التعرّف الصوتي ضمن النص؛ بعض المتصفحات لا تُظهر الحركات في نتائج الميكروفون.');
   setMushafMemorizeDockStatus('جاهز للتسميع من '+start.toLocaleString('ar-EG')+' إلى '+end.toLocaleString('ar-EG')+'. اقرأ بوضوح.');
   startMushafRecitationRecognition();
  }catch(error){
@@ -3016,6 +3052,7 @@ async function startMushafRecitationSession(){
 async function acceptMushafRecitationVerse(session,heard){
  if(!session||!session.active||session!==mushafMemorizeSession||session.processing)return;
  const transcriptWords=normalizeMushafSpeechWords(heard);
+ const rawTranscriptWords=normalizeMushafSpeechRawWords(heard);
  if(!transcriptWords.length)return;
  session.processing=true;
  try{
@@ -3025,18 +3062,23 @@ async function acceptMushafRecitationVerse(session,heard){
    let current=session.verses[session.index];
    if(!current)break;
    session.expectedWords=session.expectedWords||normalizeMushafSpeechWords(current.text);
+   session.expectedRawWords=session.expectedRawWords||normalizeMushafSpeechRawWords(current.text);
    const expectedWord=session.expectedWords[session.wordIndex];
+   const expectedRawWord=session.expectedRawWords[session.wordIndex]||expectedWord;
+   const heardRawWord=rawTranscriptWords[tokenIndex]||word;
    if(!expectedWord)break;
-   if(!mushafRecitationWordMatches(expectedWord,word)){
+   const baseWordMatches=mushafRecitationWordMatches(expectedWord,word);
+   const tashkeelMismatch=baseWordMatches&&mushafRecitationTashkeelMismatch(expectedRawWord,heardRawWord);
+   if(!baseWordMatches||tashkeelMismatch){
     const nextWord=transcriptWords[tokenIndex+1];
     const joined=nextWord?word+nextWord:'';
-    const joinsNext=nextWord&&mushafRecitationWordMatches(expectedWord,joined);
+    const joinsNext=!tashkeelMismatch&&nextWord&&mushafRecitationWordMatches(expectedWord,joined);
     const nextExpected=session.expectedWords[session.wordIndex+1];
-    const matchesFollowing=!!(nextExpected&&mushafRecitationWordMatches(nextExpected,word));
+    const matchesFollowing=!tashkeelMismatch&&!!(nextExpected&&mushafRecitationWordMatches(nextExpected,word));
     const expectedPair=expectedWord+(nextExpected||'');
-    const matchesTwoExpected=!!(nextExpected&&(word===expectedPair||mushafTextSimilarity(expectedPair,word)>=.9));
-    const repeatedPrevious=session.wordIndex>0&&mushafRecitationWordMatches(session.expectedWords[session.wordIndex-1],word)&&mushafTextSimilarity(session.expectedWords[session.wordIndex-1],word)>=.9;
-    const harmlessFiller=['اه','ام','يعني','مم','همم'].includes(word);
+    const matchesTwoExpected=!tashkeelMismatch&&!!(nextExpected&&(word===expectedPair||mushafTextSimilarity(expectedPair,word)>=.9));
+    const repeatedPrevious=!tashkeelMismatch&&session.wordIndex>0&&mushafRecitationWordMatches(session.expectedWords[session.wordIndex-1],word)&&mushafTextSimilarity(session.expectedWords[session.wordIndex-1],word)>=.9;
+    const harmlessFiller=!tashkeelMismatch&&['اه','ام','يعني','مم','همم'].includes(word);
     if(repeatedPrevious||harmlessFiller){
      continue;
     }else if(joinsNext){
@@ -3058,6 +3100,7 @@ async function acceptMushafRecitationVerse(session,heard){
       session.wordIndex=0;
       session.mistakes=0;
       session.expectedWords=normalizeMushafSpeechWords(current.text);
+      session.expectedRawWords=normalizeMushafSpeechRawWords(current.text);
       setMushafRecitationVerseVisual(Number(current.number),'masked');
       session.partialText='';
       document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
@@ -3068,6 +3111,7 @@ async function acceptMushafRecitationVerse(session,heard){
      }
     }
    }else{
+    if(mushafWordHasShortVowels(heardRawWord))session.tashkeelDetected=true;
     session.wordIndex++;
    }
    const number=Number(current.number);
@@ -3083,6 +3127,7 @@ async function acceptMushafRecitationVerse(session,heard){
     session.wordIndex=0;
     session.mistakes=0;
     session.expectedWords=null;
+    session.expectedRawWords=null;
     document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'heard');
     session.index++;
