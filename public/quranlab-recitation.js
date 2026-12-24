@@ -406,7 +406,7 @@
       for (const cls of order) {
         const siteConfig = context.sites?.[cls];
         const best = bestByClass[cls];
-        if (!best || !siteConfig) continue;
+        if (!best || !siteConfig || siteConfig.status !== "validated") continue;
 
         const threshold = typeof calibration.threshold === "function"
           ? calibration.threshold(contextName, cls, "strict")
@@ -414,7 +414,7 @@
         if (!Number.isFinite(threshold)) continue;
 
         checked++;
-        if (siteConfig.status !== "validated" || best.fused <= threshold) continue;
+        if (best.fused <= threshold) continue;
         if (!chosen || best.fused > chosen.fused) {
           chosen = {
             kind: "site",
