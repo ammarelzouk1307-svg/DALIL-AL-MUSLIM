@@ -341,75 +341,88 @@
       : Array.isArray(calibration.classes) ? calibration.classes : [];
     const sites = [];
     for (let i = 0; i < path.units.length; i++) {
+      // The ikhfa nasal (30) is substitutable inside a consonant window, but is not a site.
       if (path.units[i] >= 2 && path.units[i] <= 29) sites.push(qlBuildSiteCandidates(path.units, i));
     }
     if (!sites.length) return { flags: [], checked: 0, available: false };
 
-    const headSpecs = [
-      { name: "log_probs", fold: false },
-      { name: "inter1_log_probs", fold: true }
-    ];
-    const perHead = [];
-    let candidateWork = 0;
-    for (const spec of headSpecs) {
-      const head = qlReadHead(heads, spec.name, 38);
-      if (!head) return { flags: [], checked: 0, available: false };
-      const scorer = qlMakeCtcScorer(head, path.units, spec.fold);
-      if (!scorer) return { flags: [], checked: 0, available: false };
-      const siteResults = [];
-      for (const site of sites) {
-        const best = Object.create(null);
-        for (const candidate of site.candidates) {
-          const score = scorer.score(site.start, site.end, candidate.replacement);
-          candidateWork++;
-          if (candidateWork % 256 === 0) {
-            await new Promise(resolve => setTimeout(resolve, 0));
-          }
-          if (!Number.isFinite(score)) continue;
-          const previous = best[candidate.cls];
-          if (!previous || score > previous.score) {
-            best[candidate.cls] = { score, label: candidate.label };
-          }
-        }
-        siteResults.push(best);
-      }
-      perHead.push(siteResults);
-    }
+    const logHead = qlReadHead(heads, "log_probs", 38);
+    const interHead = qlReadHead(heads, "inter1_log_probs", 38);
+    if (!logHead || !interHead) return { flags: [], checked: 0, available: false };
+
+    const scorerA = qlMakeCtcScorer(logHead, path.units, false);
+    const scorerB = qlMakeCtcScorer(interHead, path.units, true);
+    if (!scorerA || !scorerB) return { flags: [], checked: 0, available: false };
 
     const aWeights = context.fusion.a || {};
+    const rawClip = context.fusion.clip;
+    let clipMin = -30, clipMax = 30;
+    if (Array.isArray(rawClip) && rawClip.length >= 2) {
+      const low = Number(rawClip[0]), high = Number(rawClip[1]);
+      if (Number.isFinite(low) && Number.isFinite(high) && low < high) {
+        clipMin = low;
+        clipMax = high;
+      }
+    } else if (rawClip && typeof rawClip === "object") {
+      const low = Number(rawClip.min), high = Number(rawClip.max);
+      if (Number.isFinite(low) && Number.isFinite(high) && low < high) {
+        clipMin = low;
+        clipMax = high;
+      }
+    }
+
     const order = classes.length ? classes : [
       "vowel_sub", "vowel_del", "vowel_ins", "short_to_long",
       "long_to_short", "cons_sub", "cons_del", "insertion"
     ];
     const flags = [];
     let checked = 0;
-    for (let siteIndex = 0; siteIndex < sites.length; siteIndex++) {
+    let candidateWork = 0;
+
+    for (const site of sites) {
+      const bestByClass = Object.create(null);
+      for (const candidate of site.candidates) {
+        const llrA = scorerA.score(site.start, site.end, candidate.replacement);
+        const llrB = scorerB.score(site.start, site.end, candidate.replacement);
+        const weight = Number(aWeights[candidate.cls] ?? aWeights.default);
+        if (!Number.isFinite(weight)) continue;
+
+        let fused = weight * llrA + (1 - weight) * llrB;
+        if (!Number.isFinite(fused)) fused = -30;
+        fused = Math.max(clipMin, Math.min(clipMax, fused));
+
+        const current = bestByClass[candidate.cls];
+        if (!current || fused > current.fused) {
+          bestByClass[candidate.cls] = { fused, label: candidate.label };
+        }
+
+        candidateWork++;
+        if (candidateWork % 256 === 0) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
+      }
+
       let chosen = null;
       for (const cls of order) {
         const siteConfig = context.sites?.[cls];
-        if (!siteConfig || siteConfig.status !== "validated") continue;
+        const best = bestByClass[cls];
+        if (!best || !siteConfig) continue;
+
         const threshold = typeof calibration.threshold === "function"
           ? calibration.threshold(contextName, cls, "strict")
           : Number(siteConfig.thresholds?.strict);
         if (!Number.isFinite(threshold)) continue;
-        const first = perHead[0][siteIndex][cls];
-        const second = perHead[1][siteIndex][cls];
-        if (!first || !second) continue;
-        const weight = Number(aWeights[cls] ?? aWeights.default);
-        if (!Number.isFinite(weight)) continue;
-        let fused = weight * first.score + (1 - weight) * second.score;
-        if (!Number.isFinite(fused)) fused = -30;
-        fused = Math.max(-30, Math.min(30, fused));
+
         checked++;
-        if (fused <= threshold) continue;
-        if (!chosen || fused > chosen.fused) {
+        if (siteConfig.status !== "validated" || best.fused <= threshold) continue;
+        if (!chosen || best.fused > chosen.fused) {
           chosen = {
             kind: "site",
             cls,
-            fused,
-            wordIndex: path.wordIds[sites[siteIndex].start],
-            unitIndex: sites[siteIndex].start,
-            label: first.label
+            fused: best.fused,
+            wordIndex: path.wordIds[site.start],
+            unitIndex: site.start,
+            label: best.label
           };
         }
       }
@@ -771,10 +784,12 @@
       activeTake = take;
       let finalDecoded = null;
       let chunksSeen = 0;
+      let speechChunks = 0;
 
       for await (const chunk of take.chunks) {
         if (!isCurrent()) break;
         chunksSeen++;
+        if (chunk && chunk.speech === true) speechChunks++;
         if (chunk && chunk.decoded) {
           finalDecoded = chunk.decoded;
           if (typeof setMushafRecitationHeard === "function") {
@@ -792,7 +807,7 @@
       if (!isCurrent()) return;
 
       let judgement = { status: "unclear", flags: [], reason: "تعذر إنهاء تحليل الصوت." };
-      if (!finishError && wholeTakeHeads && calibration) {
+      if (!finishError && wholeTakeHeads && calibration && speechChunks > 0) {
         try {
           judgement = await qlBuildJudgement(
             model, calibration, contextName, reference, referenceWords, wholeTakeHeads, verse
@@ -824,6 +839,7 @@
         ayahNumber,
         context: contextName,
         chunksSeen,
+        speechChunks,
         tokenCount: Array.isArray(decodedTake?.tokens) ? decodedTake.tokens.length : 0,
         referenceLoaded: true,
         referenceWordCount: Array.isArray(referenceWords) ? referenceWords.length : 0,
@@ -839,7 +855,7 @@
       if (finishError || !chunksSeen || judgement.status === "unclear") {
         heardMessage = "غير واضح — " + (
           finishError ? "تعذر إكمال تحليل الصوت."
-          : !chunksSeen ? "لم نلتقط قراءة واضحة."
+          : (!chunksSeen || speechChunks === 0) ? "لم نلتقط صوت تلاوة واضحًا."
           : judgement.reason || "أعد التسميع وحاول مرة أخرى."
         );
       } else if (judgement.status === "correct") {
