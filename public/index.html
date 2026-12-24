@@ -3871,7 +3871,6 @@ function updateMushafHeader(page){
 (function(){
  if(window.__dalilMushafTouchHandler)return;
  window.__dalilMushafTouchHandler=true;
- let startPoint=null;
  document.addEventListener('pointerdown',function(event){
   const reader=document.getElementById('mushafReader');
   if(!reader||!reader.classList.contains('open'))return;
@@ -3883,19 +3882,7 @@ function updateMushafHeader(page){
   if(picker?.classList.contains('open')&&!event.target.closest('.mushaf-surah-card')&&!event.target.closest('#mushafIndexButton')){
    if(typeof closeMushafSurahPicker==='function')closeMushafSurahPicker();
   }
-  const stage=document.getElementById('mushafStage');
-  startPoint=stage&&stage.contains(event.target)?{x:event.clientX,y:event.clientY}:null;
  },true);
- document.addEventListener('pointerup',function(event){
-  if(!startPoint)return;
-  const dx=Math.abs(event.clientX-startPoint.x),dy=Math.abs(event.clientY-startPoint.y);
-  startPoint=null;
-  if(dx>12||dy>12)return;
-  const reader=document.getElementById('mushafReader');
-  if(!reader||!reader.classList.contains('mushaf-recit-running'))return;
-  reader.classList.toggle('mushaf-toolbar-hidden');
- },true);
- document.addEventListener('pointercancel',function(){startPoint=null},true);
 })();
 </script><script src="./quranlab-recitation.js?v=1"></script></body>
 </html>
