@@ -1552,6 +1552,44 @@ body[data-theme="light"] .nav-btn.active .nav-icon{background:#e7d19b;border-col
 @media(max-width:650px){.home-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.home-actions-grid .tile{grid-template-columns:40px minmax(0,1fr) 13px!important;min-height:86px!important;padding:10px 8px!important;gap:8px!important}.home-actions-grid .ico{width:40px!important;height:40px!important;border-radius:13px!important}.home-actions-grid .ico svg{width:22px;height:22px}.home-actions-grid .tile-copy b{font-size:11px!important}.home-actions-grid .tile-copy small{font-size:9px!important}.home-actions-grid .tile-arrow{width:13px}.quick-actions{gap:6px!important}.quick-action{justify-content:center!important;gap:5px!important;padding:8px 5px!important;font-size:9px!important;min-height:47px!important}.quick-icon{width:27px;height:27px;flex-basis:27px;padding:5px}.quick-icon svg{width:17px;height:17px}.nav-btn{min-height:57px!important;font-size:9px!important}.nav-icon{width:31px;height:30px}.nav-icon svg{width:20px;height:20px}.release-card{max-height:calc(100svh - 24px)!important}}
 @media(max-width:370px){.home-actions-grid .tile{grid-template-columns:36px minmax(0,1fr) 12px!important;gap:6px!important;padding:9px 6px!important}.home-actions-grid .ico{width:36px!important;height:36px!important}.quick-action{font-size:8px!important}.bottom-nav{width:calc(100% - 14px)!important}}
 
+
+/* v57 — compact memorization tools and subtle in-page status */
+.mushaf-memorize-dock:not([hidden]){
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;
+ display:flex!important;flex:0 0 100%!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;max-width:none!important;min-height:34px!important;height:34px!important;box-sizing:border-box!important;
+ gap:10px!important;margin:0!important;padding:2px 8px!important;border-radius:10px!important;
+ background:linear-gradient(110deg,#173725,#0b1b12)!important;border:1px solid #d8b76555!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+.mushaf-memorize-head{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;flex:0 0 auto!important;order:1!important}
+.mushaf-memorize-head b{font-size:9px!important;color:#f3dfa0!important}
+.mushaf-memorize-head button{min-height:23px!important;padding:3px 8px!important;border-radius:8px!important;font-size:8px!important}
+.mushaf-memorize-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;margin:0!important;flex:0 0 auto!important;order:2!important}
+.mushaf-memorize-actions button{width:29px!important;min-width:29px!important;height:27px!important;min-height:27px!important;flex:0 0 29px!important;padding:0!important;border-radius:8px!important;font-size:12px!important}
+.mushaf-reader-stage>.mushaf-memorize-status{
+ position:absolute!important;z-index:45!important;left:50%!important;right:auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;width:min(430px,calc(100% - 30px))!important;max-width:430px!important;
+ box-sizing:border-box!important;padding:7px 12px!important;margin:0!important;border:1px solid #d8b76585!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#071b11ee,#193a27ee)!important;color:#f5e5b5!important;
+ box-shadow:0 6px 18px #0008!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+ font-size:9px!important;line-height:1.55!important;text-align:center!important;white-space:normal!important;
+ pointer-events:none!important;animation:memorizeStatusIn .2s ease-out!important;
+}
+.mushaf-reader-stage>.mushaf-memorize-status[hidden]{display:none!important}
+@keyframes memorizeStatusIn{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+.mushaf-reader.mushaf-memorize-active .mushaf-footer{min-height:calc(106px + env(safe-area-inset-bottom))!important;padding:4px 9px calc(6px + env(safe-area-inset-bottom))!important;row-gap:3px!important}
+.mushaf-reader.mushaf-memorize-active .mushaf-reader-stage{padding-bottom:calc(119px + env(safe-area-inset-bottom))!important}
+body[data-theme="light"] .mushaf-memorize-dock:not([hidden]){background:linear-gradient(110deg,#fff5d9,#ead9b4)!important;border-color:#c7a65d!important}
+body[data-theme="light"] .mushaf-memorize-head b{color:#694b12!important}
+body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status{background:linear-gradient(110deg,#fff9e9f2,#efe0bdf2)!important;color:#57400f!important;border-color:#c7a65d!important;box-shadow:0 6px 18px #5a461d22!important}
+@media(max-width:430px){
+ .mushaf-memorize-dock:not([hidden]){min-height:32px!important;height:32px!important;padding-inline:6px!important}
+ .mushaf-memorize-head b{font-size:8px!important}
+ .mushaf-memorize-actions button{width:27px!important;min-width:27px!important;flex-basis:27px!important;height:25px!important;min-height:25px!important}
+ .mushaf-reader-stage>.mushaf-memorize-status{bottom:calc(87px + env(safe-area-inset-bottom))!important;width:calc(100% - 22px)!important;padding:6px 9px!important;font-size:8px!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -1653,13 +1691,12 @@ body[data-theme="light"] .nav-btn.active .nav-icon{background:#e7d19b;border-col
     <div class="mushaf-loading" id="mushafLoading">
       <span class="mushaf-spinner"></span><b>نفتح المصحف الشريف</b>
     </div>
+    <div class="mushaf-memorize-status" id="mushafMemorizeStatus" hidden role="status" aria-live="polite"></div>
   </main>
   <footer class="mushaf-footer" id="mushafFooter">
-    <section class="mushaf-memorize-dock" id="mushafMemorizeDock" hidden aria-live="polite">
-      <div class="mushaf-memorize-head"><b>🎙️ الحفظ</b><button type="button" onclick="stopMushafMemorize()" aria-label="إنهاء الحفظ">إنهاء</button></div>
-      <div class="mushaf-memorize-status" id="mushafMemorizeStatus">استمع للآية ثم اقرأها بصوت واضح.</div>
-      <div class="mushaf-memorize-row"><div class="mushaf-memorize-verse" id="mushafMemorizeVerse"></div>
-      <div class="mushaf-memorize-actions"><button type="button" onclick="repeatMushafMemorizeAyah()" aria-label="إعادة سماع الآية" title="إعادة سماع الآية">↻</button><button type="button" onclick="startMushafSpeechRecognition()" aria-label="ابدأ المحاولة" title="ابدأ المحاولة">🎤</button></div></div>
+    <section class="mushaf-memorize-dock" id="mushafMemorizeDock" hidden aria-label="أدوات الحفظ">
+      <div class="mushaf-memorize-head"><b>الحفظ الصوتي</b><button type="button" onclick="stopMushafMemorize()" aria-label="إنهاء الحفظ">إنهاء</button></div>
+      <div class="mushaf-memorize-actions"><button type="button" onclick="repeatMushafMemorizeAyah()" aria-label="إعادة سماع الآية" title="إعادة سماع الآية">↻</button><button type="button" onclick="startMushafSpeechRecognition()" aria-label="ابدأ المحاولة" title="ابدأ المحاولة">🎤</button></div>
     </section>
     <select id="mushafReciterSelect" aria-label="اختيار القارئ" onchange="changeMushafReciter(this.value)">
       <option value="ar.alafasy">مشاري راشد العفاسي</option>
@@ -1693,10 +1730,11 @@ body[data-theme="light"] .nav-btn.active .nav-icon{background:#e7d19b;border-col
 <div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" name="username" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>اختار أو غيّر صورة البروفايل؛ هتتحفظ على الجهاز</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div><label for="accountPasswordInput">كلمة المرور</label><div class="account-password-wrap"><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><button id="accountPasswordToggle" class="account-password-toggle" type="button" onclick="toggleAccountPassword()" aria-pressed="false">إظهار</button></div><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p></div></div>
 <div class="account-card-modal" id="accountCardModal" aria-modal="true" role="dialog" aria-labelledby="accountCardTitle"><div class="account-card-dialog"><div class="account-card-dialog-head"><div><b id="accountCardTitle">بطاقة بيانات حسابك</b><small>صورة جاهزة للحفظ في المعرض</small></div><button type="button" class="account-card-x" aria-label="إغلاق" onclick="closeAccountCard()">×</button></div><img id="accountCardPreview" class="account-card-preview" alt="معاينة بطاقة بيانات الحساب"><p class="account-card-safe-note">كلمة السر تظهر كنقاط مخفية، ولا يتم كشفها داخل الصورة.</p><button type="button" class="gold-btn account-card-save" onclick="saveAccountCard()">📥 حفظ الصورة في المعرض</button><button type="button" class="soft-btn account-card-cancel" onclick="closeAccountCard()">إغلاق</button></div></div>
 <div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card">
-<div class="release-top"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 8h10m-10 4h10m-10 4h6"/></svg></span><small id="releaseVersion">الإصدار 56</small></div>
+<div class="release-top"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 8h10m-10 4h10m-10 4h6"/></svg></span><small id="releaseVersion">الإصدار 57</small></div>
 <div class="eyebrow">مركز أخبار دليل المسلم</div><h2 id="releaseTitle">كل جديدك في مكان واحد</h2>
 <p>أرشيف المزايا والتطويرات السابقة، مع آخر التحديثات في المقدمة.</p>
 <div class="release-news" id="releaseNews">
+<div><b>الإصدار 57 — شريط حفظ ذكي وإعادة تلقائية</b><small>إزالة اسم السورة ورقم الآية ونصها من شريط الحفظ، ونقل رسائل التقدم مثل «ممتاز» إلى شريط صغير أسفل المصحف. عند عدم سماع أي صوت خلال 3 ثوانٍ، تظهر رسالة ثم يعيد القارئ الآية تلقائيًا.</small></div>
 <div><b>الإصدار 56 — أرشيف شامل وتجربة أسرع</b><small>جمع سجل المزايا القديمة والجديدة في مكان واحد، إزالة شاشة التحميل الافتتاحية، فتح التطبيق مباشرة، وإعادة تنظيم أزرار الصفحة الرئيسية وشريط التنقل بأيقونات خطية متناسقة بدل الإيموجي.</small></div>
 <div><b>الإصدار 55 — تحكم متقدم في المصحف</b><small>قائمة الأوضاع أسفل زر الثلاث نقاط، شريط حفظ أصغر داخل الشريط السفلي، تشغيل مرة واحدة افتراضيًا مع تكرار اختياري، وإزالة السهم الإضافي بجوار القارئ. التلاوة تواصل تسلسلها حتى مع تقليب الصفحات.</small></div>
 <div><b>الإصدار 54 — أوضاع القراءة والسماع والحفظ</b><small>ثلاثة أوضاع للمصحف: قراءة، استماع، وحفظ بالتسميع الصوتي ومقارنة النص المنطوق بالآية، مع اختيار القارئ وإمكانية إعادة الآية. المقارنة نصية وليست تقييمًا لأحكام التجويد.</small></div>
@@ -1728,7 +1766,7 @@ function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
 async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
-let mushafCurrentPage=604,mushafSpreadStart=604,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0,mushafMode='reading',mushafMemorizeSession=null,mushafRecognition=null,mushafRecognitionRestartTimer=null,mushafMemorizeSessionToken=0;
+let mushafCurrentPage=604,mushafSpreadStart=604,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0,mushafMode='reading',mushafMemorizeSession=null,mushafRecognition=null,mushafRecognitionRestartTimer=null,mushafRecognitionSilenceTimer=null,mushafMemorizeSessionToken=0;
 try{if(localStorage.getItem('dalil_mushaf_order')!=='reverse-v1'){const oldPage=Number(localStorage.getItem('dalil_mushaf_last_page'));const reversedPage=oldPage>=1&&oldPage<=604?605-oldPage:604;localStorage.setItem('dalil_mushaf_last_page',String(reversedPage));localStorage.setItem('dalil_mushaf_order','reverse-v1')}}catch(e){}
 const MUSHAF_PAGE_BASES=[
  'https://cdn.jsdelivr.net/gh/MoKhawatmi/tajweed-mushaf-verse-maps@master/Quran%20Pages%20Images/p_',
@@ -2305,9 +2343,27 @@ async function playMushafAyah(number,reciter,automatic){
  };
  audio.src='https://cdn.islamic.network/quran/audio/'+reciter.bitrate+'/'+reciter.id+'/'+number+'.mp3';audio.load();
  try{await audio.play()}catch(e){if(token===mushafAudioToken&&typeof showToast==='function')showToast('اضغط زر التشغيل لمتابعة التلاوة')}
-}function cancelMushafRecognition(){
+}function clearMushafRecognitionSilenceTimer(){
+ if(mushafRecognitionSilenceTimer){clearTimeout(mushafRecognitionSilenceTimer);mushafRecognitionSilenceTimer=null}
+}
+function armMushafRecognitionSilenceTimer(recognition,session){
+ clearMushafRecognitionSilenceTimer();
+ mushafRecognitionSilenceTimer=setTimeout(()=>{
+  mushafRecognitionSilenceTimer=null;
+  if(mushafRecognition!==recognition||!session.active||session.id!==mushafMemorizeSession?.id)return;
+  session.pendingSilenceReplay=true;session.pendingRetry=false;session.pendingAdvance=false;
+  setMushafMemorizeDockStatus('لم نسمع صوتًا خلال 3 ثوانٍ؛ سيتم إعادة الآية الآن.');
+  try{recognition.abort()}catch(error){
+   if(mushafRecognition===recognition)mushafRecognition=null;
+   const current=session.verses[session.index];
+   if(current&&session.active&&session.id===mushafMemorizeSession?.id)setTimeout(()=>playMushafAyah(Number(current.number),session.reciter,true),450);
+  }
+ },3000);
+}
+function cancelMushafRecognition(){
+ clearMushafRecognitionSilenceTimer();
  if(mushafRecognitionRestartTimer){clearTimeout(mushafRecognitionRestartTimer);mushafRecognitionRestartTimer=null}
- if(mushafRecognition){const active=mushafRecognition;mushafRecognition=null;active.onresult=null;active.onerror=null;active.onend=null;active.onnomatch=null;try{active.abort()}catch(e){}}
+ if(mushafRecognition){const active=mushafRecognition;mushafRecognition=null;active.onresult=null;active.onerror=null;active.onend=null;active.onnomatch=null;active.onspeechstart=null;active.onspeechend=null;active.onstart=null;try{active.abort()}catch(e){}}
 }
 function stopMushafRecitation(){
  mushafAutoChain=false;mushafRepeatRemaining=0;mushafAudioToken++;cancelMushafRecognition();
@@ -2334,15 +2390,16 @@ function closeMushafModeMenu(){
 function updateMushafModeMenu(){
  document.querySelectorAll('[data-mushaf-mode]').forEach(button=>{const active=button.dataset.mushafMode===mushafMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false')});
 }
-function setMushafMemorizeDockStatus(message){const status=$('mushafMemorizeStatus');if(status)status.textContent=message}
+function setMushafMemorizeDockStatus(message){
+ const status=$('mushafMemorizeStatus');
+ if(status){status.textContent=message;status.hidden=!mushafMemorizeSession}
+}
 function updateMushafMemorizeDock(){
- const dock=$('mushafMemorizeDock'),verseBox=$('mushafMemorizeVerse'),session=mushafMemorizeSession,reader=$('mushafReader');
+ const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus'),session=mushafMemorizeSession,reader=$('mushafReader');
  const visible=!!session;
  if(dock)dock.hidden=!visible;
+ if(status)status.hidden=!visible;
  if(reader)reader.classList.toggle('mushaf-memorize-active',visible);
- if(!visible)return;
- const current=session.verses[session.index];
- if(verseBox&&current){const surahName=current.surah&&current.surah.name?'سورة '+current.surah.name+' • ':'';verseBox.textContent=surahName+'آية '+(current.numberInSurah||current.number)+' · '+current.text}
 }
 async function setMushafMode(mode){
  closeMushafModeMenu();
@@ -2383,7 +2440,7 @@ async function startMushafMemorizeSession(page,startAyah){
  const verses=(data.ayahs||[]).filter(item=>Number(item.page)===page||(!item.page&&mushafPageByAyah.get(Number(item.number))===page));
  if(!verses.length)throw new Error('لا توجد آيات متاحة لهذه الصفحة');
  let index=verses.findIndex(item=>Number(item.number)===Number(startAyah));if(index<0)index=0;
- const session={id:++mushafMemorizeSessionToken,active:true,page,verses,index,reciter:getSelectedMushafReciter(),pendingRetry:false,pendingAdvance:false};
+ const session={id:++mushafMemorizeSessionToken,active:true,page,verses,index,reciter:getSelectedMushafReciter(),pendingRetry:false,pendingAdvance:false,pendingSilenceReplay:false};
  mushafMemorizeSession=session;mushafMode='memorize';mushafSelectedAyah=Number(verses[index].number);mushafSelectedPage=page;
  if(mushafCurrentPage===page)setMushafAyahHighlight(mushafSelectedAyah,'selected');
  updateMushafModeMenu();updateMushafMemorizeDock();setMushafMemorizeDockStatus('يقرأ الشيخ الآية المختارة. بعد انتهاء الصوت اقرأها في الميكروفون.');
@@ -2403,29 +2460,69 @@ function startMushafSpeechRecognition(){
  const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SpeechRecognitionCtor){setMushafMemorizeDockStatus('التعرّف الصوتي غير مدعوم هنا.');return}
  cancelMushafRecognition();const recognition=new SpeechRecognitionCtor();mushafRecognition=recognition;
- recognition.lang='ar-EG';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=3;
+ recognition.lang='ar-EG';recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=3;
+ recognition.onstart=()=>{
+  if(mushafRecognition!==recognition||!session.active)return;
+  setMushafMemorizeDockStatus('اقرأ الآية الآن؛ لو لم نسمع خلال 3 ثوانٍ سنعيدها.');
+  armMushafRecognitionSilenceTimer(recognition,session);
+ };
+ recognition.onspeechstart=()=>{if(mushafRecognition===recognition)clearMushafRecognitionSilenceTimer()};
+ recognition.onspeechend=()=>{if(mushafRecognition===recognition&&session.active)armMushafRecognitionSilenceTimer(recognition,session)};
  recognition.onresult=event=>{
   if(mushafRecognition!==recognition||!session.active||session.id!==mushafMemorizeSession?.id)return;
-  const current=session.verses[session.index],result=event.results&&event.results[0];if(!current||!result)return;
+  const results=event.results,current=session.verses[session.index];
+  const result=results&&results[results.length-1];if(!current||!result||!result[0])return;
+  const heard=String(result[0].transcript||'').trim();if(!heard)return;
+  if(!result.isFinal){
+   setMushafMemorizeDockStatus('سامعك… كمّل قراءة الآية.');
+   armMushafRecognitionSilenceTimer(recognition,session);return;
+  }
+  clearMushafRecognitionSilenceTimer();
   let best=0;for(let i=0;i<result.length;i++){const score=mushafTextSimilarity(current.text,result[i].transcript||'');if(score>best)best=score}
-  if(best>=0.88){session.pendingAdvance=true;session.pendingRetry=false;setMushafMemorizeDockStatus('ممتاز! تم التعرف على الآية. ننتقل للآية التالية…')}
-  else{session.pendingRetry=true;session.pendingAdvance=false;setMushafMemorizeDockStatus('فيه كلمات لم تتطابق؛ عيد الآية مرة تانية. استمع ثم اقرأ بوضوح.')}
+  if(best>=0.88){session.pendingAdvance=true;session.pendingRetry=false;session.pendingSilenceReplay=false;setMushafMemorizeDockStatus('ممتاز! تم التعرف على الآية. ننتقل للآية التالية…')}
+  else{session.pendingRetry=true;session.pendingAdvance=false;setMushafMemorizeDockStatus('فيه كلمات لم تتطابق؛ عيد الآية مرة تانية.')}
   try{recognition.stop()}catch(e){}
  };
  recognition.onerror=event=>{
-  if(mushafRecognition!==recognition||!session.active)return;session.pendingRetry=false;
-  const messages={'no-speech':'لم أسمع صوتًا واضحًا. اضغط «ابدأ المحاولة» وجرب مرة أخرى.','not-allowed':'إذن الميكروفون أو خدمة التعرّف غير مسموح بها.','audio-capture':'لم أتمكن من الوصول إلى الميكروفون.','network':'خدمة التعرّف تحتاج اتصالًا بالإنترنت.','language-not-supported':'التعرّف على العربية غير متاح في هذا المتصفح.'};
-  setMushafMemorizeDockStatus(messages[event.error]||'تعذر التعرف على الصوت. اضغط «ابدأ المحاولة» لإعادة المحاولة.');
+  if(mushafRecognition!==recognition||!session.active)return;
+  clearMushafRecognitionSilenceTimer();
+  if(session.pendingSilenceReplay)return;
+  if(event.error==='no-speech'){
+   session.pendingSilenceReplay=true;session.pendingRetry=false;session.pendingAdvance=false;
+   setMushafMemorizeDockStatus('لم نسمع صوتًا خلال 3 ثوانٍ؛ سيتم إعادة الآية الآن.');return;
+  }
+  session.pendingRetry=false;
+  const messages={'not-allowed':'إذن الميكروفون أو خدمة التعرّف غير مسموح بها.','audio-capture':'لم أتمكن من الوصول إلى الميكروفون.','network':'خدمة التعرّف تحتاج اتصالًا بالإنترنت.','language-not-supported':'التعرّف على العربية غير متاح في هذا المتصفح.'};
+  setMushafMemorizeDockStatus(messages[event.error]||'تعذر التعرف على الصوت. اضغط زر الميكروفون للمحاولة مرة أخرى.');
  };
- recognition.onnomatch=()=>{if(mushafRecognition!==recognition||!session.active)return;session.pendingRetry=true;setMushafMemorizeDockStatus('لم تتضح الآية؛ عيدها مرة تانية.')};
+ recognition.onnomatch=()=>{
+  if(mushafRecognition!==recognition||!session.active)return;clearMushafRecognitionSilenceTimer();
+  session.pendingRetry=true;setMushafMemorizeDockStatus('لم تتضح الآية؛ عيدها مرة تانية.');
+ };
  recognition.onend=()=>{
+  clearMushafRecognitionSilenceTimer();
   if(mushafRecognition===recognition)mushafRecognition=null;
   if(!session.active||session.id!==mushafMemorizeSession?.id)return;
-  if(session.pendingAdvance){session.pendingAdvance=false;if(mushafRecognitionRestartTimer)clearTimeout(mushafRecognitionRestartTimer);mushafRecognitionRestartTimer=setTimeout(()=>{mushafRecognitionRestartTimer=null;advanceMushafMemorize(session.id)},650)}
-  else if(session.pendingRetry){session.pendingRetry=false;if(mushafRecognitionRestartTimer)clearTimeout(mushafRecognitionRestartTimer);mushafRecognitionRestartTimer=setTimeout(()=>{mushafRecognitionRestartTimer=null;if(session.active&&session.id===mushafMemorizeSession?.id)startMushafSpeechRecognition()},650)}
+  if(session.pendingSilenceReplay){
+   session.pendingSilenceReplay=false;
+   if(mushafRecognitionRestartTimer)clearTimeout(mushafRecognitionRestartTimer);
+   mushafRecognitionRestartTimer=setTimeout(()=>{
+    mushafRecognitionRestartTimer=null;
+    if(!session.active||session.id!==mushafMemorizeSession?.id)return;
+    const current=session.verses[session.index];
+    if(current){setMushafMemorizeDockStatus('إعادة الآية بعد عدم سماع صوت…');playMushafAyah(Number(current.number),session.reciter,true)}
+   },450);
+  }else if(session.pendingAdvance){
+   session.pendingAdvance=false;if(mushafRecognitionRestartTimer)clearTimeout(mushafRecognitionRestartTimer);
+   mushafRecognitionRestartTimer=setTimeout(()=>{mushafRecognitionRestartTimer=null;advanceMushafMemorize(session.id)},650);
+  }else if(session.pendingRetry){
+   session.pendingRetry=false;if(mushafRecognitionRestartTimer)clearTimeout(mushafRecognitionRestartTimer);
+   mushafRecognitionRestartTimer=setTimeout(()=>{mushafRecognitionRestartTimer=null;if(session.active&&session.id===mushafMemorizeSession?.id)startMushafSpeechRecognition()},650);
+  }
  };
  setMushafMemorizeDockStatus('الميكروفون يعمل الآن… اقرأ الآية كاملة.');
- try{recognition.start()}catch(error){mushafRecognition=null;setMushafMemorizeDockStatus('اضغط «ابدأ المحاولة» لتشغيل الميكروفون مرة أخرى.')}
+ try{recognition.start();armMushafRecognitionSilenceTimer(recognition,session)}
+ catch(error){clearMushafRecognitionSilenceTimer();mushafRecognition=null;setMushafMemorizeDockStatus('اضغط زر الميكروفون لتشغيل المحاولة مرة أخرى.')}
 }
 async function advanceMushafMemorize(sessionId){
  const session=mushafMemorizeSession;if(!session||!session.active||session.id!==sessionId)return;
@@ -2433,7 +2530,7 @@ async function advanceMushafMemorize(sessionId){
  if(session.index>=session.verses.length){
   session.active=false;mushafAutoChain=false;const audio=$('mushafAudio');if(audio){audio.onended=null;audio.pause();audio.removeAttribute('src');audio.load()}
   setMushafMemorizeDockStatus('أحسنت! انتهيت من آيات الصفحة '+session.page.toLocaleString('ar-EG')+'. يمكنك اختيار صفحة أخرى بعد إنهاء وضع الحفظ.');
-  const verse=$('mushafMemorizeVerse');if(verse)verse.textContent='اكتملت مراجعة آيات الصفحة.';return;
+  return;
  }
  const current=session.verses[session.index];mushafSelectedAyah=Number(current.number);mushafSelectedPage=session.page;
  updateMushafMemorizeDock();setMushafMemorizeDockStatus('صحيح! الشيخ سيقرأ الآية التالية، ثم يأتي دورك.');
@@ -2448,7 +2545,7 @@ function repeatMushafMemorizeAyah(){
 function stopMushafMemorize(){
  if(mushafMemorizeSession)mushafMemorizeSession.active=false;
  mushafMemorizeSession=null;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
- const dock=$('mushafMemorizeDock');if(dock)dock.hidden=true;$('mushafReader')?.classList.remove('mushaf-memorize-active');closeMushafModeMenu();updateMushafModeMenu();
+ const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;$('mushafReader')?.classList.remove('mushaf-memorize-active');closeMushafModeMenu();updateMushafModeMenu();
 }
 
 (function bindMushafAyahAndPageEvents(){
