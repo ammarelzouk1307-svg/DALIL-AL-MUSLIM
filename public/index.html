@@ -1826,7 +1826,7 @@ body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
   </div>
   <audio id="mushafAudio" preload="none"></audio>
 </div><div class="toast" id="toast"></div>
-<div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" name="username" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>اختار أو غيّر صورة البروفايل؛ هتتحفظ على الجهاز</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div><label for="accountPasswordInput">كلمة المرور</label><div class="account-password-wrap"><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><button id="accountPasswordToggle" class="account-password-toggle" type="button" onclick="toggleAccountPassword()" aria-pressed="false">إظهار</button></div><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p></div></div>
+<div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" name="username" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>اختار أو غيّر صورة البروفايل؛ هتتحفظ على الجهاز</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div><label for="accountPasswordInput">كلمة المرور</label><div class="account-password-wrap"><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><button id="accountPasswordToggle" class="account-password-toggle" type="button" onclick="toggleAccountPassword()" aria-pressed="false">إظهار</button></div><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p><button type="button" class="account-clear-all-button" onclick="deleteAllLocalAccounts()">مسح كل الحسابات المحفوظة على هذا الجهاز</button><small class="account-clear-all-note">يمسح الحسابات والنقاط وسجل الاستماع وصور الملفات الشخصية من هذا الجهاز فقط.</small></div></div>
 <div class="account-card-modal" id="accountCardModal" aria-modal="true" role="dialog" aria-labelledby="accountCardTitle"><div class="account-card-dialog"><div class="account-card-dialog-head"><div><b id="accountCardTitle">بطاقة بيانات حسابك</b><small>صورة جاهزة للحفظ في المعرض</small></div><button type="button" class="account-card-x" aria-label="إغلاق" onclick="closeAccountCard()">×</button></div><img id="accountCardPreview" class="account-card-preview" alt="معاينة بطاقة بيانات الحساب"><p class="account-card-safe-note">كلمة السر تظهر كنقاط مخفية، ولا يتم كشفها داخل الصورة.</p><button type="button" class="gold-btn account-card-save" onclick="saveAccountCard()">📥 حفظ الصورة في المعرض</button><button type="button" class="soft-btn account-card-cancel" onclick="closeAccountCard()">إغلاق</button></div></div>
 <div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle">
 <div class="release-card release-archive-card">
@@ -1837,9 +1837,9 @@ body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
 <div class="release-news" id="releaseNews"></div>
 </div>
 <div class="release-pagination" aria-label="التنقل بين صفحات الأخبار">
-<button type="button" id="releasePrev" class="release-page-arrow" onclick="changeReleaseArchivePage(-1)" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-<div class="release-page-middle"><strong id="releasePageIndicator" dir="ltr"><bdi>١</bdi> / <bdi>٧</bdi></strong><div class="release-page-dots" id="releasePageDots"></div></div>
-<button type="button" id="releaseNext" class="release-page-arrow" onclick="changeReleaseArchivePage(1)" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+<button type="button" id="releasePrev" class="release-page-arrow" onclick="changeReleaseArchivePage(-1)" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"/></svg></button>
+<div class="release-page-middle"><strong id="releasePageIndicator" dir="rtl">صفحة ١ من ٧</strong><div class="release-page-dots" id="releasePageDots"></div></div>
+<button type="button" id="releaseNext" class="release-page-arrow" onclick="changeReleaseArchivePage(1)" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 10 7 7 7-7"/></svg></button>
 </div>
 <button class="gold-btn release-close" onclick="closeReleaseNotes()">إغلاق الأخبار</button>
 </div></div><script>
@@ -3009,7 +3009,7 @@ if('serviceWorker'in navigator){
   currentPage=Math.max(0,Math.min(totalPages-1,Number(page)||0));
   const items=stories.slice(currentPage*perPage,(currentPage+1)*perPage);
   list.innerHTML=items.map((story,index)=>'<article class="release-story" style="--story-index:'+index+'"><figure class="release-story-art">'+art(story.art)+'</figure><div class="release-story-copy"><div class="release-story-meta"><span>'+esc(story.category)+'</span><small>'+(story.version==='سابق'?'تطوير سابق':'الإصدار '+esc(story.version))+'</small></div><h3>'+esc(story.title)+'</h3><p>'+esc(story.description)+'</p></div></article>').join('');
-  const indicator=$id('releasePageIndicator');if(indicator)indicator.innerHTML='<bdi>'+(currentPage+1).toLocaleString('ar-EG')+'</bdi> / <bdi>'+totalPages.toLocaleString('ar-EG')+'</bdi>';
+  const indicator=$id('releasePageIndicator');if(indicator)indicator.textContent='صفحة '+new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(currentPage+1)+' من '+new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(totalPages);
   const prev=$id('releasePrev'),next=$id('releaseNext');if(prev)prev.disabled=currentPage===0;if(next)next.disabled=currentPage===totalPages-1;
   const dots=$id('releasePageDots');if(dots)dots.innerHTML=Array.from({length:totalPages},(_,i)=>'<button type="button" class="'+(i===currentPage?'active':'')+'" onclick="renderReleaseArchivePage('+i+')" aria-label="الانتقال إلى الصفحة '+(i+1)+'" aria-current="'+(i===currentPage?'page':'false')+'"></button>').join('');
   if(viewport){viewport.scrollTop=0;viewport.classList.remove('release-turn-next','release-turn-prev');void viewport.offsetWidth;viewport.classList.add('release-turn-next')}
@@ -3018,7 +3018,12 @@ if('serviceWorker'in navigator){
  const viewport=$id('releaseNewsViewport');
  if(viewport){
   viewport.addEventListener('touchstart',event=>{if(event.touches&&event.touches.length===1)swipeStart={x:event.touches[0].clientX,y:event.touches[0].clientY}},{passive:true});
-  viewport.addEventListener('touchend',event=>{if(!swipeStart||!event.changedTouches||!event.changedTouches[0])return;const dx=event.changedTouches[0].clientX-swipeStart.x,dy=event.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25)window.changeReleaseArchivePage(dx>0?-1:1)},{passive:true});
+  viewport.addEventListener('touchend',event=>{
+   if(!swipeStart||!event.changedTouches||!event.changedTouches[0])return;
+   const dx=event.changedTouches[0].clientX-swipeStart.x,dy=event.changedTouches[0].clientY-swipeStart.y;swipeStart=null;
+   if(Math.abs(dy)>48&&Math.abs(dy)>Math.abs(dx)*1.15)window.changeReleaseArchivePage(dy<0?1:-1);
+   else if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25)window.changeReleaseArchivePage(dx>0?-1:1);
+  },{passive:true});
  }
 })();
 </script>
@@ -3193,4 +3198,21 @@ body[data-theme="light"] .mushaf-ayah-search-note,body[data-theme="light"] .mush
 body[data-theme="light"] .mushaf-ayah-search-result{background:linear-gradient(115deg,#fffaf0,#edf4e9);color:#34270e}
 body[data-theme="light"] .mushaf-ayah-search-result b{color:#785b14}
 body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
+</style>
+
+<style>
+/* v62: news pages flip vertically, with stable Arabic page numbering */
+.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:minmax(0,1fr) 42px!important;grid-template-rows:35px 35px!important;column-gap:11px!important;row-gap:6px!important;align-items:center!important}
+.release-page-middle{grid-column:1!important;grid-row:1 / span 2!important;justify-self:center!important;align-self:center!important}
+.release-page-middle strong{direction:rtl!important;unicode-bidi:plaintext!important;display:block!important;text-align:center!important;font-size:12px!important;line-height:1.8!important;font-variant-numeric:normal!important}
+#releasePrev{grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important}
+#releaseNext{grid-column:2!important;grid-row:2!important;justify-self:center!important;align-self:center!important}
+#releasePrev svg,#releaseNext svg{transform:none!important}
+@keyframes releasePageNext{from{opacity:.2;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes releasePagePrev{from{opacity:.2;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+.account-clear-all-button{display:block;width:100%;min-height:44px;margin:12px 0 0;padding:10px 12px;border:1px solid #b86c52;border-radius:13px;background:linear-gradient(120deg,#54271e,#351a16);color:#ffe1d7;font:700 12px Tahoma,Arial,sans-serif}
+.account-clear-all-button:active{transform:scale(.985)}
+.account-clear-all-note{display:block;margin-top:7px;color:#c7b08f;font-size:9px;line-height:1.7;text-align:center}
+body[data-theme="light"] .account-clear-all-button{background:linear-gradient(120deg,#ffe4dd,#fff4ed);color:#863c2a;border-color:#d99b88}
+body[data-theme="light"] .account-clear-all-note{color:#806d43}
 </style>
