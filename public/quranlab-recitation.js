@@ -135,52 +135,39 @@
   }
 
   function renderDecoded(decoded) {
+    const lines = [];
     if (!decoded) {
-      setHeard("النموذج لم يرسل نتيجة صوتية بعد.", "");
+      setHeard("النص المسموع:\\nلم يلتقط النموذج كلمات واضحة.\\n\\nالنتيجة:\\nلم تكتمل المحاولة.", "error");
       return;
     }
 
-    const lines = [];
     const transcript = String(decoded.text || "").trim();
     const words = Array.isArray(decoded.words) ? decoded.words : [];
-    const tokens = Array.isArray(decoded.tokens) ? decoded.tokens : [];
-    const vowelLabels = {
-      a: "َ فتحة",
-      i: "ِ كسرة",
-      u: "ُ ضمة",
-      aa: "مد بالألف",
-      ii: "مد بالياء",
-      uu: "مد بالواو"
-    };
-    const tokenLabel = token => {
-      const name = String(token && token.name || "");
-      return vowelLabels[name] || name;
-    };
+    const wordText = words.map(word => String(word && word.text || "").trim()).filter(Boolean).join(" ");
+    const heardText = transcript || wordText;
+    const confidenceValues = words
+      .map(word => Number(word && word.confidence))
+      .filter(value => Number.isFinite(value) && value >= 0 && value <= 1);
+    const averageConfidence = confidenceValues.length
+      ? Math.round(confidenceValues.reduce((sum, value) => sum + value, 0) / confidenceValues.length * 100)
+      : null;
 
-    if (transcript) {
-      lines.push("النص الذي سمعه النموذج:", transcript);
-    } else if (words.length) {
-      lines.push("الكلمات التي سمعها النموذج:", words.map(word => word.text || "").filter(Boolean).join(" "));
+    lines.push("النص المسموع:");
+    lines.push(heardText || "لم يلتقط النموذج كلمات واضحة.");
+    lines.push("");
+    lines.push("نتيجة الالتقاط:");
+    if (heardText) {
+      const wordCount = words.length || heardText.trim().split(" ").filter(Boolean).length;
+      lines.push("تم التقاط " + wordCount + " كلمة.");
+      if (averageConfidence !== null) lines.push("ثقة التعرّف الصوتي: " + averageConfidence + "%.");
+    } else {
+      lines.push("لم تكتمل قراءة صوتية واضحة.");
     }
+    lines.push("");
+    lines.push("مراجعة الحركات والتجويد:");
+    lines.push("لم يصدر حكم نهائي على صحة الحركات أو أحكام التجويد في هذه المحاولة.");
 
-    if (tokens.length) {
-      lines.push("الأصوات التي التقطها النموذج:", tokens.map(tokenLabel).filter(Boolean).join(" · "));
-      const vowels = tokens.map(token => String(token && token.name || ""))
-        .filter(name => Object.prototype.hasOwnProperty.call(vowelLabels, name))
-        .map(name => vowelLabels[name]);
-      if (vowels.length) lines.push("الحركات والمدود الملتقطة بالترتيب:", vowels.join(" · "));
-    }
-
-    if (words.length) {
-      const details = words.map(word => {
-        const confidence = Number.isFinite(word.confidence) ? " (" + Math.round(word.confidence * 100) + "%)" : "";
-        const phonemes = Array.isArray(word.tokens) ? word.tokens.map(tokenLabel).filter(Boolean).join(" ") : "";
-        return (word.text || "") + confidence + (phonemes ? " — " + phonemes : "");
-      }).filter(Boolean);
-      if (details.length) lines.push("تفصيل الكلمات والأصوات:", details.join("\n"));
-    }
-
-    setHeard(lines.join("\n\n") || "لم يلتقط النموذج كلمات واضحة. أعد المحاولة في مكان أهدأ.", "");
+    setHeard(lines.join("\\n"), heardText ? "" : "error");
   }
 
   function setReadyState(session, message, state) {
