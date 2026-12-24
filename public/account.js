@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='50';
+const VERSION='51';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;
 const PHOTO_DB='dalil-account-photos';
@@ -21,7 +21,7 @@ async function buildAccountCard(user){
  ctx.strokeStyle='#d9bb70';ctx.lineWidth=5;cardRoundRect(ctx,34,34,1012,1282,48);ctx.stroke();
  ctx.strokeStyle='#d9bb7055';ctx.lineWidth=2;cardRoundRect(ctx,54,54,972,1242,35);ctx.stroke();
  const glow=ctx.createRadialGradient(540,230,20,540,230,450);glow.addColorStop(0,'#d9bb7033');glow.addColorStop(1,'#d9bb7000');ctx.fillStyle=glow;ctx.fillRect(60,60,960,500);
- ctx.fillStyle='#f3d889';ctx.beginPath();ctx.arc(540,185,78,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(580,145,72,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';
+ ctx.fillStyle='#f3d889';ctx.beginPath();ctx.arc(540,185,78,0,Math.PI*2);ctx.fill();ctx.fillStyle=bg;ctx.beginPath();ctx.arc(580,145,72,0,Math.PI*2);ctx.fill();
  ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#fff1c4';ctx.font='bold 43px Tahoma,Arial,sans-serif';ctx.fillText('دليل المسلم',540,330);
  ctx.fillStyle='#d8bb71';ctx.font='600 25px Tahoma,Arial,sans-serif';ctx.fillText('بطاقة بيانات الحساب',540,378);
  ctx.fillStyle='#f6e4b4';ctx.font='600 23px Tahoma,Arial,sans-serif';ctx.fillText('حساب محفوظ على هذا الجهاز',540,420);
@@ -29,13 +29,14 @@ async function buildAccountCard(user){
  ctx.save();ctx.beginPath();ctx.arc(540,535,82,0,Math.PI*2);ctx.closePath();ctx.clip();
  if(avatar){ctx.drawImage(avatar,458,453,164,164);avatar.close()}else{ctx.fillStyle='#28523a';ctx.fillRect(458,453,164,164);ctx.fillStyle='#f4d88e';ctx.textAlign='center';ctx.font='bold 76px Tahoma,Arial,sans-serif';ctx.fillText((user.name||'م').trim().charAt(0),540,560)}
  ctx.restore();ctx.strokeStyle='#e1c16f';ctx.lineWidth=5;ctx.beginPath();ctx.arc(540,535,86,0,Math.PI*2);ctx.stroke();
- ctx.fillStyle='#ffffff0d';cardRoundRect(ctx,105,665,870,330,28);ctx.fill();
- cardText(ctx,'اسم الحساب',915,725,24,'#c8b889','500');cardText(ctx,user.name||'—',915,780,38,'#fff0c4','bold');
- cardText(ctx,'معرّف الحساب',915,855,22,'#c8b889','500');cardText(ctx,user.id||'—',915,900,22,'#f1d991','600');
- const created=user.createdAt?new Date(user.createdAt):new Date();cardText(ctx,'تاريخ إنشاء الحساب',915,960,21,'#c8b889','500');cardText(ctx,created.toLocaleDateString('ar-EG'),520,960,22,'#f1d991','600');
+ ctx.fillStyle='#ffffff0d';cardRoundRect(ctx,105,650,870,440,28);ctx.fill();
+ cardText(ctx,'اسم الحساب',915,710,24,'#c8b889','500');cardText(ctx,user.name||'—',915,760,38,'#fff0c4','bold');
+ cardText(ctx,'معرّف الحساب',915,830,22,'#c8b889','500');cardText(ctx,user.id||'—',915,870,22,'#f1d991','600');
+ cardText(ctx,'كلمة السر',915,930,22,'#c8b889','500');cardText(ctx,'••••••••',520,970,27,'#ffe8a6','bold');
+ const created=user.createdAt?new Date(user.createdAt):new Date();cardText(ctx,'تاريخ إنشاء الحساب',915,1030,21,'#c8b889','500');cardText(ctx,created.toLocaleDateString('ar-EG'),520,1030,22,'#f1d991','600');
  const stats=[['النقاط',String(Number(user.points)||0)],['وقت الاستماع',secondsLabel(user.listenSeconds)],['الآيات المسجلة',String(Number(user.totalAyahsListened)||0)]];
- stats.forEach((item,i)=>{const x=105+i*295;ctx.fillStyle='#d9bb7018';cardRoundRect(ctx,x,1035,270,145,22);ctx.fill();ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#d8bb8b';ctx.font='500 20px Tahoma,Arial,sans-serif';ctx.fillText(item[0],x+135,1085);ctx.fillStyle='#ffebaf';ctx.font='bold 28px Tahoma,Arial,sans-serif';ctx.fillText(item[1],x+135,1140)});
- ctx.textAlign='center';ctx.fillStyle='#c4b58b';ctx.font='500 19px Tahoma,Arial,sans-serif';ctx.fillText('هذه البطاقة لا تتضمن كلمة المرور حفاظًا على خصوصيتك',540,1240);
+ stats.forEach((item,i)=>{const x=105+i*295;ctx.fillStyle='#d9bb7018';cardRoundRect(ctx,x,1100,270,105,18);ctx.fill();ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#d8bb8b';ctx.font='500 18px Tahoma,Arial,sans-serif';ctx.fillText(item[0],x+135,1142);ctx.fillStyle='#ffebaf';ctx.font='bold 25px Tahoma,Arial,sans-serif';ctx.fillText(item[1],x+135,1180)});
+ ctx.textAlign='center';ctx.fillStyle='#c8b889';ctx.font='500 20px Tahoma,Arial,sans-serif';ctx.fillText('كلمة السر',540,1240);ctx.fillStyle='#ffe8a6';ctx.font='bold 25px Tahoma,Arial,sans-serif';ctx.fillText('••••••••',540,1280);
  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('تعذر إخراج صورة البطاقة.')),'image/png'));
 }
 async function openAccountCardForCurrentUser(){if(!currentUser){showToast('سجّل الدخول أولًا');return}await showAccountCard(currentUser)}
