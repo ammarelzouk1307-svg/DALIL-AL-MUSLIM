@@ -1816,9 +1816,9 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
 
 </style>
 <style id="mushaf-electronic-recitation-colors">
-/* Electronic recitation: white fully conceals the selected ayah; results stay translucent. */
+/* Electronic recitation: selected ayahs are covered with translucent gold; results stay translucent. */
 .mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.recit-masked polygon{
- fill:#fff!important;stroke:#fff!important;stroke-width:1.8!important;opacity:1!important;filter:none!important;
+ fill:rgba(255,205,54,.48)!important;stroke:rgba(255,218,105,.86)!important;stroke-width:1.8!important;opacity:1!important;filter:none!important;
 }
 .mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.recit-correct polygon{
  fill:rgba(24,178,77,.48)!important;stroke:rgba(28,190,83,.96)!important;stroke-width:2!important;filter:drop-shadow(0 0 4px rgba(24,178,77,.35))!important;
@@ -1829,6 +1829,26 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
 </style>
 <style id="mushaf-recitation-count-compact">
 .mushaf-recitation-range select{max-width:112px!important;min-height:27px!important;padding:3px 6px!important;font-size:9px!important}
+</style>
+<style id="mushaf-recitation-status-compact">
+/* Keep the live recitation message compact and centered instead of stretching across the page. */
+.mushaf-reader-stage>.mushaf-memorize-status:not([hidden]){
+ width:fit-content!important;
+ max-width:min(290px,calc(100% - 42px))!important;
+ min-height:0!important;
+ padding:5px 10px!important;
+ margin:0!important;
+ font-size:8px!important;
+ line-height:1.45!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ border-radius:999px!important;
+}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-status:not([hidden]){
+ font-size:8px!important;
+ padding:5px 10px!important;
+}
 </style>
 </head>
 <body>
