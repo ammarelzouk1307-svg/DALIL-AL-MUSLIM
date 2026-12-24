@@ -503,6 +503,11 @@
   setInterval(tick, 1000);
   setInterval(updateCountdown, 1000);
   setInterval(() => {
+    if (!userId()) return;
+    if (!boardData || boardData.today !== cairoDay()) {
+      loadDailyBoard(true);
+      return;
+    }
     if ($("leaderboard")?.classList.contains("active")) loadDailyBoard(false);
   }, 15000);
 
