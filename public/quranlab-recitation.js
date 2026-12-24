@@ -705,9 +705,12 @@
       flag.description = qlFlagText(flag);
     }
     flags.sort((a, b) => Number(a.wordIndex) - Number(b.wordIndex));
+    // The learner's rule: up to two detected mistakes still count as correct.
+    // Three or more detected mistakes make the ayah "mixed".
     return {
-      status: flags.length ? "mixed" : "correct",
+      status: flags.length > 2 ? "mixed" : "correct",
       flags,
+      mistakeCount: flags.length,
       checked,
       context: contextName,
       calibrationSha256: calibration.sha256 || null,
@@ -869,7 +872,9 @@
           : judgement.reason || "أعد التسميع وحاول مرة أخرى."
         );
       } else if (judgement.status === "correct") {
-        heardMessage = "صح ✅ — لم يظهر خلط مؤكد في الفحوص المعتمدة.";
+        heardMessage = judgement.flags.length
+          ? "صح ✅ — تم احتساب " + arabicNumber(judgement.flags.length) + " خلط داخل الحد المسموح (حتى خطأين)."
+          : "صح ✅ — لم يظهر خلط مؤكد في الفحوص المعتمدة.";
       } else {
         const firstFlags = judgement.flags.slice(0, 3);
         const pieces = firstFlags.map(flag => {
