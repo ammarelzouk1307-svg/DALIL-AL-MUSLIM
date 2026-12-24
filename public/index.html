@@ -1329,6 +1329,63 @@ body[data-theme="light"] .account-card-dialog{background:linear-gradient(145deg,
 body[data-theme="light"] .account-card-dialog-head b{color:#67480d}
 body[data-theme="light"] .account-card-dialog-head small,body[data-theme="light"] .account-card-safe-note{color:#705b31}
 
+
+/* v62 — premium adhkar cards, individual counters and print layout */
+.adhkar-intro{display:flex;align-items:center;gap:13px;padding:15px 17px;margin:8px 0 15px;border:1px solid #d8b76566;border-radius:20px;background:linear-gradient(120deg,#193b29,#0b2117);box-shadow:inset 0 1px #fff2,0 8px 22px #0003}
+.adhkar-intro>span{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:15px;background:#d9bb701b;color:#f4db94;font-size:24px}
+.adhkar-intro b{display:block;color:#ffe9ac;font-size:14px}
+.adhkar-intro small{display:block;color:#c8bd9d;font-size:10px;line-height:1.8;margin-top:4px}
+.adhkar-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}
+.adhkar-tabs::-webkit-scrollbar{display:none}
+.adhkar-type-btn{flex:1 0 auto;min-height:43px;padding:9px 13px;border:1px solid #9a7b3b88;border-radius:14px;background:#ffffff08;color:#dccb9c;font-size:11px;font-weight:800}
+.adhkar-type-btn.active{border-color:#e5c36d;background:linear-gradient(130deg,#d0a348,#f4d98c);color:#1b281b;box-shadow:0 7px 18px #d6ad4b2b}
+.adhkar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adhkar-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #c7a65b66;border-radius:21px;background:linear-gradient(150deg,#173b2a,#0a2117 78%);box-shadow:inset 0 1px #ffffff12,0 10px 24px #0003}
+.adhkar-card:before{content:"";position:absolute;top:-48px;left:-42px;width:125px;height:125px;border:1px solid #e1c16c22;border-radius:50%;pointer-events:none}
+.adhkar-card.is-complete{border-color:#82c49a;box-shadow:inset 0 0 0 1px #82c49a30,0 10px 24px #0003}
+.adhkar-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adhkar-card-number{font-size:11px;font-weight:900;color:#e5c77c;letter-spacing:1px}
+.adhkar-repeat{padding:5px 9px;border:1px solid #d6b56855;border-radius:20px;background:#d9bb7012;color:#e9d79e;font-size:9px;white-space:nowrap}
+.adhkar-card-text{position:relative;z-index:1;flex:1;margin:15px 0 17px;color:#fff0c8;font-family:Tahoma,Arial,sans-serif;font-size:17px;line-height:2.1;text-align:center}
+.adhkar-progress-line{height:6px;overflow:hidden;border-radius:20px;background:#ffffff18}
+.adhkar-progress-line i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a77b32,#f4d98c);transition:width .25s}
+.adhkar-card-progress{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;color:#c7b98e;font-size:10px}
+.adhkar-card-progress b{color:#ffe7a0;font-size:11px}
+.adhkar-card-actions{display:grid;grid-template-columns:minmax(0,1fr) 38px 48px;gap:6px}
+.adhkar-done-btn,.adhkar-reset-btn,.adhkar-copy-btn{min-height:39px;border:1px solid #d5b66d66;border-radius:12px;background:#d9bb7012;color:#ffe9af;font-size:10px;font-weight:800}
+.adhkar-done-btn{background:linear-gradient(120deg,#bc913e,#f0d589);color:#1b2418;border:0}
+.adhkar-done-btn:disabled{background:#214b35;color:#bce3c8;border:1px solid #76b78b80}
+.adhkar-reset-btn{font-size:18px}.adhkar-copy-btn{font-size:10px}
+.adhkar-print-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 12px;padding:15px;border:1px solid #c7a65b66;border-radius:19px;background:linear-gradient(120deg,#183a29,#0a2117)}
+.adhkar-print-footer b{display:block;color:#ffe9ac;font-size:12px}
+.adhkar-print-footer small{display:block;max-width:250px;color:#c8bd9d;font-size:9px;line-height:1.8;margin-top:5px}
+.adhkar-print-footer button{flex:0 0 auto;font-size:11px}
+#adhkarPrintArea{display:none}
+body[data-theme="light"] .adhkar-intro,body[data-theme="light"] .adhkar-card,body[data-theme="light"] .adhkar-print-footer{background:linear-gradient(145deg,#fff9e9,#f1e2bd);border-color:#d9c17f}
+body[data-theme="light"] .adhkar-intro b,body[data-theme="light"] .adhkar-card-text,body[data-theme="light"] .adhkar-print-footer b{color:#4a360e}
+body[data-theme="light"] .adhkar-intro small,body[data-theme="light"] .adhkar-print-footer small{color:#796743}
+body[data-theme="light"] .adhkar-repeat{color:#765714;background:#f8ebc8}
+body[data-theme="light"] .adhkar-card-progress{color:#806d43}
+body[data-theme="light"] .adhkar-card-progress b{color:#75520c}
+body[data-theme="light"] .adhkar-type-btn{background:#fff8e8;color:#765714;border-color:#ddc88e}
+body[data-theme="light"] .adhkar-type-btn.active{background:linear-gradient(130deg,#c69a3d,#f3d98f);color:#291d08}
+@media(max-width:600px){.adhkar-grid{grid-template-columns:1fr}.adhkar-card{padding:16px 15px}.adhkar-card-text{font-size:16px}.adhkar-print-footer{align-items:stretch;flex-direction:column}.adhkar-print-footer button{width:100%}}
+@media print{
+ body *{visibility:hidden!important}
+ #adhkarPrintArea,#adhkarPrintArea *{visibility:visible!important}
+ #adhkarPrintArea{display:block!important;position:absolute!important;inset:0!important;width:100%!important;padding:12mm!important;background:#fff!important;color:#14251b!important;font-family:Tahoma,Arial,sans-serif!important}
+ .adhkar-print-heading{text-align:center;border-bottom:2px solid #a9873c;padding-bottom:10px;margin-bottom:18px}
+ .adhkar-print-heading>div{font-size:28px;color:#a9873c}
+ .adhkar-print-heading h1{font-size:24px;margin:5px;color:#183b29}
+ .adhkar-print-heading p{font-size:12px;margin:4px;color:#806a3a}
+ .adhkar-print-group{margin:0 0 20px;break-inside:auto}
+ .adhkar-print-group h2{font-size:17px;color:#173b29;border-bottom:1px solid #c7ae70;padding:0 0 7px}
+ .adhkar-print-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .adhkar-print-card{break-inside:avoid;border:1px solid #d0bd8c;border-radius:10px;padding:10px;background:#fffcf4}
+ .adhkar-print-card span{font-size:9px;color:#98742d;font-weight:bold}
+ .adhkar-print-card p{font-size:13px;line-height:1.9;text-align:center;color:#203a2c;margin:8px 0 2px}
+}
+
 </style></head>
 <body>
 <div class="splash splash-premium" id="splash" role="status" aria-live="polite">
@@ -1363,7 +1420,18 @@ body[data-theme="light"] .account-card-dialog-head small,body[data-theme="light"
 <div class="section-head"><h3>لحظة تدبّر</h3><span>رسالة اليوم</span></div><div class="panel" style="text-align:center"><img class="quran-feature-photo" src="https://images.unsplash.com/photo-1792317917628-cc2e18613c87?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="افتح المصحف الشريف للقراءة" loading="lazy" decoding="async" role="button" tabindex="0" title="افتح المصحف" onclick="openMushafReader()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMushafReader()}"><a class="quran-photo-credit" href="https://unsplash.com/photos/open-quran-on-wooden-stand-Bw6XBfb8m6U" target="_blank" rel="noopener noreferrer">صورة المصحف: AmirHadi Manavi Moghadam · Unsplash</a><div style="font-size:18px;line-height:2">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div><div class="muted" style="font-size:11px;margin-top:8px">سورة هود • 88</div></div>
 </section>
 <section id="quran" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>القرآن الكريم</h2></div><div class="panel"><div class="eyebrow">كِتَابُ اللهِ</div><h3>اقرأ بتدبر وطمأنينة</h3><p class="muted" style="font-size:12px;line-height:1.9">اختر سورة لعرض آياتها. يحتاج تحميل النص إلى اتصال بالإنترنت.</p><div class="row"><select id="surahSelect" class="field" style="flex:1"><option>جارٍ تجهيز السور...</option></select><button class="gold-btn" onclick="loadSurah()">اقرأ السورة</button></div><div id="quranText" style="margin-top:15px"><div class="ayah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="muted" style="text-align:center;font-size:12px">اختر سورة للبدء</p></div></div></section>
-<section id="adhkar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأذكار اليومية</h2></div><div class="row"><button class="soft-btn" onclick="renderAdhkar('morning')">أذكار الصباح</button><button class="soft-btn" onclick="renderAdhkar('evening')">أذكار المساء</button><button class="soft-btn" onclick="renderAdhkar('sleep')">أذكار النوم</button></div><div id="adhkarList" class="list"></div></section>
+<section id="adhkar" class="page">
+<div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأذكار اليومية</h2></div>
+<div class="adhkar-intro"><span>🌿</span><div><b>وردك اليومي</b><small>اختار القسم، وتابع كل ذكر في بطاقته الخاصة. تقدم كل بطاقة محفوظ لوحده.</small></div></div>
+<div class="adhkar-tabs" role="tablist" aria-label="أقسام الأذكار">
+<button type="button" class="adhkar-type-btn active" data-adhkar-type="morning" onclick="renderAdhkar('morning')">☀️ أذكار الصباح</button>
+<button type="button" class="adhkar-type-btn" data-adhkar-type="evening" onclick="renderAdhkar('evening')">🌅 أذكار المساء</button>
+<button type="button" class="adhkar-type-btn" data-adhkar-type="sleep" onclick="renderAdhkar('sleep')">🌙 أذكار النوم</button>
+</div>
+<div id="adhkarList" class="adhkar-grid"></div>
+<div class="adhkar-print-footer"><div><b>احتفظ بأذكارك</b><small>اطبع كل البطاقات في صفحة مرتبة أو احفظها PDF من نافذة الطباعة.</small></div><button type="button" class="gold-btn" onclick="printAllAdhkar()">🖨️ طباعة الأذكار والبطاقات</button></div>
+<div id="adhkarPrintArea" aria-hidden="true"></div>
+</section>
 <section id="tasbeeh" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>المسبحة الإلكترونية</h2></div><div class="panel counter-wrap"><div class="eyebrow">اجعل لسانك رطباً بذكر الله</div><select id="zikrSelect" class="field" onchange="changeZikr(this.value)"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option></select><button type="button" class="tasbeeh-device" onclick="incrementTasbeeh()" aria-label="اضغط على السبحة للتسبيح"><span class="tasbeeh-tassel" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></span><svg class="tasbeeh-svg" viewBox="0 0 360 360" role="img" aria-label="حلقة سبحة من خرز أخضر لامع مع فواصل ذهبية">
 <defs>
  <radialGradient id="greenBead" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#b8e2c9"/><stop offset=".18" stop-color="#4d9878"/><stop offset=".52" stop-color="#176047"/><stop offset=".82" stop-color="#0b392b"/><stop offset="1" stop-color="#041c15"/></radialGradient>
@@ -1449,8 +1517,8 @@ body[data-theme="light"] .account-card-dialog-head small,body[data-theme="light"
   <audio id="mushafAudio" preload="none"></audio>
 </div><div class="toast" id="toast"></div>
 <div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" name="username" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>اختار أو غيّر صورة البروفايل؛ هتتحفظ على الجهاز</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div><label for="accountPasswordInput">كلمة المرور</label><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p></div></div>
-<div class="account-card-modal" id="accountCardModal" aria-modal="true" role="dialog" aria-labelledby="accountCardTitle"><div class="account-card-dialog"><div class="account-card-dialog-head"><div><b id="accountCardTitle">بطاقة بيانات حسابك</b><small>صورة جاهزة للحفظ في المعرض</small></div><button type="button" class="account-card-x" aria-label="إغلاق" onclick="closeAccountCard()">×</button></div><img id="accountCardPreview" class="account-card-preview" alt="معاينة بطاقة بيانات الحساب"><p class="account-card-safe-note">البطاقة لا تحتوي على كلمة المرور حفاظًا على أمان حسابك.</p><button type="button" class="gold-btn account-card-save" onclick="saveAccountCard()">📥 حفظ الصورة في المعرض</button><button type="button" class="soft-btn account-card-cancel" onclick="closeAccountCard()">إغلاق</button></div></div>
-<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card"><div class="release-top"><span>✨</span><small id="releaseVersion">الإصدار 50</small></div><div class="eyebrow">أخبار دليل المسلم</div><h2 id="releaseTitle">بطاقة بيانات حسابك</h2><p>أبرز إضافات الإصدار الجديد:</p><div class="release-news"><div><b>🖼️ صورة بيانات الحساب</b><small>بعد تسجيل الدخول هتظهر لك بطاقة PNG فيها اسم حسابك ومعرّفه وبيانات نشاطك.</small></div><div><b>📲 حفظ على الجهاز</b><small>اضغط حفظ الصورة واختر تطبيق الصور أو المعرض من قائمة المشاركة، أو نزّل الملف عند عدم دعم المشاركة.</small></div><div><b>🔐 حماية كلمة المرور</b><small>كلمة المرور لا تُكتب داخل الصورة ولا تُحفظ كنص مكشوف؛ البطاقة تحتوي بيانات الحساب غير السرية فقط.</small></div><div><b>⚙️ إعادة حفظ البطاقة</b><small>تقدر تنشئ الصورة مرة تانية من إعدادات الحساب في أي وقت.</small></div></div><button class="gold-btn release-close" onclick="closeReleaseNotes()">تمام، ابدأ</button></div></div>
+<div class="account-card-modal" id="accountCardModal" aria-modal="true" role="dialog" aria-labelledby="accountCardTitle"><div class="account-card-dialog"><div class="account-card-dialog-head"><div><b id="accountCardTitle">بطاقة بيانات حسابك</b><small>صورة جاهزة للحفظ في المعرض</small></div><button type="button" class="account-card-x" aria-label="إغلاق" onclick="closeAccountCard()">×</button></div><img id="accountCardPreview" class="account-card-preview" alt="معاينة بطاقة بيانات الحساب"><p class="account-card-safe-note">كلمة السر تظهر كنقاط مخفية، ولا يتم كشفها داخل الصورة.</p><button type="button" class="gold-btn account-card-save" onclick="saveAccountCard()">📥 حفظ الصورة في المعرض</button><button type="button" class="soft-btn account-card-cancel" onclick="closeAccountCard()">إغلاق</button></div></div>
+<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card"><div class="release-top"><span>✨</span><small id="releaseVersion">الإصدار 51</small></div><div class="eyebrow">أخبار دليل المسلم</div><h2 id="releaseTitle">تحديث بطاقات الأذكار والحساب</h2><p>أبرز إضافات الإصدار الجديد:</p><div class="release-news"><div><b>🌿 بطاقات أذكار مرتبة</b><small>أذكار الصباح والمساء والنوم في بطاقات منفصلة مع عدد التكرار.</small></div><div><b>✅ عداد مستقل لكل بطاقة</b><small>كل ذكر له تقدمه الخاص، ويتحفظ حتى لو بدّلت بين أقسام الأذكار.</small></div><div><b>🖨️ طباعة كل البطاقات</b><small>زر أسفل الصفحة لطباعة الأذكار الثلاثة في تنسيق جميل أو حفظها PDF.</small></div><div><b>🌙 هلال أنظف</b><small>إزالة تأثير الفتحة السوداء من رسم الهلال في شعار التطبيق وبطاقة الحساب.</small></div><div><b>🔐 كلمة سر مخفية في البطاقة</b><small>تظهر كنقاط بدل كلمة المرور الحقيقية لحماية الحساب.</small></div></div><button class="gold-btn release-close" onclick="closeReleaseNotes()">تمام، ابدأ</button></div></div>
 <script>
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
@@ -2154,7 +2222,39 @@ function renderSurahText(data,offline){
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const adhkar={morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100],['أستغفر الله وأتوب إليه.',100]],sleep:[['باسمك اللهم أموت وأحيا.',1],['اللهم قني عذابك يوم تبعث عبادك.',3],['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',34]]};
-function renderAdhkar(type){$('adhkarList').innerHTML=adhkar[type].map(a=>'<div class="list-item" style="align-items:flex-start"><div style="flex:1"><b style="font-weight:normal;line-height:2">'+a[0]+'</b><small>عدد التكرار: '+a[1]+'</small></div><button class="soft-btn" onclick="this.textContent=\'تم ✓\';this.disabled=true">تم</button></div>').join('')}
+let currentAdhkarType=localStorage.getItem('dalil_adhkar_type')||'morning';
+function readAdhkarProgress(){try{return JSON.parse(localStorage.getItem('dalil_adhkar_progress_v1')||'{}')}catch(e){return {}}}
+function writeAdhkarProgress(data){try{localStorage.setItem('dalil_adhkar_progress_v1',JSON.stringify(data))}catch(e){showToast('تعذر حفظ تقدم الأذكار على هذا الجهاز')}}
+function renderAdhkar(type){
+ currentAdhkarType=adhkar[type]?type:'morning';localStorage.setItem('dalil_adhkar_type',currentAdhkarType);
+ document.querySelectorAll('[data-adhkar-type]').forEach(b=>b.classList.toggle('active',b.dataset.adhkarType===currentAdhkarType));
+ const progress=readAdhkarProgress(),items=adhkar[currentAdhkarType]||[];
+ $('adhkarList').innerHTML=items.map((a,i)=>{
+  const key=currentAdhkarType+':'+i,done=Math.min(Number(progress[key])||0,a[1]),percent=Math.min(100,Math.round(done/a[1]*100)),complete=done>=a[1];
+  return '<article class="adhkar-card'+(complete?' is-complete':'')+'"><div class="adhkar-card-top"><span class="adhkar-card-number">'+String(i+1).padStart(2,'0')+'</span><span class="adhkar-repeat">التكرار '+a[1]+' '+(a[1]===1?'مرة':'مرات')+'</span></div><p class="adhkar-card-text">'+escapeAdhkarHTML(a[0])+'</p><div class="adhkar-progress-line"><i style="width:'+percent+'%"></i></div><div class="adhkar-card-progress"><span>إنجازك</span><b>'+done+' / '+a[1]+'</b></div><div class="adhkar-card-actions"><button type="button" class="adhkar-done-btn" onclick="incrementAdhkarCard('+i+')" '+(complete?'disabled':'')+'>'+(complete?'✓ اكتمل الذكر':'+ ذكرته')+'</button><button type="button" class="adhkar-reset-btn" onclick="resetAdhkarCard('+i+')" aria-label="إعادة تقدم الذكر">↻</button><button type="button" class="adhkar-copy-btn" onclick="copyAdhkarCard('+i+')" aria-label="نسخ الذكر">نسخ</button></div></article>';
+ }).join('');
+}
+function escapeAdhkarHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function incrementAdhkarCard(index){
+ const item=(adhkar[currentAdhkarType]||[])[index];if(!item)return;
+ const progress=readAdhkarProgress(),key=currentAdhkarType+':'+index,now=Number(progress[key])||0;
+ if(now>=item[1])return;
+ progress[key]=now+1;writeAdhkarProgress(progress);renderAdhkar(currentAdhkarType);
+ if(progress[key]>=item[1])showToast('أحسنت! اكتمل هذا الذكر 🌿');
+}
+function resetAdhkarCard(index){
+ const item=(adhkar[currentAdhkarType]||[])[index];if(!item)return;
+ if(!confirm('هل تريد إعادة عداد هذا الذكر فقط؟'))return;
+ const progress=readAdhkarProgress();delete progress[currentAdhkarType+':'+index];writeAdhkarProgress(progress);renderAdhkar(currentAdhkarType);
+}
+function copyAdhkarCard(index){const item=(adhkar[currentAdhkarType]||[])[index];if(item)copyText(item[0])}
+function printAllAdhkar(){
+ const target=$('adhkarPrintArea'),groups=[['morning','أذكار الصباح'],['evening','أذكار المساء'],['sleep','أذكار النوم']];
+ target.innerHTML='<div class="adhkar-print-heading"><div>☾</div><h1>دليل المسلم</h1><p>بطاقات الأذكار اليومية</p></div>'+groups.map(([type,title])=>'<section class="adhkar-print-group"><h2>'+title+'</h2><div class="adhkar-print-grid">'+adhkar[type].map((item,i)=>'<article class="adhkar-print-card"><span>'+String(i+1).padStart(2,'0')+' · التكرار '+item[1]+'</span><p>'+escapeAdhkarHTML(item[0])+'</p></article>').join('')+'</div></section>').join('');
+ target.setAttribute('aria-hidden','false');window.print();setTimeout(()=>target.setAttribute('aria-hidden','true'),500);
+}
+
+renderAdhkar(localStorage.getItem('dalil_adhkar_type')||'morning');
 function saveVibration(enabled){localStorage.setItem('dalil_vibrate',enabled?'1':'0')}
 function incrementTasbeeh(){count++;total++;$('count').textContent=count;$('totalCount').textContent=total;localStorage.setItem('dalil_count',count);localStorage.setItem('dalil_total',total);if($('vibrateToggle').checked&&navigator.vibrate)navigator.vibrate(15);if(count%33===0)showToast('أحسنت! تقبّل الله ذكرك 🤍')}
 function resetTasbeeh(){if(!confirm('هل أنت متأكد من تصفير عداد المسبحة؟ لن يتم حذف إجمالي التسبيحات.'))return;count=0;$('count').textContent=0;localStorage.setItem('dalil_count',0);showToast('تم تصفير العداد')}
