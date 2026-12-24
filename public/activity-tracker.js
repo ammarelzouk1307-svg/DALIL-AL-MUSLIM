@@ -420,6 +420,9 @@
         user.points = Math.max(Number(user.points) || 0, Number(points) || 0);
         localStorage.setItem("dalil_local_users", JSON.stringify(users));
       }
+      if (typeof window.updateAccountPointsFromServer === "function") {
+        window.updateAccountPointsFromServer(points);
+      }
     } catch (_) {}
   }
 
