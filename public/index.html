@@ -2840,10 +2840,15 @@ function updateMushafMemorizeDock(){
  const recitation=mushafRecitationModeActive||(session&&session.type==='recitation');
  if(dock)dock.hidden=!visible;
  if(status)status.hidden=!visible;
- if(reader){reader.classList.toggle('mushaf-memorize-active',visible);reader.classList.toggle('mushaf-recit-mode',!!recitation);reader.classList.toggle('mushaf-recit-running',!!(recitation&&session&&session.active));reader.classList.toggle('mushaf-toolbar-hidden',!!(recitation&&session&&session.active))}
+ if(reader){
+  reader.classList.toggle('mushaf-memorize-active',visible);
+  reader.classList.toggle('mushaf-recit-mode',!!recitation);
+  // Keep the mushaf geometry stable while the microphone is active.
+  reader.classList.remove('mushaf-recit-running','mushaf-toolbar-hidden');
+ }
  const recitationControls=$('mushafRecitationControls'),audioControls=$('mushafAudioMemorizeControls'),title=$('mushafMemorizeTitle');
- if(recitationControls)recitationControls.hidden=!recitation||!!(session&&session.active);
- if(audioControls)audioControls.hidden=!!recitation&&!session?.active;
+ if(recitationControls)recitationControls.hidden=!recitation;
+ if(audioControls)audioControls.hidden=!!recitation;
  if(title)title.textContent=recitation?'التسميع الصوتي':'الحفظ الصوتي';
  if(recitation)updateMushafRecitationRange();
 }
