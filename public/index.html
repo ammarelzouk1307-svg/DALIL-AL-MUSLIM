@@ -2864,7 +2864,7 @@ async function acceptMushafRecitationVerse(session,heard){
      session.wordIndex=0;session.expectedWords=normalizeMushafSpeechWords(current.text);
      session.partialText='';
      document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
-     setMushafRecitationHeard('خلط في الآية '+Number(current.number).toLocaleString('ar-EG')+' — عيد من أول الآية.','error');
+     setMushafRecitationHeard('خلط: '+heard+' — عيد الآية '+Number(current.number).toLocaleString('ar-EG')+' من أولها.','error');
      session.processing=false;
      return;
     }
@@ -2875,7 +2875,7 @@ async function acceptMushafRecitationVerse(session,heard){
    const page=mushafPageByAyah.get(number)||mushafCurrentPage;
    if(session.wordIndex>0&&session.wordIndex<session.expectedWords.length){
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
-    setMushafRecitationHeard('ممتاز! جزء صحيح من الآية '+number.toLocaleString('ar-EG')+' — كمّل.','good');
+    setMushafRecitationHeard('صح لحد هنا: '+heard+' — ممتاز، كمّل.','good');
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
@@ -2894,7 +2894,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard('صحيح! الآية '+number.toLocaleString('ar-EG')+' اكتملت. ابدأ الآية التالية.','good');
+    setMushafRecitationHeard('ممتاز! تم سماع: '+heard+' — ابدأ الآية التالية.','good');
    }
   }
  }finally{session.processing=false}
@@ -2942,8 +2942,14 @@ function startMushafRecitationRecognition(){
  };
  recognition.onend=()=>{
   if(mushafRecognition===recognition)mushafRecognition=null;
-  if(!session.active||session!==mushafMemorizeSession||session.processing||session.speechFatal)return;
-  setTimeout(()=>{if(session.active&&session===mushafMemorizeSession&&!mushafRecognition&&!session.speechFatal)startMushafRecitationRecognition()},450);
+  if(!session.active||session!==mushafMemorizeSession||session.speechFatal)return;
+  if(session.recitationRestartTimer)clearTimeout(session.recitationRestartTimer);
+  session.recitationRestartTimer=setTimeout(()=>{
+   session.recitationRestartTimer=null;
+   if(!session.active||session!==mushafMemorizeSession||session.speechFatal)return;
+   if(session.processing){recognition.onend();return}
+   if(!mushafRecognition)startMushafRecitationRecognition();
+  },450);
  };
  try{recognition.start();setMushafRecitationHeard('ابدأ التسميع الآن. هتظهر الكلمات المسموعة هنا جزءًا جزءًا.','')}
  catch(error){mushafRecognition=null;setMushafRecitationHeard('تعذر تشغيل الميكروفون. اضغط إعادة تشغيل الميكروفون.','error')}
@@ -3036,7 +3042,7 @@ function repeatMushafMemorizeAyah(){
  playMushafAyah(Number(current.number),session.reciter,true);
 }
 function stopMushafMemorize(){
- if(mushafMemorizeSession)mushafMemorizeSession.active=false;
+ if(mushafMemorizeSession){mushafMemorizeSession.active=false;if(mushafMemorizeSession.recitationRestartTimer)clearTimeout(mushafMemorizeSession.recitationRestartTimer);}
  mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
  document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('heard','hearing'));
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
