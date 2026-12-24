@@ -1688,6 +1688,53 @@ body[data-theme="light"] .release-page-middle strong{color:#755410}
 body[data-theme="light"] .mushaf-search-empty{background:#fffaf0;color:#80621c;border-color:#d7c17e}
 body[data-theme="light"] .release-story-art{background:radial-gradient(circle at 50% 35%,#f3e7bd 0,#dfeedd 60%,#eff5e9 100%);box-shadow:inset 0 1px #fff,0 6px 15px #23452f12}
 body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
+
+
+/* v61: Quran ayah search and deterministic RTL controls */
+.mushaf-picker-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.mushaf-picker-tabs button{font-size:clamp(10px,2.7vw,13px)!important;white-space:nowrap!important}
+.mushaf-ayah-search-note,.mushaf-ayah-search-summary{margin:8px 10px;padding:14px 12px;border:1px solid #b9944b55;border-radius:13px;background:linear-gradient(120deg,#1b3927,#102117);color:#e9d49a;font-size:12px;line-height:1.85;text-align:center}
+.mushaf-ayah-search-summary{margin-top:2px;padding:8px;font-weight:800}
+.mushaf-ayah-search-result{width:calc(100% - 12px);display:grid;gap:6px;margin:6px;padding:12px;border:1px solid #b8944d55;border-radius:14px;background:linear-gradient(115deg,#1b3021,#111d15);color:#f4e5bd;text-align:right}
+.mushaf-ayah-search-result b{font-size:12px;color:#f5d98d}
+.mushaf-ayah-search-result small{font-size:10px;color:#bca977}
+.mushaf-ayah-search-result p{margin:0;font-family:"Times New Roman",serif;font-size:19px;line-height:1.9;color:#fff0cb}
+.mushaf-ayah-search-result:active{transform:scale(.99);border-color:#e7c56c}
+.mushaf-ayah-hit.search-target polygon{fill:rgba(235,184,55,.48)!important;stroke:rgba(255,224,130,.95)!important;stroke-width:2.5!important;filter:drop-shadow(0 0 7px #e8b63c99)}
+.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:center!important}
+#releasePrev{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+#releaseNext{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+.release-page-middle{grid-column:2!important;grid-row:1!important}
+.release-page-middle strong{display:inline-flex!important;direction:ltr!important;unicode-bidi:isolate!important;align-items:center;justify-content:center;gap:5px;font-variant-numeric:tabular-nums}
+.release-page-middle strong bdi{display:inline-block!important;direction:ltr!important;unicode-bidi:isolate!important}
+#releasePrev svg{transform:none!important}
+#releaseNext svg{transform:none!important}
+.leaderboard-top{display:grid!important;direction:ltr!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:end!important}
+.leader-card{direction:rtl!important}
+.leader-card.rank-1{grid-column:2!important;grid-row:1!important}
+.leader-card.rank-2{grid-column:1!important;grid-row:1!important}
+.leader-card.rank-3{grid-column:3!important;grid-row:1!important}
+body[data-theme="light"] .mushaf-ayah-search-note,body[data-theme="light"] .mushaf-ayah-search-summary{background:linear-gradient(120deg,#fff6d9,#edf5e9);color:#6f551b}
+body[data-theme="light"] .mushaf-ayah-search-result{background:linear-gradient(115deg,#fffaf0,#edf4e9);color:#34270e}
+body[data-theme="light"] .mushaf-ayah-search-result b{color:#785b14}
+body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
+
+
+/* v62: news pages flip vertically, with stable Arabic page numbering */
+.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:minmax(0,1fr) 42px!important;grid-template-rows:35px 35px!important;column-gap:11px!important;row-gap:6px!important;align-items:center!important}
+.release-page-middle{grid-column:1!important;grid-row:1 / span 2!important;justify-self:center!important;align-self:center!important}
+.release-page-middle strong{direction:rtl!important;unicode-bidi:plaintext!important;display:block!important;text-align:center!important;font-size:12px!important;line-height:1.8!important;font-variant-numeric:normal!important}
+#releasePrev{grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important}
+#releaseNext{grid-column:2!important;grid-row:2!important;justify-self:center!important;align-self:center!important}
+#releasePrev svg,#releaseNext svg{transform:none!important}
+@keyframes releasePageNext{from{opacity:.2;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes releasePagePrev{from{opacity:.2;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+.account-clear-all-button{display:block;width:100%;min-height:44px;margin:12px 0 0;padding:10px 12px;border:1px solid #b86c52;border-radius:13px;background:linear-gradient(120deg,#54271e,#351a16);color:#ffe1d7;font:700 12px Tahoma,Arial,sans-serif}
+.account-clear-all-button:active{transform:scale(.985)}
+.account-clear-all-note{display:block;margin-top:7px;color:#c7b08f;font-size:9px;line-height:1.7;text-align:center}
+body[data-theme="light"] .account-clear-all-button{background:linear-gradient(120deg,#ffe4dd,#fff4ed);color:#863c2a;border-color:#d99b88}
+body[data-theme="light"] .account-clear-all-note{color:#806d43}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -1744,7 +1791,7 @@ body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
 <section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel qibla-panel"><div class="qibla-heading-row"><div><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><h3>اتجاه مكة المكرمة</h3><p>حدد موقعك لمعرفة زاوية القبلة من اتجاه الشمال.</p></div><div class="qibla-kaaba-badge" aria-hidden="true">🕋</div></div><div class="qibla-compass-stage"><div class="qibla-orbit qibla-orbit-one"></div><div class="qibla-orbit qibla-orbit-two"></div><div class="compass qibla-compass" role="img" aria-label="بوصلة توضح زاوية اتجاه القبلة من الشمال"><span class="qibla-cardinal qibla-north">شمال</span><span class="qibla-cardinal qibla-east">شرق</span><span class="qibla-cardinal qibla-south">جنوب</span><span class="qibla-cardinal qibla-west">غرب</span><div class="qibla-tick-ring" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"><svg viewBox="0 0 72 190" aria-hidden="true"><path d="M36 4 L57 87 L36 72 L15 87 Z" fill="#f5d889" stroke="#fff0bd" stroke-width="2"/><path d="M36 186 L57 87 L36 105 L15 87 Z" fill="#b77f27" stroke="#e4c06e" stroke-width="2"/><path d="M36 4 L36 186" stroke="#fff0bd" stroke-opacity=".55" stroke-width="2"/></svg></div><div class="qibla-compass-hub" aria-hidden="true"><span>✦</span></div></div></div><div class="qibla-readouts"><div class="qibla-angle-card"><small>زاوية القبلة من الشمال</small><strong id="qiblaDegree">—°</strong></div><div class="qibla-angle-card qibla-accuracy-card"><small>دقة تحديد الموقع</small><strong id="qiblaAccuracy">بانتظار الموقع</strong></div></div><h3 id="qiblaStatus" class="qibla-status">اضغط لتحديد اتجاه القبلة</h3><p class="qibla-hint">اسمح بالوصول للموقع لحساب الاتجاه بدقة أفضل. السهم يعرض زاوية القبلة نسبةً إلى الشمال.</p><button class="gold-btn qibla-locate-btn" onclick="getQibla()">⌖ تحديد موقعي وحساب القبلة</button></div></section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
-<section id="leaderboard" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>لوحة المتصدرين</h2></div><div class="panel leaderboard-panel"><div class="leaderboard-title"><span>🏆</span><div><b>كل المتصدرين</b><small>تحديث مباشر للنقاط والاستماع والنشاط</small></div><span class="leader-live"><i></i> مباشر</span></div><div id="leaderboardSummary" class="leaderboard-summary"></div><div id="leaderboardTop" class="leaderboard-top"></div><div class="leaderboard-lower-title">باقي المراكز — جميع الحسابات</div><div id="leaderboardRest" class="leaderboard-rest"></div><p class="leaderboard-local-note">اللوحة تعرض كل الحسابات المحفوظة على هذا الجهاز، وتتحدث أثناء فتح التطبيق. لا تظهر حسابات الأجهزة الأخرى إلا عند ربط التطبيق بخادم مشترك.</p></div></section><section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>حسابك</h3><div class="list-item account-settings-row"><div class="account-identity"><div class="account-settings-avatar" id="accountSettingsAvatar">👤</div><div><b id="accountNameLabel">الحساب الشخصي</b><small>الحساب وبياناته محفوظة محليًا على هذا الجهاز</small></div></div><div class="account-settings-actions"><button class="soft-btn" type="button" onclick="document.getElementById('settingsPhotoInput').click()">تغيير الصورة</button><input id="settingsPhotoInput" type="file" accept="image/*" hidden onchange="updateAccountPhoto(this)"><button class="soft-btn account-delete-button" onclick="logoutAccount()">حذف الحساب نهائيًا</button></div></div><div class="list-item"><div><b>بطاقة بيانات حسابك</b><small>إنشاء صورة PNG لبيانات الحساب وحفظها في صور الجهاز</small></div><button class="soft-btn" type="button" onclick="openAccountCardForCurrentUser()">حفظ الصورة</button></div><div class="list-item"><div><b>أخبار التطبيق</b><small>شوف آخر المزايا والتحديثات</small></div><button class="soft-btn" onclick="openReleaseNotes(true)">عرض الأخبار</button></div></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة، مع بقاء التطبيق مفتوحًا</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
+<section id="leaderboard" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>لوحة المتصدرين</h2></div><div class="panel leaderboard-panel"><div class="leaderboard-title"><span>🏆</span><div><b>كل المتصدرين</b><small>تحديث مباشر للنقاط والاستماع والنشاط</small></div><span class="leader-live"><i></i> مباشر</span></div><div id="leaderboardSummary" class="leaderboard-summary"></div><div id="leaderboardTop" class="leaderboard-top"></div><div class="leaderboard-lower-title">باقي المراكز — جميع الحسابات</div><div id="leaderboardRest" class="leaderboard-rest"></div><p class="leaderboard-local-note">اللوحة تعرض كل الحسابات المحفوظة على هذا الجهاز، وتتحدث أثناء فتح التطبيق. لا تظهر حسابات الأجهزة الأخرى إلا عند ربط التطبيق بخادم مشترك.</p></div></section><section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>حسابك</h3><div class="list-item account-settings-row"><div class="account-identity"><div class="account-settings-avatar" id="accountSettingsAvatar">👤</div><div><b id="accountNameLabel">الحساب الشخصي</b><small>الحساب وبياناته محفوظة محليًا على هذا الجهاز</small></div></div><div class="account-settings-actions"><button class="soft-btn" type="button" onclick="document.getElementById('settingsPhotoInput').click()">تغيير الصورة</button><input id="settingsPhotoInput" type="file" accept="image/*" hidden onchange="updateAccountPhoto(this)"><button class="soft-btn account-delete-button" onclick="logoutAccount()">حذف الحساب نهائيًا</button></div></div><div class="list-item"><div><b>مسح كل الحسابات المحفوظة</b><small>حذف جميع الحسابات ونقاطها وسجل الاستماع وصورها من هذا الجهاز فقط</small></div><button class="soft-btn account-delete-button" type="button" onclick="deleteAllLocalAccounts()">مسح الكل</button></div><div class="list-item"><div><b>بطاقة بيانات حسابك</b><small>إنشاء صورة PNG لبيانات الحساب وحفظها في صور الجهاز</small></div><button class="soft-btn" type="button" onclick="openAccountCardForCurrentUser()">حفظ الصورة</button></div><div class="list-item"><div><b>أخبار التطبيق</b><small>شوف آخر المزايا والتحديثات</small></div><button class="soft-btn" onclick="openReleaseNotes(true)">عرض الأخبار</button></div></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة، مع بقاء التطبيق مفتوحًا</small></div><button class="soft-btn" onclick="requestNotifications()">تفعيل</button></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
 </main>
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 <button class="nav-btn active" data-page="home" aria-label="الرئيسية" title="الرئيسية" onclick="showPage('home')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V10Z"/><path d="M9 21v-7h6v7"/></svg></span></button>
@@ -3168,51 +3215,3 @@ function updateMushafHeader(page){
 <!-- Fresh Pages deployment trigger after build settings save -->
 </body>
 </html>
-
-<style>
-/* v61: Quran ayah search and deterministic RTL controls */
-.mushaf-picker-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.mushaf-picker-tabs button{font-size:clamp(10px,2.7vw,13px)!important;white-space:nowrap!important}
-.mushaf-ayah-search-note,.mushaf-ayah-search-summary{margin:8px 10px;padding:14px 12px;border:1px solid #b9944b55;border-radius:13px;background:linear-gradient(120deg,#1b3927,#102117);color:#e9d49a;font-size:12px;line-height:1.85;text-align:center}
-.mushaf-ayah-search-summary{margin-top:2px;padding:8px;font-weight:800}
-.mushaf-ayah-search-result{width:calc(100% - 12px);display:grid;gap:6px;margin:6px;padding:12px;border:1px solid #b8944d55;border-radius:14px;background:linear-gradient(115deg,#1b3021,#111d15);color:#f4e5bd;text-align:right}
-.mushaf-ayah-search-result b{font-size:12px;color:#f5d98d}
-.mushaf-ayah-search-result small{font-size:10px;color:#bca977}
-.mushaf-ayah-search-result p{margin:0;font-family:"Times New Roman",serif;font-size:19px;line-height:1.9;color:#fff0cb}
-.mushaf-ayah-search-result:active{transform:scale(.99);border-color:#e7c56c}
-.mushaf-ayah-hit.search-target polygon{fill:rgba(235,184,55,.48)!important;stroke:rgba(255,224,130,.95)!important;stroke-width:2.5!important;filter:drop-shadow(0 0 7px #e8b63c99)}
-.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:center!important}
-#releasePrev{grid-column:1!important;grid-row:1!important;justify-self:start!important}
-#releaseNext{grid-column:3!important;grid-row:1!important;justify-self:end!important}
-.release-page-middle{grid-column:2!important;grid-row:1!important}
-.release-page-middle strong{display:inline-flex!important;direction:ltr!important;unicode-bidi:isolate!important;align-items:center;justify-content:center;gap:5px;font-variant-numeric:tabular-nums}
-.release-page-middle strong bdi{display:inline-block!important;direction:ltr!important;unicode-bidi:isolate!important}
-#releasePrev svg{transform:none!important}
-#releaseNext svg{transform:none!important}
-.leaderboard-top{display:grid!important;direction:ltr!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:end!important}
-.leader-card{direction:rtl!important}
-.leader-card.rank-1{grid-column:2!important;grid-row:1!important}
-.leader-card.rank-2{grid-column:1!important;grid-row:1!important}
-.leader-card.rank-3{grid-column:3!important;grid-row:1!important}
-body[data-theme="light"] .mushaf-ayah-search-note,body[data-theme="light"] .mushaf-ayah-search-summary{background:linear-gradient(120deg,#fff6d9,#edf5e9);color:#6f551b}
-body[data-theme="light"] .mushaf-ayah-search-result{background:linear-gradient(115deg,#fffaf0,#edf4e9);color:#34270e}
-body[data-theme="light"] .mushaf-ayah-search-result b{color:#785b14}
-body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
-</style>
-
-<style>
-/* v62: news pages flip vertically, with stable Arabic page numbering */
-.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:minmax(0,1fr) 42px!important;grid-template-rows:35px 35px!important;column-gap:11px!important;row-gap:6px!important;align-items:center!important}
-.release-page-middle{grid-column:1!important;grid-row:1 / span 2!important;justify-self:center!important;align-self:center!important}
-.release-page-middle strong{direction:rtl!important;unicode-bidi:plaintext!important;display:block!important;text-align:center!important;font-size:12px!important;line-height:1.8!important;font-variant-numeric:normal!important}
-#releasePrev{grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important}
-#releaseNext{grid-column:2!important;grid-row:2!important;justify-self:center!important;align-self:center!important}
-#releasePrev svg,#releaseNext svg{transform:none!important}
-@keyframes releasePageNext{from{opacity:.2;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes releasePagePrev{from{opacity:.2;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
-.account-clear-all-button{display:block;width:100%;min-height:44px;margin:12px 0 0;padding:10px 12px;border:1px solid #b86c52;border-radius:13px;background:linear-gradient(120deg,#54271e,#351a16);color:#ffe1d7;font:700 12px Tahoma,Arial,sans-serif}
-.account-clear-all-button:active{transform:scale(.985)}
-.account-clear-all-note{display:block;margin-top:7px;color:#c7b08f;font-size:9px;line-height:1.7;text-align:center}
-body[data-theme="light"] .account-clear-all-button{background:linear-gradient(120deg,#ffe4dd,#fff4ed);color:#863c2a;border-color:#d99b88}
-body[data-theme="light"] .account-clear-all-note{color:#806d43}
-</style>
