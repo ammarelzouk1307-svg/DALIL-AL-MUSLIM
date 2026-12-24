@@ -90,10 +90,116 @@
   window.startMushafRecitationSession = function () {
     if (typeof arabicStart === "function") return arabicStart.apply(this, arguments);
   };
-  window.startMushafRecitationRecognition = function () {
-    if (typeof arabicRecognition === "function") return arabicRecognition.apply(this, arguments);
+  let activeTake = null;
+  let takeSequence = 0;
+
+  window.startMushafRecitationRecognition = async function () {
+    const appSession = window.mushafMemorizeSession;
+    if (!appSession || !appSession.active || appSession.type !== "recitation") return;
+
+    const sequence = ++takeSequence;
+    const isCurrent = () => sequence === takeSequence &&
+      window.mushafMemorizeSession === appSession && appSession.active;
+
+    try {
+      if (typeof window.dalilQuranLab?.ensureReady !== "function") {
+        throw new Error("محرك Quran Lab لم يتم تجهيزه. حدّث الصفحة وحاول مرة أخرى.");
+      }
+      if (typeof window.setMushafMemorizeDockStatus === "function") {
+        window.setMushafMemorizeDockStatus("جارٍ تجهيز محرك التسميع لأول مرة…");
+      }
+
+      const { model } = await window.dalilQuranLab.ensureReady();
+      if (!isCurrent()) return;
+
+      const verse = appSession.verses[appSession.index];
+      if (!verse) return;
+
+      const surahNumber = Number(verse.surah?.number || verse.surahNumber || 0);
+      const ayahNumber = Number(verse.numberInSurah || 0);
+      if (!surahNumber || !ayahNumber || !model.reference ||
+          typeof model.reference.units !== "function") {
+        throw new Error("تعذر تحديد مرجع الآية للمراجعة.");
+      }
+
+      // Load the official ayah reference before listening. The returned phoneme
+      // units stay internal; raw model tokens are never shown as Arabic text.
+      const reference = await model.reference.units(surahNumber, ayahNumber);
+      if (!reference) throw new Error("مرجع الآية غير متاح حاليًا.");
+      if (!isCurrent()) return;
+
+      if (typeof window.setMushafMemorizeDockStatus === "function") {
+        window.setMushafMemorizeDockStatus("المحرك جاهز — اقرأ الآية بصوت واضح.");
+      }
+      if (typeof window.setMushafRecitationHeard === "function") {
+        window.setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+      }
+
+      const take = await model.listen({
+        endOnSilenceMs: 1500,
+        heads: ["log_probs", "inter1_log_probs", "timing_log_probs", "gem", "attr_qalqalah"]
+      });
+      activeTake = take;
+      let finalDecoded = null;
+      let chunksSeen = 0;
+
+      for await (const chunk of take.chunks) {
+        if (!isCurrent()) break;
+        chunksSeen++;
+        if (chunk && chunk.decoded) {
+          finalDecoded = chunk.decoded;
+          if (typeof window.setMushafRecitationHeard === "function") {
+            window.setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+          }
+        }
+      }
+
+      let wholeTakeHeads = null;
+      if (isCurrent() && take && typeof take.finish === "function") {
+        wholeTakeHeads = await take.finish();
+      }
+      if (!isCurrent()) return;
+
+      // Do not label a recitation correct or wrong until the official calibrated
+      // comparison engine has been implemented and checked against its vectors.
+      appSession.lastQuranLabTake = {
+        chunksSeen,
+        tokenCount: Array.isArray(finalDecoded?.tokens) ? finalDecoded.tokens.length : 0,
+        referenceLoaded: true,
+        headsAvailable: !!wholeTakeHeads,
+        completedAt: Date.now()
+      };
+      if (typeof window.setMushafRecitationHeard === "function") {
+        window.setMushafRecitationHeard(
+          chunksSeen
+            ? "تم التقاط التلاوة بنجاح. نتيجة الحركات والتجويد لم تُعتمد بعد."
+            : "لم نلتقط قراءة واضحة. حاول مرة أخرى.",
+          ""
+        );
+      }
+      if (typeof window.setMushafMemorizeDockStatus === "function") {
+        window.setMushafMemorizeDockStatus(
+          chunksSeen
+            ? "انتهى الاستماع للآية. لن نظهر حكمًا صح أو خطأ قبل اكتمال المراجعة المعتمدة."
+            : "لم يصل صوت واضح؛ اضغط إعادة تشغيل الميكروفون وحاول مرة أخرى."
+        );
+      }
+    } catch (error) {
+      if (!isCurrent()) return;
+      if (typeof window.setMushafMemorizeDockStatus === "function") {
+        window.setMushafMemorizeDockStatus(error?.message || "تعذر تشغيل محرك التسميع.");
+      }
+      if (typeof window.setMushafRecitationHeard === "function") {
+        window.setMushafRecitationHeard("تعذر بدء الاستماع. حاول مرة أخرى.", "error");
+      }
+    } finally {
+      if (activeTake) activeTake = null;
+    }
   };
+
   window.stopMushafRecitation = function () {
+    takeSequence++;
+    activeTake = null;
     if (typeof arabicStop === "function") return arabicStop.apply(this, arguments);
   };
 })();
