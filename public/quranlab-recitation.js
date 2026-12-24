@@ -886,7 +886,8 @@
           judgement.status === "correct" ? "good" : "");
       }
       const nextIndex = appSession.index + 1;
-      const hasNextAyah = nextIndex < appSession.verses.length;
+      const hasNextAyah = judgement.status !== "unclear" &&
+        nextIndex < appSession.verses.length;
       if (hasNextAyah) {
         appSession.index = nextIndex;
         appSession.wordIndex = 0;
