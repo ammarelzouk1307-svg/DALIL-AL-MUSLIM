@@ -116,6 +116,18 @@
     const transcript = String(decoded.text || "").trim();
     const words = Array.isArray(decoded.words) ? decoded.words : [];
     const tokens = Array.isArray(decoded.tokens) ? decoded.tokens : [];
+    const vowelLabels = {
+      a: "َ فتحة",
+      i: "ِ كسرة",
+      u: "ُ ضمة",
+      aa: "مد بالألف",
+      ii: "مد بالياء",
+      uu: "مد بالواو"
+    };
+    const tokenLabel = token => {
+      const name = String(token && token.name || "");
+      return vowelLabels[name] || name;
+    };
 
     if (transcript) {
       lines.push("النص الذي سمعه النموذج:", transcript);
@@ -124,13 +136,17 @@
     }
 
     if (tokens.length) {
-      lines.push("التحليل الصوتي الفعلي (رموز النموذج):", tokens.map(token => token.name || "").filter(Boolean).join(" · "));
+      lines.push("الأصوات التي التقطها النموذج:", tokens.map(tokenLabel).filter(Boolean).join(" · "));
+      const vowels = tokens.map(token => String(token && token.name || ""))
+        .filter(name => Object.prototype.hasOwnProperty.call(vowelLabels, name))
+        .map(name => vowelLabels[name]);
+      if (vowels.length) lines.push("الحركات والمدود الملتقطة بالترتيب:", vowels.join(" · "));
     }
 
     if (words.length) {
       const details = words.map(word => {
         const confidence = Number.isFinite(word.confidence) ? " (" + Math.round(word.confidence * 100) + "%)" : "";
-        const phonemes = Array.isArray(word.tokens) ? word.tokens.map(token => token.name || "").filter(Boolean).join(" ") : "";
+        const phonemes = Array.isArray(word.tokens) ? word.tokens.map(tokenLabel).filter(Boolean).join(" ") : "";
         return (word.text || "") + confidence + (phonemes ? " — " + phonemes : "");
       }).filter(Boolean);
       if (details.length) lines.push("تفصيل الكلمات والأصوات:", details.join("\n"));
