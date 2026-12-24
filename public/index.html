@@ -1975,6 +1975,22 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
  .mushaf-reader.mushaf-recit-mode .mushaf-footer{max-height:45vh!important;padding:6px 8px calc(7px + env(safe-area-inset-bottom))!important}
  .mushaf-reader.mushaf-recit-mode .mushaf-recitation-heard{max-height:92px!important;font-size:10px!important}
 }
+</style><style id="mushaf-recitation-arabic-compact">
+.mushaf-reader.mushaf-recit-mode #mushafRecitationHeard{
+ min-height:28px!important;max-height:58px!important;overflow:auto!important;
+ padding:5px 8px!important;font-size:10px!important;line-height:1.65!important;
+ text-align:right!important;direction:rtl!important;white-space:normal!important;
+ word-break:normal!important;border-radius:9px!important;
+}
+.mushaf-reader.mushaf-recit-mode #mushafRecitationHeard.good{
+ border-color:#63c77b!important;background:#123c25!important;color:#d8ffe1!important;
+}
+.mushaf-reader.mushaf-recit-mode #mushafRecitationHeard.error{
+ border-color:#e36d62!important;background:#421e1b!important;color:#ffe0d9!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-range-label{display:none!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-memorize-head b{font-size:10px!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-memorize-head button{font-size:9px!important;padding:4px 7px!important}
 </style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -2984,12 +3000,11 @@ function updateMushafRecitationRange(){
  label.textContent='من الآية '+start.toLocaleString('ar-EG')+' إلى الآية '+end.toLocaleString('ar-EG')+' — '+(end-start+1).toLocaleString('ar-EG')+' آيات';
 }
 function setMushafRecitationHeard(text,state){
- const status=$('mushafMemorizeStatus');
- if(!status)return;
- status.textContent=text||'';
- status.hidden=!(mushafMemorizeSession||mushafRecitationModeActive);
- status.classList.toggle('recit-good',state==='good');
- status.classList.toggle('recit-error',state==='error');
+ const box=$('mushafRecitationHeard');
+ if(!box)return;
+ box.textContent=text||'';
+ box.classList.toggle('good',state==='good');
+ box.classList.toggle('error',state==='error');
 }
 function normalizeMushafSpeechWords(value){
  return String(value||'').normalize('NFKD')
@@ -3110,7 +3125,7 @@ async function startMushafRecitationSession(){
   mushafSelectedAyah=start;mushafSelectedPage=firstPage;
   if(mushafCurrentPage!==firstPage)await loadMushafSpread(firstPage,true);
   setMushafAyahHighlight(start,'selected');refreshMushafRecitationVerseVisuals();updateMushafModeMenu();updateMushafMemorizeDock();
-  setMushafRecitationHeard('ابدأ القراءة. سأراجع الفتحة والضمة والكسرة إذا أرسلها التعرّف الصوتي ضمن النص؛ بعض المتصفحات لا تُظهر الحركات في نتائج الميكروفون.');
+  setMushafRecitationHeard('ابدأ القراءة.','');
   setMushafMemorizeDockStatus('جاهز للتسميع من '+start.toLocaleString('ar-EG')+' إلى '+end.toLocaleString('ar-EG')+'. اقرأ بوضوح.');
   startMushafRecitationRecognition();
  }catch(error){
@@ -3164,7 +3179,7 @@ async function acceptMushafRecitationVerse(session,heard){
       const number=Number(current.number),page=mushafPageByAyah.get(number)||mushafCurrentPage;
       if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
       const note=tashkeelMismatch?'تشكيل الكلمة غير مطابق (فتحة/ضمة/كسرة) — ':matchesFollowing?'التقطنا الكلمة التالية وتجاوزنا كلمة غير واضحة — ':'كلمة غير مطابقة — ';
-      setMushafRecitationHeard('تنبيه '+session.mistakes+'/3: '+note+'متابعين معاك. '+heard,'error');
+      setMushafRecitationHeard('✕ '+heard+' — '+(tashkeelMismatch?'الحركة غير مطابقة':'كلمة غير مطابقة')+' · '+session.mistakes+'/3','error');
      }else{
       session.wordIndex=0;
       session.mistakes=0;
@@ -3188,7 +3203,7 @@ async function acceptMushafRecitationVerse(session,heard){
    if(session.wordIndex>0&&session.wordIndex<session.expectedWords.length){
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
     const mistakeNote=session.mistakes?' — أخطاء '+session.mistakes+'/3':'';
-    setMushafRecitationHeard('صح لحد هنا: '+heard+mistakeNote+' — كمّل.','good');
+    setMushafRecitationHeard('✓ '+heard+mistakeNote,'good');
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
@@ -3211,7 +3226,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard('تمت مطابقة كلمات الآية السابقة ✅ (اللون الأخضر للكلمات المطابقة فقط؛ الحركات والتجويد غير محسومين صوتيًا). ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','good');
+    setMushafRecitationHeard('✓ تمت الآية — ابدأ الآية التالية.','good');
    }
   }
  }finally{session.processing=false}
@@ -3227,7 +3242,7 @@ function startMushafRecitationRecognition(){
  const recognition=new SpeechRecognitionCtor();mushafRecognition=recognition;
  recognition.lang='ar-EG';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=3;
  recognition.onstart=()=>{
-  if(mushafRecognition===recognition&&session.active)setMushafRecitationHeard('الميكروفون شغّال — ابدأ التسميع من الآية المحددة.','');
+  if(mushafRecognition===recognition&&session.active)setMushafRecitationHeard('الميكروفون شغّال — ابدأ القراءة.','');
  };
  recognition.onresult=event=>{
   if(mushafRecognition!==recognition||!session.active||session!==mushafMemorizeSession||session.processing)return;
