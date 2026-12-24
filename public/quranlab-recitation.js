@@ -107,8 +107,8 @@
       if (typeof window.dalilQuranLab?.ensureReady !== "function") {
         throw new Error("محرك Quran Lab لم يتم تجهيزه. حدّث الصفحة وحاول مرة أخرى.");
       }
-      if (typeof window.setMushafMemorizeDockStatus === "function") {
-        window.setMushafMemorizeDockStatus("جارٍ تجهيز محرك التسميع لأول مرة…");
+      if (typeof setMushafMemorizeDockStatus === "function") {
+        setMushafMemorizeDockStatus("جارٍ تجهيز محرك التسميع لأول مرة…");
       }
 
       const { model } = await window.dalilQuranLab.ensureReady();
@@ -126,15 +126,19 @@
 
       // Load the official ayah reference before listening. The returned phoneme
       // units stay internal; raw model tokens are never shown as Arabic text.
+      if (model.reference && typeof model.reference.fetch === "function") {
+        await model.reference.fetch();
+      }
       const reference = await model.reference.units(surahNumber, ayahNumber);
       if (!reference) throw new Error("مرجع الآية غير متاح حاليًا.");
+      const calibration = model.calibration || null;
       if (!isCurrent()) return;
 
-      if (typeof window.setMushafMemorizeDockStatus === "function") {
-        window.setMushafMemorizeDockStatus("المحرك جاهز — اقرأ الآية بصوت واضح.");
+      if (typeof setMushafMemorizeDockStatus === "function") {
+        setMushafMemorizeDockStatus("المحرك جاهز — اقرأ الآية بصوت واضح.");
       }
-      if (typeof window.setMushafRecitationHeard === "function") {
-        window.setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+      if (typeof setMushafRecitationHeard === "function") {
+        setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
       }
 
       const take = await model.listen({
@@ -150,8 +154,8 @@
         chunksSeen++;
         if (chunk && chunk.decoded) {
           finalDecoded = chunk.decoded;
-          if (typeof window.setMushafRecitationHeard === "function") {
-            window.setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+          if (typeof setMushafRecitationHeard === "function") {
+            setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
           }
         }
       }
@@ -168,31 +172,35 @@
         chunksSeen,
         tokenCount: Array.isArray(finalDecoded?.tokens) ? finalDecoded.tokens.length : 0,
         referenceLoaded: true,
+        calibrationAvailable: !!calibration,
+        calibrationSha256: calibration?.sha256 || null,
         headsAvailable: !!wholeTakeHeads,
         completedAt: Date.now()
       };
-      if (typeof window.setMushafRecitationHeard === "function") {
-        window.setMushafRecitationHeard(
+      if (typeof setMushafRecitationHeard === "function") {
+        setMushafRecitationHeard(
           chunksSeen
             ? "تم التقاط التلاوة بنجاح. نتيجة الحركات والتجويد لم تُعتمد بعد."
             : "لم نلتقط قراءة واضحة. حاول مرة أخرى.",
           ""
         );
       }
-      if (typeof window.setMushafMemorizeDockStatus === "function") {
-        window.setMushafMemorizeDockStatus(
-          chunksSeen
-            ? "انتهى الاستماع للآية. لن نظهر حكمًا صح أو خطأ قبل اكتمال المراجعة المعتمدة."
-            : "لم يصل صوت واضح؛ اضغط إعادة تشغيل الميكروفون وحاول مرة أخرى."
+      if (typeof setMushafMemorizeDockStatus === "function") {
+        setMushafMemorizeDockStatus(
+          !calibration
+            ? "تم التقاط الصوت، لكن إصدار المحرك لا يوفّر بيانات المعايرة؛ لن نصدر أحكامًا."
+            : chunksSeen
+              ? "انتهى الاستماع للآية. نتيجة الحركات والتجويد تحتاج محرك المقارنة المعتمد."
+              : "لم يصل صوت واضح؛ حاول مرة أخرى."
         );
       }
     } catch (error) {
       if (!isCurrent()) return;
-      if (typeof window.setMushafMemorizeDockStatus === "function") {
-        window.setMushafMemorizeDockStatus(error?.message || "تعذر تشغيل محرك التسميع.");
+      if (typeof setMushafMemorizeDockStatus === "function") {
+        setMushafMemorizeDockStatus(error?.message || "تعذر تشغيل محرك التسميع.");
       }
-      if (typeof window.setMushafRecitationHeard === "function") {
-        window.setMushafRecitationHeard("تعذر بدء الاستماع. حاول مرة أخرى.", "error");
+      if (typeof setMushafRecitationHeard === "function") {
+        setMushafRecitationHeard("تعذر بدء الاستماع. حاول مرة أخرى.", "error");
       }
     } finally {
       if (activeTake) activeTake = null;
