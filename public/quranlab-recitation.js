@@ -93,6 +93,20 @@
   let activeTake = null;
   let takeSequence = 0;
 
+  function qlArabicNumber(value) {
+    return Number(value || 0).toLocaleString("ar-EG");
+  }
+
+  function qlAyahPrompt(index, total) {
+    const ordinals = {
+      1: "الأولى", 2: "الثانية", 3: "الثالثة", 4: "الرابعة",
+      5: "الخامسة", 6: "السادسة", 7: "السابعة", 8: "الثامنة",
+      9: "التاسعة", 10: "العاشرة"
+    };
+    const position = ordinals[index] || ("رقم " + qlArabicNumber(index));
+    return "اقرأ الآية " + position + " من أصل " + qlArabicNumber(total);
+  }
+
 
   const QL_VOWELS = new Set([31, 32, 33, 34, 35, 36]);
   const QL_SHORT_TO_LONG = Object.freeze({31:34, 32:35, 33:36});
@@ -775,11 +789,12 @@
       if (!contextName) throw new Error("تعذر تحديد سياق معايرة محرك التسميع.");
       if (!isCurrent()) return;
 
+      const currentPrompt = qlAyahPrompt(appSession.index + 1, appSession.verses.length);
       if (typeof setMushafMemorizeDockStatus === "function") {
-        setMushafMemorizeDockStatus("المحرك جاهز — اقرأ الآية بصوت واضح.");
+        setMushafMemorizeDockStatus(currentPrompt + " الآن. الميكروفون يستمع، اقرأ من بداية الآية.");
       }
       if (typeof setMushafRecitationHeard === "function") {
-        setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+        setMushafRecitationHeard("🎙️ " + currentPrompt, "");
       }
 
       const take = await model.listen({
@@ -802,7 +817,7 @@
         if (chunk && chunk.decoded) {
           finalDecoded = chunk.decoded;
           if (typeof setMushafRecitationHeard === "function") {
-            setMushafRecitationHeard("🎙️ جاري الاستماع…", "");
+            setMushafRecitationHeard("🎙️ " + currentPrompt, "");
           }
         }
       }
@@ -896,6 +911,19 @@
         setMushafRecitationHeard(heardMessage, judgement.status === "mixed" ? "error" :
           judgement.status === "correct" ? "good" : "");
       }
+      const completedGlobalAyah = Number(verse.number || 0);
+      if (judgement.status !== "unclear" && completedGlobalAyah) {
+        if (typeof setMushafRecitationVerseVisual === "function") {
+          setMushafRecitationVerseVisual(
+            completedGlobalAyah,
+            judgement.status === "correct" ? "correct" : "wrong"
+          );
+        }
+        const completedPage = Number(mushafPageByAyah.get(completedGlobalAyah) || mushafCurrentPage);
+        if (completedPage === Number(mushafCurrentPage) && typeof setMushafAyahHighlight === "function") {
+          setMushafAyahHighlight(completedGlobalAyah, "heard");
+        }
+      }
       const nextIndex = appSession.index + 1;
       const hasNextAyah = judgement.status !== "unclear" &&
         nextIndex < appSession.verses.length;
@@ -925,8 +953,7 @@
         }
         const completedCount = nextIndex;
         const selectedTotal = appSession.verses.length;
-        const nextPrompt = "سمّع الآية " + arabicNumber(completedCount + 1) +
-          " من " + arabicNumber(selectedTotal);
+        const nextPrompt = qlAyahPrompt(completedCount + 1, selectedTotal);
         setMushafRecitationHeard(
           heardMessage + " — " + nextPrompt + " بعد لحظات",
           judgement.status === "mixed" ? "error" :
