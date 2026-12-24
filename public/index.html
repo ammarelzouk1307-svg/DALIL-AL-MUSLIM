@@ -1936,6 +1936,45 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
  .mushaf-reader.mushaf-recit-mode .mushaf-footer{min-height:142px!important;max-height:39vh!important}
  .mushaf-reader.mushaf-recit-mode .mushaf-reader-stage{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 }
+</style><style id="mushaf-recitation-clean-layout">
+/* Recitation mode: show only the ayah-count selector and the main start button. */
+.mushaf-reader.mushaf-recit-mode .mushaf-footer{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:5px!important;min-height:0!important;height:auto!important;
+  max-height:48vh!important;overflow-y:auto!important;padding:7px 9px calc(8px + env(safe-area-inset-bottom))!important;
+}
+.mushaf-reader.mushaf-recit-mode #mushafReciterSelect,
+.mushaf-reader.mushaf-recit-mode #mushafPlaybackToggle,
+.mushaf-reader.mushaf-recit-mode #mushafRepeatToggle{display:none!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-memorize-dock:not([hidden]){
+  display:grid!important;width:100%!important;min-height:0!important;height:auto!important;
+  grid-template-columns:1fr!important;gap:6px!important;padding:6px!important;margin:0!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-controls{
+  display:grid!important;grid-template-columns:1fr!important;gap:7px!important;width:100%!important;padding:0!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-range{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;font-size:10px!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-range select{
+  min-height:34px!important;max-width:145px!important;padding:5px 9px!important;font-size:10px!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-range-label{font-size:9px!important;line-height:1.5!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-heard{
+  min-height:42px!important;max-height:100px!important;overflow:auto!important;padding:9px 11px!important;
+  text-align:right!important;direction:rtl!important;white-space:pre-line!important;font-size:11px!important;line-height:1.9!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-actions{display:block!important;width:100%!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-actions button{
+  width:100%!important;min-height:39px!important;padding:8px 12px!important;font-size:10px!important;
+}
+.mushaf-reader.mushaf-recit-mode .mushaf-recitation-actions button:nth-child(2){display:none!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-memorize-head{min-height:25px!important;justify-content:space-between!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-reader-stage{padding-bottom:calc(165px + env(safe-area-inset-bottom))!important}
+@media(max-width:430px){
+ .mushaf-reader.mushaf-recit-mode .mushaf-footer{max-height:45vh!important;padding:6px 8px calc(7px + env(safe-area-inset-bottom))!important}
+ .mushaf-reader.mushaf-recit-mode .mushaf-recitation-heard{max-height:92px!important;font-size:10px!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
