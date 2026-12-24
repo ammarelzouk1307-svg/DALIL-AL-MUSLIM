@@ -2497,6 +2497,11 @@ function setupMushafPageTurn(){
    return;
   }
   if(current.longPressed){if(e.cancelable)e.preventDefault();return}
+  if(!current.moved&&current.hit&&mushafMode==='recitation'&&mushafRecitationModeActive){
+   chooseMushafAyah(Number(current.hit.dataset.ayah),Number(current.hit.dataset.page));
+   if(e.cancelable)e.preventDefault();
+   return;
+  }
   if(!current.moved)toggleMushafChrome();
  };
  page.addEventListener('pointerup',finish);
@@ -2680,7 +2685,7 @@ async function setMushafMode(mode){
    updateMushafModeMenu();updateMushafMemorizeDock();updateMushafRecitationRange();
    const start=mushafSelectedPage===mushafCurrentPage&&mushafSelectedAyah?mushafSelectedAyah:((mushafCoordsByPage.get(mushafCurrentPage)||[]).slice().sort((a,b)=>a.ayah-b.ayah)[0]?.ayah||null);
    if(start){mushafSelectedAyah=Number(start);mushafSelectedPage=mushafCurrentPage;setMushafAyahHighlight(start,'selected')}
-   setMushafMemorizeDockStatus('حدد آية من المصحف، واختر عدد الآيات، ثم اضغط ابدأ التسميع.');
+   setMushafMemorizeDockStatus('اضغط ضغطة واحدة على آية في المصحف لتكون بداية التسميع، ثم اختر عدد الآيات.');
   }catch(error){
    mushafMode='reading';mushafRecitationModeActive=false;updateMushafModeMenu();updateMushafMemorizeDock();
    showToast(error&&error.name==='NotAllowedError'?'لم يتم السماح باستخدام الميكروفون.':'تعذر تجهيز وضع التسميع. تحقق من الميكروفون والاتصال.');
@@ -3213,10 +3218,17 @@ async function requestNotifications(){
   const testShown=await showDalilNotification('دليل المسلم','تم تفعيل إشعارات الصلاة. سننبهك عند دخول كل صلاة.','dalil-test-'+Date.now());
   await loadPrayerByCity();
   const cache=readPrayerCache();
-  if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
-  updatePrayerNotificationUI();
-  setPrayerStatus('التنبيهات مفعّلة. ستظهر عند دخول أوقات الصلاة ما دام التطبيق مفتوحًا أو يعمل في الخلفية.');
-  showToast(testShown?'تم التفعيل وإرسال إشعار تجريبي':'تم حفظ التفعيل؛ تحقق من إذن الإشعارات في المتصفح.');
+  if(cache&&cache.timings){
+   schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
+   updatePrayerNotificationUI();
+   setPrayerStatus('التنبيهات مفعّلة. ستظهر عند دخول أوقات الصلاة ما دام التطبيق مفتوحًا أو يعمل في الخلفية.');
+   showToast(testShown?'تم التفعيل وإرسال إشعار تجريبي':'تم حفظ التفعيل؛ تحقق من إذن الإشعارات في المتصفح.');
+  }else{
+   try{localStorage.setItem('dalil_prayer_notifications_enabled','0')}catch(e){}
+   updatePrayerNotificationUI();
+   setPrayerStatus('لم تصل مواقيت الصلاة من الإنترنت؛ لم تتم جدولة التنبيهات. اضغط تحديث عند عودة الاتصال.');
+   showToast('تعذر جلب مواقيت الصلاة لجدولة التنبيهات.');
+  }
  }catch(error){
   try{localStorage.setItem('dalil_prayer_notifications_enabled','0')}catch(e){}
   updatePrayerNotificationUI();setPrayerStatus('تعذر تجهيز التنبيهات. تحقق من اتصال الإنترنت وإذن الإشعارات.');
@@ -3252,7 +3264,6 @@ if('serviceWorker'in navigator){
  },{once:true});
 }
 </script>
-document.addEventListener('pageshow',()=>{if(prayerNotificationsEnabled()){const cache=readPrayerCache();if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة')}});
 <script src="./account.js"></script>
 
 <script>
