@@ -109,7 +109,7 @@ export function publicUser(row) {
   } catch (_) {}
   return {
     id: row.id,
-    email: row.email,
+    username: row.username,
     name: row.name,
     points: Number(row.points) || 0,
     listenSeconds: Number(row.listen_seconds) || 0,
@@ -121,7 +121,7 @@ export function publicUser(row) {
   };
 }
 
-export function validEmail(value) {
-  const email = String(value || "").trim().toLowerCase();
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+export function validUsername(value) {
+  const username = String(value || "").trim().replace(/\s+/g, " ").toLowerCase();
+  return username.length >= 2 && username.length <= 28 ? username : null;
 }
