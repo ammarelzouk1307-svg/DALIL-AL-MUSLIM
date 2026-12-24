@@ -1,4 +1,4 @@
-import { apiJson, getSessionUser } from "../../_shared/auth.js";
+import { apiJson, getSessionUser, sameOrigin } from "../../_shared/auth.js";
 
 const ACTIVITIES = [
   { key: "memorize", label: "الحفظ" },
@@ -72,6 +72,7 @@ async function awardDailyWinners(env, winners, day, type) {
 }
 
 export async function onRequestGet({ request, env }) {
+  if (!sameOrigin(request)) return apiJson({ error: "الطلب غير مسموح." }, 403);
   if (!env.DB) return apiJson({ error: "قاعدة الحسابات السحابية غير متاحة." }, 503);
 
   try {
