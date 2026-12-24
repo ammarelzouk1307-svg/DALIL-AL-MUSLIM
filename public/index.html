@@ -2949,7 +2949,7 @@ function chooseMushafRecitationAlternative(session,alternatives){
  if(clean.length<2)return clean[0]||'';
  return clean.reduce((best,current)=>scoreMushafRecitationAlternative(session,current)>scoreMushafRecitationAlternative(session,best)?current:best,clean[0]);
 }
-function previewMushafRecitationProgressfunction previewMushafRecitationProgress(session,heardText){
+function previewMushafRecitationProgress(session,heardText){
  const words=normalizeMushafSpeechWords(heardText);
  const current=session.verses[session.index];
  if(!current||!words.length)return 0;
