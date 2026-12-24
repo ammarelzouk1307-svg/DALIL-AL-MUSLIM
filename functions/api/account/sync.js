@@ -5,6 +5,11 @@ function safeCount(value) {
   return Math.max(0, Math.min(number, 1000000000));
 }
 
+function safeTimestamp(value) {
+  const number = Math.floor(Number(value) || 0);
+  return Math.max(0, Math.min(number, 9007199254740991));
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return apiJson({ error: "قاعدة الحسابات السحابية غير متاحة." }, 503);
   if (!sameOrigin(request)) return apiJson({ error: "الطلب غير مسموح." }, 403);
@@ -54,7 +59,7 @@ export async function onRequestPost({ request, env }) {
       safeCount(body.listenSeconds),
       safeCount(body.totalAyahsListened),
       safeCount(body.activeDays),
-      safeCount(body.lastActiveAt),
+      safeTimestamp(body.lastActiveAt),
       day, day, day, user.last_active_day || null, day,
       claimsJson, now, user.id
     ).run();
