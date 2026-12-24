@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='65';
+const VERSION='66';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;let cloudSyncTimer=null,cloudSyncBusy=false;
 const PHOTO_DB='dalil-account-photos';
@@ -212,7 +212,7 @@ async function restoreSession(){
 async function logout(){
  if(!currentUser){showGate();return}
  const user=currentUser,userId=user.id;
- if(!confirm('تسجيل الخروج هنا سيحذف الحساب نهائيًا من الخادم، بما يشمل بيانات الحساب والتقدم، ويمنع دخوله من كل الأجهزة. هل أنت متأكد؟'))return;
+ if(!confirm('تسجيل الخروج من هذا الجهاز فقط؟ حسابك وكلمة مرورك ونقاطك هتفضل محفوظة، وتقدر تدخل تاني بنفس اسم المستخدم وكلمة المرور.'))return;
  stopClock();stopLeaderboardLive();
  if(cloudSyncTimer){clearTimeout(cloudSyncTimer);cloudSyncTimer=null}
  await syncCloudUserNow();
@@ -220,14 +220,16 @@ async function logout(){
   try{
    const response=await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',cache:'no-store'});
    const result=await response.json().catch(()=>({}));
-   if(!response.ok||!result.deleted){
+   if(!response.ok||!result.signedOut){
     startLeaderboardLive();
-    showToast(result.error||'تعذر حذف الحساب من الخادم؛ لم يتم تسجيل الخروج.');
+    const audio=$('mushafAudio');if(audio&&!audio.paused&&!audio.ended)startClock();
+    showToast(result.error||'تعذر تسجيل الخروج الآن؛ حسابك ما زال محفوظًا.');
     return;
    }
   }catch(error){
    startLeaderboardLive();
-   showToast('تعذر الاتصال بالخادم؛ لم يتم حذف الحساب أو تسجيل الخروج.');
+   const audio=$('mushafAudio');if(audio&&!audio.paused&&!audio.ended)startClock();
+   showToast('تعذر الاتصال بالخادم؛ لم يتم تسجيل الخروج.');
    return;
   }
  }
@@ -242,9 +244,8 @@ async function logout(){
  const avatar=$('accountSettingsAvatar');if(avatar)avatar.textContent='👤';
  $('accountNameLabel').textContent='الحساب الشخصي';
  $('welcomeUserTitle').textContent='أهلاً بك في دليل المسلم 🌙';
- try{await deleteStoredPhoto(userId)}catch(error){}
  renderLeaderboard();showGate();
- $('accountError').textContent='تم حذف الحساب نهائيًا. لإنشاء حساب جديد اختر «حساب جديد».';
+ $('accountError').textContent='تم تسجيل الخروج فقط. حسابك وتقدمك محفوظان؛ ادخل بنفس اسم المستخدم وكلمة المرور للعودة إلى لوحة المتصدرين.';
 }
 function openReleaseNotes(manual){$('releaseVersion').textContent='الإصدار '+VERSION;$('releaseModal').classList.add('open');if(typeof window.renderReleaseArchivePage==='function')window.renderReleaseArchivePage(0);if(manual)$('releaseModal').dataset.manual='1'}
 function closeReleaseNotes(){localStorage.setItem('dalil_seen_release_version',VERSION);$('releaseModal').classList.remove('open');delete $('releaseModal').dataset.manual;if(pendingAccountCardUser){const user=pendingAccountCardUser;pendingAccountCardUser=null;setTimeout(()=>showAccountCard(user),260)}}
