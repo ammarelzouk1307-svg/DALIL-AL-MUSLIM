@@ -1850,7 +1850,61 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
  padding:5px 10px!important;
 }
 </style>
-</head>
+<style id="mushaf-live-recitation-touch-polish">
+.mushaf-toolbar{transition:height .2s ease,min-height .2s ease,padding .2s ease,opacity .18s ease,transform .2s ease!important}
+.mushaf-reader.mushaf-recit-running.mushaf-toolbar-hidden .mushaf-toolbar{
+ height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;
+ overflow:hidden!important;opacity:0!important;transform:translateY(-100%)!important;pointer-events:none!important;border:0!important;
+}
+.mushaf-reader.mushaf-recit-running.mushaf-toolbar-hidden .mushaf-reader-stage{padding-top:8px!important}
+.mushaf-reader.mushaf-recit-running:not(.mushaf-toolbar-hidden) .mushaf-reader-stage{padding-top:10px!important}
+.mushaf-reader.mushaf-recit-running .mushaf-footer{
+ min-height:calc(66px + env(safe-area-inset-bottom))!important;
+ padding:2px 7px calc(3px + env(safe-area-inset-bottom))!important;gap:4px!important;
+}
+.mushaf-reader.mushaf-recit-running .mushaf-reader-stage{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-dock:not([hidden]){
+ min-height:25px!important;height:25px!important;padding:1px 6px!important;gap:5px!important;
+ border-radius:9px!important;width:100%!important;
+}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-head{gap:5px!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-head b{font-size:8px!important;line-height:1.2!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-head button{min-height:20px!important;padding:2px 7px!important;font-size:8px!important;border-radius:7px!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-actions{gap:4px!important;margin:0!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-actions button{flex:0 0 25px!important;width:25px!important;min-width:25px!important;height:22px!important;min-height:22px!important;padding:0!important;border-radius:7px!important;font-size:10px!important}
+.mushaf-reader.mushaf-recit-running .mushaf-memorize-status:not([hidden]){font-size:7px!important;padding:4px 8px!important;max-width:min(250px,calc(100% - 34px))!important}
+.home-actions-grid .tile{
+ position:relative!important;overflow:hidden!important;border:1px solid #d8b76566!important;
+ background:radial-gradient(circle at 8% 0%,#d8b7651c,transparent 42%),linear-gradient(145deg,#213d2b 0%,#0d1b12 78%)!important;
+ box-shadow:inset 0 1px 0 #ffffff1c,0 8px 22px #0004!important;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+.home-actions-grid .tile:before{pointer-events:none!important;opacity:.9!important}
+.home-actions-grid .tile:after{height:2px!important;opacity:.8!important}
+.home-actions-grid .ico{box-shadow:inset 0 1px #fff2,0 5px 14px #0002!important;transition:transform .2s ease,background .2s ease!important}
+.home-actions-grid .tile:hover .ico{transform:translateY(-2px) rotate(-3deg)!important}
+.home-actions-grid .tile:focus-visible,.quick-action:focus-visible{outline:2px solid #f0d58b!important;outline-offset:3px!important}
+.quick-action{
+ position:relative!important;overflow:hidden!important;border:1px solid #d8b76570!important;
+ background:linear-gradient(115deg,#24432e,#122319 65%,#0b170f)!important;
+ box-shadow:inset 0 1px #ffffff18,0 7px 18px #0003!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+.quick-action:active{transform:scale(.975)!important;box-shadow:inset 0 2px 8px #0004!important}
+.quick-icon{box-shadow:inset 0 1px #fff2,0 4px 10px #0002!important}
+body[data-theme="light"] .home-actions-grid .tile{
+ background:radial-gradient(circle at 8% 0%,#c69c401c,transparent 42%),linear-gradient(145deg,#fffdf7,#f0e4c3)!important;
+ border-color:#c5a35688!important;box-shadow:inset 0 1px #fff,0 8px 20px #70551d16!important;
+}
+body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5,#f0e5c7)!important;border-color:#c5a35699!important}
+@media(max-width:430px){
+ .mushaf-reader.mushaf-recit-running .mushaf-footer{min-height:calc(62px + env(safe-area-inset-bottom))!important}
+ .mushaf-reader.mushaf-recit-running .mushaf-reader-stage{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ .home-actions-grid{gap:9px!important}
+ .home-actions-grid .tile{min-height:86px!important;padding:10px 9px!important}
+ .home-actions-grid .ico{width:40px!important;height:40px!important;border-radius:13px!important}
+}
+</style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
@@ -1919,7 +1973,7 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
   <header class="mushaf-toolbar" id="mushafToolbar">
     <div class="mushaf-toolbar-actions">
       <button class="mushaf-head-icon mushaf-mode-trigger" id="mushafModeButton" type="button" aria-label="أوضاع المصحف" aria-expanded="false" onclick="toggleMushafModeMenu()">⋮</button>
-      <button class="mushaf-head-icon" type="button" aria-label="الفهرس" onclick="openMushafSurahPicker();setMushafPickerTab('surah')">◎</button>
+      <button class="mushaf-head-icon" id="mushafIndexButton" type="button" aria-label="الفهرس" aria-expanded="false" onclick="toggleMushafSurahPicker()">◎</button>
     </div>
     <div class="mushaf-head-title"><b id="mushafCurrentSurah">القرآن الكريم</b><small id="mushafCurrentMeta">صفحة ١ · جزء ١</small></div>
     <div class="mushaf-return-actions">
@@ -2297,12 +2351,19 @@ function openMushafSurahPicker(){
  const modal=$('mushafSurahPicker');if(!modal)return;
  renderMushafSurahList();
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ $('mushafIndexButton')?.setAttribute('aria-expanded','true');
  const search=$('mushafSurahSearch');if(search){search.value='';filterMushafSurahs('')}setMushafPickerTab('surah')
 }
 function closeMushafSurahPicker(){
  const modal=$('mushafSurahPicker');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+ $('mushafIndexButton')?.setAttribute('aria-expanded','false');
 }
-function normalizeMushafSearch(value){
+function toggleMushafSurahPicker(){
+ const modal=$('mushafSurahPicker');
+ if(modal?.classList.contains('open'))closeMushafSurahPicker();
+ else openMushafSurahPicker();
+}
+function normalizeMushafSearchfunction normalizeMushafSearch(value){
  return String(value||'').normalize('NFKD')
   .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
   .replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
@@ -2742,7 +2803,7 @@ function updateMushafMemorizeDock(){
  const recitation=mushafRecitationModeActive||(session&&session.type==='recitation');
  if(dock)dock.hidden=!visible;
  if(status)status.hidden=!visible;
- if(reader){reader.classList.toggle('mushaf-memorize-active',visible);reader.classList.toggle('mushaf-recit-mode',!!recitation);reader.classList.toggle('mushaf-recit-running',!!(recitation&&session&&session.active))}
+ if(reader){reader.classList.toggle('mushaf-memorize-active',visible);reader.classList.toggle('mushaf-recit-mode',!!recitation);reader.classList.toggle('mushaf-recit-running',!!(recitation&&session&&session.active));reader.classList.toggle('mushaf-toolbar-hidden',!!(recitation&&session&&session.active))}
  const recitationControls=$('mushafRecitationControls'),audioControls=$('mushafAudioMemorizeControls'),title=$('mushafMemorizeTitle');
  if(recitationControls)recitationControls.hidden=!recitation||!!(session&&session.active);
  if(audioControls)audioControls.hidden=!!recitation&&!session?.active;
@@ -2854,17 +2915,41 @@ function setMushafRecitationHeard(text,state){
 function normalizeMushafSpeechWords(value){
  return String(value||'').normalize('NFKD')
   .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
-  .replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')
-  .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
+  .replace(/ـ/g,'').replace(/[أإآٱٲٳٵ]/g,'ا').replace(/ى/g,'ي')
+  .replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي').replace(/ة/g,'ه')
+  .replace(/[ک]/g,'ك').replace(/[ی]/g,'ي')
   .replace(/[^\u0621-\u064A0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
 }
 function mushafRecitationWordMatches(expected,heard){
  if(!expected||!heard)return false;
  if(expected===heard)return true;
+ const stripAttach=value=>String(value).replace(/^(?:و|ف|ب|ك|ل|س)(?=.{2,})/,'');
+ const expectedCore=stripAttach(expected),heardCore=stripAttach(heard);
+ if(expectedCore===heardCore||expected===heardCore||heard===expectedCore)return true;
  const short=Math.min(expected.length,heard.length)<=2;
- return mushafTextSimilarity(expected,heard)>=(short?.86:.72);
+ const threshold=short?.86:.78;
+ return Math.max(mushafTextSimilarity(expected,heard),mushafTextSimilarity(expectedCore,heardCore))>=threshold;
 }
-function previewMushafRecitationProgress(session,heardText){
+function scoreMushafRecitationAlternative(session,text){
+ const words=normalizeMushafSpeechWords(text);
+ const current=session&&session.verses&&session.verses[session.index];
+ if(!current||!words.length)return -10;
+ const expected=session.expectedWords||normalizeMushafSpeechWords(current.text);
+ let cursor=Number(session.wordIndex)||0,score=0;
+ for(const word of words.slice(0,12)){
+  if(mushafRecitationWordMatches(expected[cursor],word)){score+=2.4;cursor++;continue}
+  if(expected[cursor+1]&&mushafRecitationWordMatches(expected[cursor+1],word)){score+=1.1;cursor+=2;continue}
+  if(cursor>0&&mushafRecitationWordMatches(expected[cursor-1],word)){score+=.25;continue}
+  score-=word.length<=2?.15:.65;
+ }
+ return score;
+}
+function chooseMushafRecitationAlternative(session,alternatives){
+ const clean=(alternatives||[]).map(value=>String(value||'').trim()).filter(Boolean);
+ if(clean.length<2)return clean[0]||'';
+ return clean.reduce((best,current)=>scoreMushafRecitationAlternative(session,current)>scoreMushafRecitationAlternative(session,best)?current:best,clean[0]);
+}
+function previewMushafRecitationProgressfunction previewMushafRecitationProgress(session,heardText){
  const words=normalizeMushafSpeechWords(heardText);
  const current=session.verses[session.index];
  if(!current||!words.length)return 0;
@@ -2931,22 +3016,32 @@ async function acceptMushafRecitationVerse(session,heard){
    const expectedWord=session.expectedWords[session.wordIndex];
    if(!expectedWord)break;
    if(!mushafRecitationWordMatches(expectedWord,word)){
-    // Allow the recognizer to split one Arabic word into two short tokens.
     const nextWord=transcriptWords[tokenIndex+1];
     const joined=nextWord?word+nextWord:'';
     const joinsNext=nextWord&&mushafRecitationWordMatches(expectedWord,joined);
-    if(joinsNext){
+    const nextExpected=session.expectedWords[session.wordIndex+1];
+    const matchesFollowing=!!(nextExpected&&mushafRecitationWordMatches(nextExpected,word));
+    const expectedPair=expectedWord+(nextExpected||'');
+    const matchesTwoExpected=!!(nextExpected&&(word===expectedPair||mushafTextSimilarity(expectedPair,word)>=.9));
+    const repeatedPrevious=session.wordIndex>0&&mushafRecitationWordMatches(session.expectedWords[session.wordIndex-1],word)&&mushafTextSimilarity(session.expectedWords[session.wordIndex-1],word)>=.9;
+    const harmlessFiller=['اه','ام','يعني','مم','همم'].includes(word);
+    if(repeatedPrevious||harmlessFiller){
+     continue;
+    }else if(joinsNext){
      tokenIndex++;
      session.wordIndex++;
+    }else if(matchesTwoExpected){
+     session.wordIndex+=2;
     }else{
      session.mistakes=Number(session.mistakes)||0;
      setMushafRecitationVerseVisual(Number(current.number),'wrong');
      if(session.mistakes<3){
       session.mistakes++;
-      session.wordIndex++;
+      session.wordIndex+=matchesFollowing?2:1;
       const number=Number(current.number),page=mushafPageByAyah.get(number)||mushafCurrentPage;
       if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
-      setMushafRecitationHeard('تنبيه '+session.mistakes+'/3: كلمة غير مطابقة — متابعين من نفس مكانك. '+heard,'error');
+      const note=matchesFollowing?'التقطنا الكلمة التالية وتجاوزنا كلمة غير واضحة — ':'كلمة غير مطابقة — ';
+      setMushafRecitationHeard('تنبيه '+session.mistakes+'/3: '+note+'متابعين معاك. '+heard,'error');
      }else{
       session.wordIndex=0;
       session.mistakes=0;
@@ -3012,8 +3107,14 @@ function startMushafRecitationRecognition(){
   if(mushafRecognition!==recognition||!session.active||session!==mushafMemorizeSession||session.processing)return;
   let interim='',finalText='';
   for(let i=event.resultIndex;i<event.results.length;i++){
-   const result=event.results[i];if(!result||!result[0])continue;
-   const transcript=String(result[0].transcript||'').trim();if(!transcript)continue;
+   const result=event.results[i];if(!result||!result.length)continue;
+   const alternatives=[];
+   for(let candidateIndex=0;candidateIndex<Math.min(result.length,3);candidateIndex++){
+    const transcript=String(result[candidateIndex]?.transcript||'').trim();
+    if(transcript)alternatives.push(transcript);
+   }
+   const transcript=chooseMushafRecitationAlternative(session,alternatives);
+   if(!transcript)continue;
    if(result.isFinal)finalText+=(finalText?' ':'')+transcript;
    else interim+=(interim?' ':'')+transcript;
   }
@@ -3030,7 +3131,7 @@ function startMushafRecitationRecognition(){
   }
   if(finalText)acceptMushafRecitationVerse(session,finalText);
  };
- recognition.onerror=event=>{
+recognition.onerror=event=>{
   if(mushafRecognition!==recognition||!session.active)return;
   const messages={'not-allowed':'إذن الميكروفون غير مسموح. فعّله من إعدادات المتصفح.','service-not-allowed':'خدمة التعرف الصوتي محظورة.','audio-capture':'لم يتم العثور على ميكروفون.','network':'التعرّف الصوتي يحتاج اتصالًا بالإنترنت.','language-not-supported':'خدمة التعرف لا تدعم العربية هنا.','no-speech':'لم نسمع صوتًا — ابدأ القراءة مرة أخرى.'};
   if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(event.error))session.speechFatal=true;
@@ -3684,5 +3785,35 @@ function updateMushafHeader(page){
 </script>
 <!-- Refresh production deployment: gold theme and appearance selector -->
 <!-- Fresh Pages deployment trigger after build settings save -->
-</body>
+<script id="mushaf-recitation-touch-handler">
+(function(){
+ if(window.__dalilMushafTouchHandler)return;
+ window.__dalilMushafTouchHandler=true;
+ let startPoint=null;
+ document.addEventListener('pointerdown',function(event){
+  const reader=document.getElementById('mushafReader');
+  if(!reader||!reader.classList.contains('open'))return;
+  const modeMenu=document.getElementById('mushafModeMenu');
+  const picker=document.getElementById('mushafSurahPicker');
+  if(modeMenu?.classList.contains('open')&&!event.target.closest('#mushafModeMenu')&&!event.target.closest('#mushafModeButton')){
+   if(typeof closeMushafModeMenu==='function')closeMushafModeMenu();
+  }
+  if(picker?.classList.contains('open')&&!event.target.closest('.mushaf-surah-card')&&!event.target.closest('#mushafIndexButton')){
+   if(typeof closeMushafSurahPicker==='function')closeMushafSurahPicker();
+  }
+  const stage=document.getElementById('mushafStage');
+  startPoint=stage&&stage.contains(event.target)?{x:event.clientX,y:event.clientY}:null;
+ },true);
+ document.addEventListener('pointerup',function(event){
+  if(!startPoint)return;
+  const dx=Math.abs(event.clientX-startPoint.x),dy=Math.abs(event.clientY-startPoint.y);
+  startPoint=null;
+  if(dx>12||dy>12)return;
+  const reader=document.getElementById('mushafReader');
+  if(!reader||!reader.classList.contains('mushaf-recit-running'))return;
+  reader.classList.toggle('mushaf-toolbar-hidden');
+ },true);
+ document.addEventListener('pointercancel',function(){startPoint=null},true);
+})();
+</script></body>
 </html>
