@@ -332,7 +332,7 @@
     return { json, context };
   }
 
-  function qlScoreSiteChecks(model, calibration, contextName, path, heads) {
+  async function qlScoreSiteChecks(model, calibration, contextName, path, heads) {
     const calibrationContext = qlGetCalibrationContext(calibration, contextName);
     if (!calibrationContext) return { flags: [], checked: 0, available: false };
     const { context } = calibrationContext;
@@ -350,6 +350,7 @@
       { name: "inter1_log_probs", fold: true }
     ];
     const perHead = [];
+    let candidateWork = 0;
     for (const spec of headSpecs) {
       const head = qlReadHead(heads, spec.name, 38);
       if (!head) return { flags: [], checked: 0, available: false };
@@ -360,6 +361,10 @@
         const best = Object.create(null);
         for (const candidate of site.candidates) {
           const score = scorer.score(site.start, site.end, candidate.replacement);
+          candidateWork++;
+          if (candidateWork % 256 === 0) {
+            await new Promise(resolve => setTimeout(resolve, 0));
+          }
           if (!Number.isFinite(score)) continue;
           const previous = best[candidate.cls];
           if (!previous || score > previous.score) {
@@ -650,7 +655,7 @@
       .trim().split(/\s+/).filter(Boolean);
   }
 
-  function qlBuildJudgement(model, calibration, contextName, reference, referenceWords, heads, verse) {
+  async function qlBuildJudgement(model, calibration, contextName, reference, referenceWords, heads, verse) {
     const path = qlReferencePath(reference, referenceWords);
     if (!path || !calibration) return { status: "unclear", flags: [], reason: "المرجع أو المعايرة غير متاحين." };
     const contextData = qlGetCalibrationContext(calibration, contextName);
@@ -660,7 +665,7 @@
     const interHead = qlReadHead(heads, "inter1_log_probs", 38);
     if (!logHead || !interHead) return { status: "unclear", flags: [], reason: "بيانات الصوت غير مكتملة." };
 
-    const siteResult = qlScoreSiteChecks(model, calibration, contextName, path, heads);
+    const siteResult = await qlScoreSiteChecks(model, calibration, contextName, path, heads);
     const timingHead = qlReadHead(heads, "timing_log_probs", 38);
     const gemHead = qlReadHead(heads, "gem", 2);
     const qalqalahHead = qlReadHead(heads, "attr_qalqalah", 3);
@@ -789,7 +794,7 @@
       let judgement = { status: "unclear", flags: [], reason: "تعذر إنهاء تحليل الصوت." };
       if (!finishError && wholeTakeHeads && calibration) {
         try {
-          judgement = qlBuildJudgement(
+          judgement = await qlBuildJudgement(
             model, calibration, contextName, reference, referenceWords, wholeTakeHeads, verse
           );
         } catch (judgeError) {
