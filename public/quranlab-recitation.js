@@ -923,14 +923,18 @@
           setMushafAyahHighlight(nextGlobalAyah, "selected");
           refreshMushafRecitationVerseVisuals();
         }
+        const completedCount = nextIndex;
+        const selectedTotal = appSession.verses.length;
+        const nextPrompt = "سمّع الآية " + arabicNumber(completedCount + 1) +
+          " من " + arabicNumber(selectedTotal);
         setMushafRecitationHeard(
-          heardMessage + " — الآية التالية بعد لحظات",
+          heardMessage + " — " + nextPrompt + " بعد لحظات",
           judgement.status === "mixed" ? "error" :
             judgement.status === "correct" ? "good" : ""
         );
         if (typeof setMushafMemorizeDockStatus === "function") {
           setMushafMemorizeDockStatus(
-            "الآية التالية جاهزة. سيبدأ الاستماع تلقائيًا — اقرأ من بداية الآية."
+            nextPrompt + " الآن. تم تحديدها في المصحف وسيبدأ الاستماع تلقائيًا — اقرأ من بدايتها."
           );
         }
         window.setTimeout(() => {
