@@ -90,6 +90,13 @@ async function syncCloudUserNow(){
    claims:currentUser.claims||{}
   })});
   const result=await response.json().catch(()=>({}));
+  if(response.status===401){
+   const expiredId=currentUser.id;
+   stopClock();stopLeaderboardLive();localStorage.removeItem('dalil_active_user');
+   saveUsers(loadUsers().filter(item=>item.id!==expiredId));currentUser=null;showGate();
+   $('accountError').textContent='تم حذف الحساب أو انتهاء جلسة دخوله من جهاز آخر. سجّل الدخول بحساب نشط.';
+   return false;
+  }
   if(!response.ok||!result.user)return false;
   const remote=result.user;
   currentUser.points=Math.max(Number(currentUser.points)||0,Number(remote.points)||0);
@@ -181,6 +188,7 @@ async function submitAccount(){
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.user)throw new Error(result.error||'تعذر الاتصال بخدمة الحسابات السحابية.');
   const user={...result.user,cloudAccount:true,lastPage:'home',claims:result.user.claims||{}};
+  $('accountPasswordInput').value='';
   if(selectedPhotoFile&&accountMode==='register'){
    try{const photo=await preparePhoto(selectedPhotoFile);await saveStoredPhoto(user.id,photo)}
    catch(photoError){showToast(photoError.message||'تم إنشاء الحساب لكن تعذر حفظ الصورة على هذا الجهاز.')}
