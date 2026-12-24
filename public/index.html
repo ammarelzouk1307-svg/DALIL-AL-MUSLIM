@@ -1816,11 +1816,12 @@ body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
         <button class="active" data-picker-tab="surah" onclick="setMushafPickerTab('surah')">سورة</button>
         <button data-picker-tab="juz" onclick="setMushafPickerTab('juz')">الجزء</button>
         <button data-picker-tab="bookmarks" onclick="setMushafPickerTab('bookmarks')">المرجعيات</button>
+        <button data-picker-tab="ayah" onclick="setMushafPickerTab('ayah')">بحث آية</button>
       </div>
-      <label class="mushaf-surah-search"><span aria-hidden="true">⌕</span><input id="mushafSurahSearch" type="search" aria-label="ابحث عن إيه؟ اكتب اسم السورة أو رقمها" placeholder="ابحث عن إيه؟" autocomplete="off" oninput="filterMushafSurahs(this.value)"></label>
-      <button class="mushaf-resume-btn" type="button" onclick="continueLastMushaf()">↶ متابعة آخر قراءة</button>
+      <label class="mushaf-surah-search"><span aria-hidden="true">⌕</span><input id="mushafSurahSearch" type="search" aria-label="ابحث عن سورة" placeholder="ابحث عن سورة..." autocomplete="off" oninput="filterMushafSurahs(this.value)"></label>
+      <button class="mushaf-resume-btn" id="mushafResumeBtn" type="button" onclick="continueLastMushaf()">↶ متابعة آخر قراءة</button>
       <div class="mushaf-surah-list" id="mushafSurahList"></div>
-      <div class="mushaf-surah-foot">١١٤ سورة • ٣٠ جزءًا</div>
+      <div class="mushaf-surah-foot" id="mushafPickerFoot">١١٤ سورة • ٣٠ جزءًا</div>
     </div>
   </div>
   <audio id="mushafAudio" preload="none"></audio>
@@ -1837,7 +1838,7 @@ body[data-theme="light"] .release-story-art:after{border-color:#ffffff9c}
 </div>
 <div class="release-pagination" aria-label="التنقل بين صفحات الأخبار">
 <button type="button" id="releasePrev" class="release-page-arrow" onclick="changeReleaseArchivePage(-1)" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-<div class="release-page-middle"><strong id="releasePageIndicator">١ / ٦</strong><div class="release-page-dots" id="releasePageDots"></div></div>
+<div class="release-page-middle"><strong id="releasePageIndicator" dir="ltr"><bdi>١</bdi> / <bdi>٧</bdi></strong><div class="release-page-dots" id="releasePageDots"></div></div>
 <button type="button" id="releaseNext" class="release-page-arrow" onclick="changeReleaseArchivePage(1)" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
 </div>
 <button class="gold-btn release-close" onclick="closeReleaseNotes()">إغلاق الأخبار</button>
@@ -2128,6 +2129,10 @@ function normalizeMushafSearch(value){
 function renderMushafSurahList(){
  const list=$('mushafSurahList');if(!list)return;
  list.replaceChildren();list.classList.remove('loading');
+ if(mushafPickerTab==='ayah'){
+  const note=document.createElement('div');note.className='mushaf-ayah-search-note';note.textContent='ابحث عن آية بكتابة كلمة من نصها، أو اكتب رقم السورة:رقم الآية مثل 2:255.';list.append(note);
+  const empty=document.createElement('div');empty.className='mushaf-ayah-search-note muted';empty.textContent='نتائج البحث هتظهر هنا.';list.append(empty);return;
+ }
  if(mushafPickerTab==='juz'){
   const starts=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
   starts.forEach((page,index)=>{const b=document.createElement('button');b.type='button';b.className='mushaf-surah-choice';b.dataset.search=('الجزء '+(index+1)).toLowerCase();const n=document.createElement('span');n.className='mushaf-surah-number';n.textContent=String(index+1).toLocaleString('ar-EG');const name=document.createElement('span');name.className='mushaf-surah-name';name.textContent='الجزء '+(index+1).toLocaleString('ar-EG');const info=document.createElement('span');info.className='mushaf-surah-info';info.textContent='صفحة '+page.toLocaleString('ar-EG');const arrow=document.createElement('span');arrow.className='mushaf-surah-arrow';arrow.textContent='›';b.append(n,name,info,arrow);b.onclick=()=>{closeMushafSurahPicker();loadMushafSpread(page,false).then(ok=>{if(ok)toggleMushafChrome(true)})};list.append(b)});return;
@@ -2145,6 +2150,7 @@ function renderMushafSurahList(){
  });
 }
 function filterMushafSurahs(value){
+ if(mushafPickerTab==='ayah'){searchMushafAyah(value);return}
  const raw=normalizeMushafSearch(value);
  const query=raw.replace(/^(?:سوره|السوره)\s*/,'').trim();
  const tokens=query.split(/\s+/).filter(Boolean);
@@ -2926,7 +2932,19 @@ function clearData(){if(confirm('هل أنت متأكد؟ سيتم حذف تقد
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else showToast('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية')}
 try{init()}catch(startError){console.error('App initialization error:',startError)}
 
-if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker'in navigator){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(window.__dalilReloadAfterWorker)return;
+  window.__dalilReloadAfterWorker=true;
+  location.reload();
+ });
+ addEventListener('load',async()=>{
+  try{
+   const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+   await registration.update();
+  }catch(error){}
+ },{once:true});
+}
 </script>
 <script src="./account.js"></script>
 
@@ -2934,6 +2952,10 @@ if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWor
 (function(){
  'use strict';
  const stories=[
+  {version:'61',category:'بحث القرآن',title:'ابحث عن أي آية بالنص أو برقمها',art:'book',description:'أضفنا تبويبًا مستقلًا للبحث داخل آيات القرآن. اكتب كلمة أو جزءًا من الآية لتظهر النتائج، أو اكتب مرجع الآية بصيغة رقم السورة:رقم الآية مثل 2:255. عند اختيار النتيجة ينتقل المصحف إلى الصفحة المطلوبة ويحدد موضع الآية.'},
+  {version:'61',category:'الأخبار والتنقل',title:'تصحيح اتجاه صفحات الأخبار وأرقامها',art:'news',description:'أعدنا تثبيت مواضع زر السابق وزر التالي داخل صفحات الأخبار، مع عزل رقم الصفحة عن اتجاه النص العربي حتى يظهر رقم الصفحة الحالية وإجمالي الصفحات بالترتيب الصحيح.'},
+  {version:'61',category:'لوحة المتصدرين',title:'ترتيب منصة المراكز الثلاثة',art:'leader',description:'ثبتنا مواضع المراكز الثلاثة بصريًا: المركز الأول في المنتصف، الثاني على اليسار، والثالث على اليمين، مع عزل الأرقام عن اتجاه أسماء الحسابات.'},
+
   {version:'59',category:'مركز الأخبار',title:'أرشيف الأخبار بقى صفحات مصوّرة',art:'news',description:'حوّلنا سجل التحديثات إلى صفحات متتابعة؛ كل صفحة تضم ثلاثة أخبار مفصّلة، ومع كل خبر رسمة توضيحية مصممة داخل التطبيق. تقدر تتنقل بالسهمين أو تسحب يمينًا وشمالًا، وتتابع رقم الصفحة والنقاط أسفل الأرشيف. الرسومات محفوظة داخل التطبيق، لذلك لا تحتاج إلى تحميل صور من الإنترنت.'},
   {version:'58',category:'الحساب والواجهة',title:'حذف الحساب نهائيًا وشريط أيقونات فقط',art:'account',description:'أصبح خيار الحساب يحذف الحساب المحلي بعد موافقتك، بما يشمل اسم المستخدم وبصمة كلمة المرور والنقاط وسجل الاستماع وصورة الملف الشخصي. كما أصبح شريط التنقل السفلي يعتمد على أيقونات واضحة فقط من دون أسماء مكتوبة، مع تمييز القسم النشط بتأثير ذهبي.'},
   {version:'57',category:'المصحف والحفظ',title:'إعادة الآية تلقائيًا عند عدم سماع صوت',art:'voice',description:'نقلنا رسائل الحفظ مثل «ممتاز» و«دورك الآن» إلى شريط صغير أسفل المصحف، وأزلنا سطر اسم السورة ورقم الآية والنص الطويل من أدوات الحفظ. أثناء التسميع، إذا لم يلتقط المتصفح صوتًا خلال ثلاث ثوانٍ، تظهر رسالة قصيرة ثم يعيد القارئ الآية نفسها تلقائيًا.'},
@@ -2956,6 +2978,7 @@ if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWor
  const perPage=3,totalPages=Math.ceil(stories.length/perPage);
  let currentPage=0,swipeStart=null;
  const $id=id=>document.getElementById(id);
+ const archiveCount=$id('releaseArchiveCount');if(archiveCount)archiveCount.textContent=stories.length.toLocaleString('ar-EG')+' خبرًا';
  function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
  function art(type){
   const common='<rect x="12" y="12" width="296" height="146" rx="22" fill="#153323" stroke="#d8b765" stroke-opacity=".38"/><circle cx="272" cy="45" r="22" fill="#d8b765" fill-opacity=".12"/><path d="M30 130h260" stroke="#d8b765" stroke-opacity=".2"/>';
@@ -2986,7 +3009,7 @@ if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWor
   currentPage=Math.max(0,Math.min(totalPages-1,Number(page)||0));
   const items=stories.slice(currentPage*perPage,(currentPage+1)*perPage);
   list.innerHTML=items.map((story,index)=>'<article class="release-story" style="--story-index:'+index+'"><figure class="release-story-art">'+art(story.art)+'</figure><div class="release-story-copy"><div class="release-story-meta"><span>'+esc(story.category)+'</span><small>'+(story.version==='سابق'?'تطوير سابق':'الإصدار '+esc(story.version))+'</small></div><h3>'+esc(story.title)+'</h3><p>'+esc(story.description)+'</p></div></article>').join('');
-  const indicator=$id('releasePageIndicator');if(indicator)indicator.innerHTML='<bdi dir="ltr">'+(currentPage+1).toLocaleString('ar-EG')+' / '+totalPages.toLocaleString('ar-EG')+'</bdi>';
+  const indicator=$id('releasePageIndicator');if(indicator)indicator.innerHTML='<bdi>'+(currentPage+1).toLocaleString('ar-EG')+'</bdi> / <bdi>'+totalPages.toLocaleString('ar-EG')+'</bdi>';
   const prev=$id('releasePrev'),next=$id('releaseNext');if(prev)prev.disabled=currentPage===0;if(next)next.disabled=currentPage===totalPages-1;
   const dots=$id('releasePageDots');if(dots)dots.innerHTML=Array.from({length:totalPages},(_,i)=>'<button type="button" class="'+(i===currentPage?'active':'')+'" onclick="renderReleaseArchivePage('+i+')" aria-label="الانتقال إلى الصفحة '+(i+1)+'" aria-current="'+(i===currentPage?'page':'false')+'"></button>').join('');
   if(viewport){viewport.scrollTop=0;viewport.classList.remove('release-turn-next','release-turn-prev');void viewport.offsetWidth;viewport.classList.add('release-turn-next')}
@@ -3000,11 +3023,113 @@ if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWor
 })();
 </script>
 <script>
+let mushafAyahSearchTimer=null,mushafAyahSearchToken=0;
+function toLatinMushafDigits(value){
+ return String(value||'').replace(/[٠-٩]/g,ch=>String(ch.charCodeAt(0)-1632)).replace(/[۰-۹]/g,ch=>String(ch.charCodeAt(0)-1776));
+}
+function parseMushafAyahReference(value){
+ const raw=toLatinMushafDigits(value).trim().replace(/^(?:سورة|سوره)\s*/,'');
+ const match=raw.match(/^(\d{1,3})\s*[:/.-]\s*(\d{1,3})$/);
+ if(!match)return null;
+ const surahNumber=Number(match[1]),ayahNumber=Number(match[2]);
+ return surahNumber>=1&&surahNumber<=114&&ayahNumber>=1?{surahNumber,ayahNumber}:null;
+}
+function showMushafAyahSearchMessage(message){
+ const list=$('mushafSurahList');if(!list)return;
+ list.replaceChildren();
+ const note=document.createElement('div');note.className='mushaf-ayah-search-note';note.textContent=message;list.append(note);
+}
+function searchMushafAyah(value){
+ clearTimeout(mushafAyahSearchTimer);
+ const token=++mushafAyahSearchToken,query=String(value||'').trim();
+ if(!query){showMushafAyahSearchMessage('اكتب كلمة من الآية، أو رقم السورة والآية مثل 2:255.');return}
+ if(query.length<2){showMushafAyahSearchMessage('اكتب حرفين على الأقل، أو اكتب المرجع مثل 2:255.');return}
+ showMushafAyahSearchMessage('جارٍ البحث في آيات القرآن الكريم…');
+ mushafAyahSearchTimer=setTimeout(()=>performMushafAyahSearch(query,token),320);
+}
+async function performMushafAyahSearch(query,token){
+ const list=$('mushafSurahList');if(!list||mushafPickerTab!=='ayah')return;
+ const reference=parseMushafAyahReference(query);
+ try{
+  let matches=[];
+  if(reference){
+   const response=await fetchQuranJson('/surah/'+reference.surahNumber+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs));
+   if(token!==mushafAyahSearchToken)return;
+   const ayah=(response.data.ayahs||[]).find(item=>Number(item.numberInSurah)===reference.ayahNumber);
+   if(ayah)matches=[Object.assign({},ayah,{surah:{number:reference.surahNumber,name:response.data.name}})];
+  }else{
+   const response=await fetchQuranJson('/search/'+encodeURIComponent(query)+'/all',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.matches));
+   if(token!==mushafAyahSearchToken)return;
+   matches=(response.data.matches||[]).slice(0,25);
+  }
+  if(token!==mushafAyahSearchToken)return;
+  if(!matches.length){showMushafAyahSearchMessage(reference?'رقم الآية غير موجود في هذه السورة.':'ملقيناش آيات مطابقة. جرّب كلمة أو عبارة أقصر.');return}
+  const needMap=matches.some(item=>!Number(item.page));
+  if(needMap){try{await loadMushafCoordinates()}catch(error){}}
+  if(token!==mushafAyahSearchToken)return;
+  const prepared=[];
+  for(const item of matches){
+   let page=Number(item.page)||0;
+   if(!page&&Number(item.number))page=Number(mushafPageByAyah.get(Number(item.number))||0);
+   if(!page&&item.surah&&Number(item.surah.number)&&Number(item.numberInSurah)){
+    try{
+     const data=await fetchQuranJson('/surah/'+Number(item.surah.number)+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs));
+     const found=(data.data.ayahs||[]).find(v=>Number(v.numberInSurah)===Number(item.numberInSurah));
+     page=Number(found&&found.page)||0;
+    }catch(error){}
+   }
+   if(page)prepared.push({item,page});
+  }
+  if(token!==mushafAyahSearchToken)return;
+  if(!prepared.length){showMushafAyahSearchMessage('لقينا نتيجة، لكن تعذر تحديد صفحة المصحف. راجع الاتصال وحاول مرة أخرى.');return}
+  list.replaceChildren();
+  const summary=document.createElement('div');summary.className='mushaf-ayah-search-summary';summary.textContent='نتائج البحث: '+prepared.length.toLocaleString('ar-EG')+' آية';list.append(summary);
+  prepared.forEach(({item,page})=>{
+   const button=document.createElement('button');button.type='button';button.className='mushaf-ayah-search-result';
+   const heading=document.createElement('b');
+   const surahName=item.surah&&item.surah.name?item.surah.name:'القرآن الكريم';
+   heading.textContent='سورة '+surahName+' · الآية '+Number(item.numberInSurah||0).toLocaleString('ar-EG');
+   const meta=document.createElement('small');meta.textContent='صفحة '+page.toLocaleString('ar-EG');
+   const verse=document.createElement('p');verse.textContent=item.text||'';
+   button.append(heading,meta,verse);
+   button.addEventListener('click',()=>openMushafAyahSearchResult(item,page));
+   list.append(button);
+  });
+ }catch(error){
+  if(token===mushafAyahSearchToken)showMushafAyahSearchMessage('تعذر البحث الآن. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.');
+ }
+}
+async function openMushafAyahSearchResult(item,page){
+ const globalNumber=Number(item.number)||0;
+ if(!page){showToast('تعذر تحديد صفحة الآية');return}
+ closeMushafSurahPicker();
+ const ok=await loadMushafSpread(page,false);
+ if(!ok){showToast('تعذر فتح صفحة الآية');return}
+ mushafSelectedAyah=globalNumber;mushafSelectedPage=page;
+ if(globalNumber){
+  setMushafAyahHighlight(globalNumber,'selected');
+  const hit=document.querySelector('.mushaf-ayah-hit[data-ayah="'+globalNumber+'"]');
+  if(hit){
+   hit.classList.add('search-target');
+   setTimeout(()=>hit.classList.remove('search-target'),4500);
+  }
+ }
+ const name=item.surah&&item.surah.name?item.surah.name:'القرآن الكريم';
+ showToast('تم الوصول إلى سورة '+name+' · الآية '+Number(item.numberInSurah||0).toLocaleString('ar-EG'));
+}
+
 let mushafPickerTab='surah';
 function setMushafPickerTab(tab){
  mushafPickerTab=tab;
  document.querySelectorAll('.mushaf-picker-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.pickerTab===tab));
- const search=$('mushafSurahSearch');if(search){search.value='';search.placeholder=tab==='surah'?'ابحث باسم السورة أو رقمها...':tab==='juz'?'ابحث برقم الجزء...':'ابحث برقم الصفحة...'}
+ const search=$('mushafSurahSearch');if(search){
+  search.value='';
+  search.placeholder=tab==='surah'?'ابحث عن سورة...':tab==='juz'?'ابحث برقم الجزء...':tab==='bookmarks'?'ابحث برقم الصفحة...':'ابحث عن آية من القرآن...';
+  search.setAttribute('aria-label',tab==='ayah'?'ابحث عن آية من القرآن':'بحث داخل '+(tab==='surah'?'السور':tab==='juz'?'الأجزاء':'المرجعيات'));
+ }
+ const resume=$('mushafResumeBtn');if(resume)resume.hidden=tab==='ayah';
+ const foot=$('mushafPickerFoot');if(foot)foot.textContent=tab==='ayah'?'بحث في آيات القرآن الكريم':tab==='juz'?'٣٠ جزءًا':tab==='bookmarks'?'الصفحات المحفوظة':'١١٤ سورة';
+ if(tab!=='ayah'){mushafAyahSearchToken++;clearTimeout(mushafAyahSearchTimer)}
  renderMushafSurahList();
 }
 function getMushafBookmarks(){try{return JSON.parse(localStorage.getItem('dalil_mushaf_bookmarks')||'[]')}catch(e){return []}}
@@ -3031,3 +3156,34 @@ function updateMushafHeader(page){
 <!-- Fresh Pages deployment trigger after build settings save -->
 </body>
 </html>
+
+<style>
+/* v61: Quran ayah search and deterministic RTL controls */
+.mushaf-picker-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.mushaf-picker-tabs button{font-size:clamp(10px,2.7vw,13px)!important;white-space:nowrap!important}
+.mushaf-ayah-search-note,.mushaf-ayah-search-summary{margin:8px 10px;padding:14px 12px;border:1px solid #b9944b55;border-radius:13px;background:linear-gradient(120deg,#1b3927,#102117);color:#e9d49a;font-size:12px;line-height:1.85;text-align:center}
+.mushaf-ayah-search-summary{margin-top:2px;padding:8px;font-weight:800}
+.mushaf-ayah-search-result{width:calc(100% - 12px);display:grid;gap:6px;margin:6px;padding:12px;border:1px solid #b8944d55;border-radius:14px;background:linear-gradient(115deg,#1b3021,#111d15);color:#f4e5bd;text-align:right}
+.mushaf-ayah-search-result b{font-size:12px;color:#f5d98d}
+.mushaf-ayah-search-result small{font-size:10px;color:#bca977}
+.mushaf-ayah-search-result p{margin:0;font-family:"Times New Roman",serif;font-size:19px;line-height:1.9;color:#fff0cb}
+.mushaf-ayah-search-result:active{transform:scale(.99);border-color:#e7c56c}
+.mushaf-ayah-hit.search-target polygon{fill:rgba(235,184,55,.48)!important;stroke:rgba(255,224,130,.95)!important;stroke-width:2.5!important;filter:drop-shadow(0 0 7px #e8b63c99)}
+.release-pagination{direction:rtl!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:center!important}
+#releasePrev{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+#releaseNext{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+.release-page-middle{grid-column:2!important;grid-row:1!important}
+.release-page-middle strong{display:inline-flex!important;direction:ltr!important;unicode-bidi:isolate!important;align-items:center;justify-content:center;gap:5px;font-variant-numeric:tabular-nums}
+.release-page-middle strong bdi{display:inline-block!important;direction:ltr!important;unicode-bidi:isolate!important}
+#releasePrev svg{transform:none!important}
+#releaseNext svg{transform:none!important}
+.leaderboard-top{display:grid!important;direction:ltr!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:end!important}
+.leader-card{direction:rtl!important}
+.leader-card.rank-1{grid-column:2!important;grid-row:1!important}
+.leader-card.rank-2{grid-column:1!important;grid-row:1!important}
+.leader-card.rank-3{grid-column:3!important;grid-row:1!important}
+body[data-theme="light"] .mushaf-ayah-search-note,body[data-theme="light"] .mushaf-ayah-search-summary{background:linear-gradient(120deg,#fff6d9,#edf5e9);color:#6f551b}
+body[data-theme="light"] .mushaf-ayah-search-result{background:linear-gradient(115deg,#fffaf0,#edf4e9);color:#34270e}
+body[data-theme="light"] .mushaf-ayah-search-result b{color:#785b14}
+body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
+</style>
