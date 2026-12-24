@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='67';
+const VERSION='68';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;
 let pairingToken=null,pairScannerStream=null,pairScannerActive=false,pairScannerFrame=0;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;let cloudSyncTimer=null,cloudSyncBusy=false;
