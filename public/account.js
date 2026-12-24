@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='59';
+const VERSION='60';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;
 const PHOTO_DB='dalil-account-photos';
@@ -118,11 +118,11 @@ function renderLeaderboard(){
  top.innerHTML=users.slice(0,3).map((u,i)=>{
   const isCurrent=currentUser&&u.id===currentUser.id, isListening=isCurrent&&listening;
   const ayahs=Number(u.totalAyahsListened)||0,days=Number(u.activeDays)||0;
-  return '<div class="leader-card rank-'+(i+1)+'"><div class="leader-medal">'+medals[i]+'</div>'+leaderboardAvatar(u,true)+'<div class="leader-rank">المركز '+(i+1)+'</div><div class="leader-name">'+escapeHTML(u.name)+(isCurrent?'<span class="leader-current-tag">أنت</span>':'')+'</div><div class="leader-stats">⭐ '+(u.points||0)+' نقطة<br>⏱ '+secondsLabel(u.listenSeconds)+'<br>📖 '+ayahs+' آية · 📅 '+days+' يوم</div>'+(isListening?'<span class="leader-listening">● يستمع الآن</span>':'')+'</div>';
+  return '<div class="leader-card rank-'+(i+1)+'"><div class="leader-medal">'+medals[i]+'</div>'+leaderboardAvatar(u,true)+'<div class="leader-rank">المركز <bdi dir="ltr">'+(i+1).toLocaleString('ar-EG')+'</bdi></div><div class="leader-name" dir="auto">'+escapeHTML(u.name)+(isCurrent?'<span class="leader-current-tag">أنت</span>':'')+'</div><div class="leader-stats">⭐ '+(u.points||0)+' نقطة<br>⏱ '+secondsLabel(u.listenSeconds)+'<br>📖 '+ayahs+' آية · 📅 '+days+' يوم</div>'+(isListening?'<span class="leader-listening">● يستمع الآن</span>':'')+'</div>';
  }).join('')||'<p class="muted" style="grid-column:1/-1;text-align:center">لسه مفيش متصدرين. أنشئ حسابًا وابدأ الاستماع.</p>';
  rest.innerHTML=users.slice(3).map((u,i)=>{
   const isCurrent=currentUser&&u.id===currentUser.id, isListening=isCurrent&&listening;
-  return '<div class="leader-row"><span class="rank-num">'+(i+4).toLocaleString('ar-EG')+'</span>'+leaderboardAvatar(u,false)+'<div class="leader-row-main"><b>'+escapeHTML(u.name)+(isCurrent?'<span class="leader-current-tag">أنت</span>':'')+'</b><small class="leader-row-meta">⭐ '+(u.points||0)+' نقطة · 📖 '+(Number(u.totalAyahsListened)||0)+' آية · 📅 '+(Number(u.activeDays)||0)+' يوم</small><small class="leader-row-meta">'+(isListening?'<span class="leader-listening">● يستمع الآن</span>':formatLastActive(u.lastActiveAt))+'</small></div><strong class="leader-row-time">⏱ '+secondsLabel(u.listenSeconds)+'</strong></div>';
+  return '<div class="leader-row"><span class="rank-num"><bdi dir="ltr">'+(i+4).toLocaleString('ar-EG')+'</bdi></span>'+leaderboardAvatar(u,false)+'<div class="leader-row-main"><b dir="auto">'+escapeHTML(u.name)+(isCurrent?'<span class="leader-current-tag">أنت</span>':'')+'</b><small class="leader-row-meta">⭐ '+(u.points||0)+' نقطة · 📖 '+(Number(u.totalAyahsListened)||0)+' آية · 📅 '+(Number(u.activeDays)||0)+' يوم</small><small class="leader-row-meta">'+(isListening?'<span class="leader-listening">● يستمع الآن</span>':formatLastActive(u.lastActiveAt))+'</small></div><strong class="leader-row-time">⏱ '+secondsLabel(u.listenSeconds)+'</strong></div>';
  }).join('')|| (users.length?'':'<p class="muted" style="font-size:11px">لا توجد حسابات بعد.</p>');
 }
 function markUserActive(){if(!currentUser)return;const now=Date.now(),date=new Date(now),day=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');if(currentUser.lastActiveDay!==day){currentUser.lastActiveDay=day;currentUser.activeDays=(Number(currentUser.activeDays)||0)+1}currentUser.lastActiveAt=now}
