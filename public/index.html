@@ -2783,10 +2783,10 @@ function setMushafRecitationHeard(text,state){
 }
 function normalizeMushafSpeechWords(value){
  return String(value||'').normalize('NFKD')
-  .replace(/[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'')
+  .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
   .replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
-  .replace(/[^\\u0621-\\u064A0-9]+/g,' ').trim().split(/\\s+/).filter(Boolean);
+  .replace(/[^\u0621-\u064A0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
 }
 function mushafRecitationWordMatches(expected,heard){
  if(!expected||!heard)return false;
@@ -2844,7 +2844,8 @@ async function acceptMushafRecitationVerse(session,heard){
  if(!transcriptWords.length)return;
  session.processing=true;
  try{
-  for(const word of transcriptWords){
+  for(let tokenIndex=0;tokenIndex<transcriptWords.length;tokenIndex++){
+   const word=transcriptWords[tokenIndex];
    if(!session.active||session!==mushafMemorizeSession)break;
    let current=session.verses[session.index];
    if(!current)break;
@@ -2853,11 +2854,12 @@ async function acceptMushafRecitationVerse(session,heard){
    if(!expectedWord)break;
    if(!mushafRecitationWordMatches(expectedWord,word)){
     // Allow a recognizer to split one Arabic word into two short tokens.
-    const nextWord=session.expectedWords[session.wordIndex+1];
-    const joined=nextWord?word+transcriptWords[transcriptWords.indexOf(word)+1]:'';
+    const nextWord=transcriptWords[tokenIndex+1];
+    const joined=nextWord?word+nextWord:'';
     const joinsNext=nextWord&&mushafRecitationWordMatches(expectedWord,joined);
     if(joinsNext){
-     session.wordIndex+=2;
+     tokenIndex++;
+     session.wordIndex++;
     }else{
      session.wordIndex=0;session.expectedWords=normalizeMushafSpeechWords(current.text);
      session.partialText='';
@@ -3038,7 +3040,7 @@ function stopMushafMemorize(){
  mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
  document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('heard','hearing'));
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
- $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode');closeMushafModeMenu();updateMushafModeMenu();
+ $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode','mushaf-recit-running');closeMushafModeMenu();updateMushafModeMenu();
  const heard=$('mushafRecitationHeard');if(heard){heard.textContent='النص الذي يسمعه التطبيق سيظهر هنا.';heard.className='mushaf-recitation-heard'}
 }
 
