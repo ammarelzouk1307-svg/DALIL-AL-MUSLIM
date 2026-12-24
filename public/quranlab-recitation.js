@@ -424,15 +424,16 @@
 
   function qlAlignUnitSpans(timingHead, words) {
     const frames = timingHead.frames, classes = timingHead.classes, values = timingHead.values;
-    const states = [0], unitState = [];
+    const states = [0], stateUnit = [-1];
     let unitIndex = 0;
     for (const word of words) {
       const list = Array.from(word?.units || [], Number);
       for (const token of list) {
         states.push(token);
-        unitState.push(unitIndex++);
+        stateUnit.push(unitIndex++);
       }
       states.push(0);
+      stateUnit.push(-1);
     }
     if (unitIndex < 1 || states.length * frames > 20000000) return null;
 
@@ -479,7 +480,7 @@
     for (let t = 0; t < frames; t++) {
       const s = stateAtFrame[t];
       if (s > 0 && s < stateCount - 1) {
-        const index = unitState[s - 1];
+        const index = stateUnit[s];
         if (index >= 0) {
           if (!spans[index]) spans[index] = { start: t, end: t + 1 };
           else spans[index].end = t + 1;
