@@ -3058,7 +3058,14 @@ async function performMushafAyahSearch(query,token){
    const ayah=(response.data.ayahs||[]).find(item=>Number(item.numberInSurah)===reference.ayahNumber);
    if(ayah)matches=[Object.assign({},ayah,{surah:{number:reference.surahNumber,name:response.data.name}})];
   }else{
-   const response=await fetchQuranJson('/search/'+encodeURIComponent(query)+'/all',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.matches));
+   const validSearch=j=>j&&j.code===200&&j.data&&Array.isArray(j.data.matches);
+   let response;
+   try{
+    response=await fetchQuranJson('/search/'+encodeURIComponent(query)+'/all/quran-simple-clean',validSearch);
+    if(!response.data.matches.length)response=await fetchQuranJson('/search/'+encodeURIComponent(query)+'/all/quran-uthmani',validSearch);
+   }catch(searchError){
+    response=await fetchQuranJson('/search/'+encodeURIComponent(query)+'/all/quran-uthmani',validSearch);
+   }
    if(token!==mushafAyahSearchToken)return;
    matches=(response.data.matches||[]).slice(0,25);
   }
