@@ -3235,7 +3235,7 @@ async function requestNotifications(){
   if(cache&&cache.timings&&cache.day===prayerLocalDateKey(new Date())){
    schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
    updatePrayerNotificationUI();
-   setPrayerStatus('التنبيهات مفعّلة. ستظهر عند دخول أوقات الصلاة ما دام التطبيق مفتوحًا أو يعمل في الخلفية.');
+   setPrayerStatus('التنبيهات مفعّلة. تعمل مع بقاء التطبيق مفتوحًا أو في الخلفية؛ الإغلاق الكامل يحتاج إلى Push مجدول من السيرفر.');
    showToast(testShown?'تم التفعيل وإرسال إشعار تجريبي':'تم حفظ التفعيل؛ تحقق من إذن الإشعارات في المتصفح.');
   }else{
    try{localStorage.setItem('dalil_prayer_notifications_enabled','0')}catch(e){}
