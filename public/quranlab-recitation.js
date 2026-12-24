@@ -94,12 +94,14 @@
   let takeSequence = 0;
 
   window.startMushafRecitationRecognition = async function () {
-    const appSession = window.mushafMemorizeSession;
+    const getAppSession = () =>
+      typeof mushafMemorizeSession !== "undefined" ? mushafMemorizeSession : null;
+    const appSession = getAppSession();
     if (!appSession || !appSession.active || appSession.type !== "recitation") return;
 
     const sequence = ++takeSequence;
     const isCurrent = () => sequence === takeSequence &&
-      window.mushafMemorizeSession === appSession && appSession.active;
+      getAppSession() === appSession && appSession.active;
 
     try {
       if (typeof window.dalilQuranLab?.ensureReady !== "function") {
