@@ -3094,7 +3094,7 @@ async function acceptMushafRecitationVerse(session,heard){
       session.wordIndex+=matchesFollowing?2:1;
       const number=Number(current.number),page=mushafPageByAyah.get(number)||mushafCurrentPage;
       if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
-      const note=matchesFollowing?'التقطنا الكلمة التالية وتجاوزنا كلمة غير واضحة — ':'كلمة غير مطابقة — ';
+      const note=tashkeelMismatch?'تشكيل الكلمة غير مطابق (فتحة/ضمة/كسرة) — ':matchesFollowing?'التقطنا الكلمة التالية وتجاوزنا كلمة غير واضحة — ':'كلمة غير مطابقة — ';
       setMushafRecitationHeard('تنبيه '+session.mistakes+'/3: '+note+'متابعين معاك. '+heard,'error');
      }else{
       session.wordIndex=0;
