@@ -372,6 +372,9 @@ body.mushaf-open{overflow:hidden!important;overscroll-behavior:none}
 .mushaf-ayah-hit{position:absolute;display:block;padding:0;margin:0;border:1px solid transparent;border-radius:7px;background:transparent;pointer-events:auto;touch-action:manipulation;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s}
 .mushaf-ayah-hit:active{background:#2bc75c30}
 .mushaf-ayah-hit.selected{background:rgba(38,195,77,.32);border-color:#25b950a8;box-shadow:0 0 15px #24c95a35,inset 0 0 9px #2cce5a20}
+.mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.selected{background:rgba(255,255,255,.3)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 0 15px #fff8,inset 0 0 9px #fff4!important}
+.mushaf-reader.mushaf-recit-mode .mushaf-ayah-hit.selected polygon{fill:rgba(255,255,255,.3);stroke:rgba(255,255,255,.95);stroke-width:1.8;filter:drop-shadow(0 0 6px #fff9)}
+
 .mushaf-ayah-hit.playing{background:rgba(41,130,255,.4);border-color:#4aa2ff;box-shadow:0 0 18px #318dff75,inset 0 0 12px #338eff40;animation:mushafPlayingPulse 1.5s ease-in-out infinite}
 @keyframes mushafPlayingPulse{50%{box-shadow:0 0 22px #318dff99,inset 0 0 14px #338eff55}}
 .mushaf-turn-leaf{position:absolute;z-index:10;top:0;bottom:0;width:50%;display:none;transform-style:preserve-3d;pointer-events:none;backface-visibility:visible;box-shadow:0 10px 25px #0006}
@@ -1923,7 +1926,7 @@ body[data-theme="light"] .mushaf-reader-stage>.mushaf-memorize-status.recit-erro
         <div class="mushaf-recitation-range">
           <label for="mushafRecitationCount">عدد الآيات من الآية المحددة</label>
           <select id="mushafRecitationCount" class="field" onchange="updateMushafRecitationRange()">
-            <option value="1">آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option><option value="5" selected>٥ آيات</option><option value="10">١٠ آيات</option><option value="15">١٥ آية</option><option value="20">٢٠ آية</option><option value="30">٣٠ آية</option>
+            <option value="1" selected>آية واحدة</option><option value="2">آيتان</option><option value="3">٣ آيات</option><option value="5">٥ آيات</option><option value="10">١٠ آيات</option><option value="15">١٥ آية</option><option value="20">٢٠ آية</option><option value="30">٣٠ آية</option>
           </select>
         </div>
         <div id="mushafRecitationRangeLabel" class="mushaf-recitation-range-label">حدد آية من المصحف لتحديد البداية.</div>
@@ -2825,7 +2828,7 @@ async function startMushafRecitationSession(){
   const verses=pages.filter(item=>Number(item.number)>=start&&Number(item.number)<=end).sort((a,b)=>Number(a.number)-Number(b.number));
   if(verses.length!==end-start+1)throw new Error('لم تكتمل آيات النطاق المختار. حاول مرة أخرى.');
   stopMushafRecitation();
-  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),wordIndex:0,expectedWords:null,partialText:'',processing:false};
+  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),wordIndex:0,expectedWords:null,mistakes:0,partialText:'',processing:false};
   mushafMode='recitation';mushafRecitationModeActive=true;
   mushafSelectedAyah=start;mushafSelectedPage=firstPage;
   if(mushafCurrentPage!==firstPage)await loadMushafSpread(firstPage,true);
@@ -2853,7 +2856,7 @@ async function acceptMushafRecitationVerse(session,heard){
    const expectedWord=session.expectedWords[session.wordIndex];
    if(!expectedWord)break;
    if(!mushafRecitationWordMatches(expectedWord,word)){
-    // Allow a recognizer to split one Arabic word into two short tokens.
+    // Allow the recognizer to split one Arabic word into two short tokens.
     const nextWord=transcriptWords[tokenIndex+1];
     const joined=nextWord?word+nextWord:'';
     const joinsNext=nextWord&&mushafRecitationWordMatches(expectedWord,joined);
@@ -2861,12 +2864,24 @@ async function acceptMushafRecitationVerse(session,heard){
      tokenIndex++;
      session.wordIndex++;
     }else{
-     session.wordIndex=0;session.expectedWords=normalizeMushafSpeechWords(current.text);
-     session.partialText='';
-     document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
-     setMushafRecitationHeard('خلط: '+heard+' — عيد الآية '+Number(current.number).toLocaleString('ar-EG')+' من أولها.','error');
-     session.processing=false;
-     return;
+     session.mistakes=Number(session.mistakes)||0;
+     if(session.mistakes<3){
+      session.mistakes++;
+      session.wordIndex++;
+      const number=Number(current.number),page=mushafPageByAyah.get(number)||mushafCurrentPage;
+      if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
+      setMushafRecitationHeard('تنبيه '+session.mistakes+'/3: كلمة غير مطابقة — متابعين من نفس مكانك. '+heard,'error');
+     }else{
+      session.wordIndex=0;
+      session.mistakes=0;
+      session.expectedWords=normalizeMushafSpeechWords(current.text);
+      session.partialText='';
+      document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
+      setMushafAyahHighlight(Number(current.number),'selected');
+      setMushafRecitationHeard('وصلت إلى ٣ أخطاء في الآية '+Number(current.number).toLocaleString('ar-EG')+' — عيد الآية من أولها، ولسه متابعين معاك.','error');
+      session.processing=false;
+      return;
+     }
     }
    }else{
     session.wordIndex++;
@@ -2875,11 +2890,14 @@ async function acceptMushafRecitationVerse(session,heard){
    const page=mushafPageByAyah.get(number)||mushafCurrentPage;
    if(session.wordIndex>0&&session.wordIndex<session.expectedWords.length){
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
-    setMushafRecitationHeard('صح لحد هنا: '+heard+' — ممتاز، كمّل.','good');
+    const mistakeNote=session.mistakes?' — أخطاء '+session.mistakes+'/3':'';
+    setMushafRecitationHeard('صح لحد هنا: '+heard+mistakeNote+' — كمّل.','good');
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
-    session.wordIndex=0;session.expectedWords=null;
+    session.wordIndex=0;
+    session.mistakes=0;
+    session.expectedWords=null;
     document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'heard');
     session.index++;
@@ -2894,7 +2912,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard('ممتاز! تم سماع: '+heard+' — ابدأ الآية التالية.','good');
+    setMushafRecitationHeard('ممتاز! تم تسميع الآية السابقة — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','good');
    }
   }
  }finally{session.processing=false}
