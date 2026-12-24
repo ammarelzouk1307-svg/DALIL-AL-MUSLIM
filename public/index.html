@@ -2499,6 +2499,11 @@ function refreshMushafRecitationVerseVisuals(){
   hit.classList.toggle('recit-masked',state==='masked');
   hit.classList.toggle('recit-correct',state==='correct');
   hit.classList.toggle('recit-wrong',state==='wrong');
+  const colors=state==='correct'?['rgba(24,178,77,.55)','rgba(28,190,83,.98)']:state==='wrong'?['rgba(232,54,54,.55)','rgba(255,82,82,.98)']:state==='masked'?['#fff','#fff']:null;
+  hit.querySelectorAll('polygon').forEach(polygon=>{
+   if(colors){polygon.style.setProperty('fill',colors[0],'important');polygon.style.setProperty('stroke',colors[1],'important');polygon.style.setProperty('stroke-width','2','important');polygon.style.setProperty('opacity','1','important')}
+   else{['fill','stroke','stroke-width','opacity'].forEach(property=>polygon.style.removeProperty(property))}
+  });
  });
 }
 function setMushafRecitationVerseVisual(number,state){
@@ -3101,7 +3106,7 @@ async function acceptMushafRecitationVerse(session,heard){
       session.mistakes=0;
       session.expectedWords=normalizeMushafSpeechWords(current.text);
       session.expectedRawWords=normalizeMushafSpeechRawWords(current.text);
-      setMushafRecitationVerseVisual(Number(current.number),'masked');
+      setMushafRecitationVerseVisual(Number(current.number),'wrong');
       session.partialText='';
       document.querySelectorAll('.mushaf-ayah-hit.hearing').forEach(hit=>hit.classList.remove('hearing'));
       setMushafAyahHighlight(Number(current.number),'selected');
@@ -3123,8 +3128,7 @@ async function acceptMushafRecitationVerse(session,heard){
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
-    const tashkeelVerified=!!session.tashkeelDetected;
-    setMushafRecitationVerseVisual(number,tashkeelVerified?'correct':'masked');
+    setMushafRecitationVerseVisual(number,'correct');
     session.wordIndex=0;
     session.mistakes=0;
     session.expectedWords=null;
@@ -3143,7 +3147,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard(tashkeelVerified?'ممتاز! تم تسميع كلمات الآية السابقة. التشكيل والتجويد لم يتم التحقق منهما صوتيًا — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.':'تم مطابقة الكلمات، لكن المتصفح لم يرسل الحركات؛ لن أعتبر التشكيل أو التجويد صحيحًا من غير تحقق صوتي — ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','');
+    setMushafRecitationHeard('تمت مطابقة كلمات الآية السابقة ✅ (اللون الأخضر للكلمات المطابقة فقط؛ الحركات والتجويد غير محسومين صوتيًا). ابدأ الآية '+nextNumber.toLocaleString('ar-EG')+'.','good');
    }
   }
  }finally{session.processing=false}
