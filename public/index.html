@@ -3150,6 +3150,7 @@ async function acceptMushafRecitationVerse(session,heard){
    const expectedWord=session.expectedWords[session.wordIndex];
    const expectedRawWord=session.expectedRawWords[session.wordIndex]||expectedWord;
    const heardRawWord=rawTranscriptWords[tokenIndex]||word;
+   const hasHeardHarakat=mushafWordHasShortVowels(heardRawWord);
    if(!expectedWord)break;
    const baseWordMatches=mushafRecitationWordMatches(expectedWord,word);
    const tashkeelMismatch=baseWordMatches&&mushafRecitationTashkeelMismatch(expectedRawWord,heardRawWord);
@@ -3195,7 +3196,7 @@ async function acceptMushafRecitationVerse(session,heard){
      }
     }
    }else{
-    if(mushafWordHasShortVowels(heardRawWord))session.tashkeelDetected=true;
+    if(hasHeardHarakat)session.tashkeelDetected=true;
     session.wordIndex++;
    }
    const number=Number(current.number);
@@ -3203,7 +3204,7 @@ async function acceptMushafRecitationVerse(session,heard){
    if(session.wordIndex>0&&session.wordIndex<session.expectedWords.length){
     if(page===mushafCurrentPage)setMushafAyahHighlight(number,'hearing');
     const mistakeNote=session.mistakes?' — أخطاء '+session.mistakes+'/3':'';
-    setMushafRecitationHeard('✓ '+heard+mistakeNote,'good');
+    setMushafRecitationHeard('✓ '+heard+mistakeNote+(hasHeardHarakat?'':' · الحركات غير ظاهرة'),'good');
    }
    if(session.wordIndex>=session.expectedWords.length){
     session.heard.add(number);
@@ -3226,7 +3227,7 @@ async function acceptMushafRecitationVerse(session,heard){
     mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
     if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
     setMushafAyahHighlight(nextNumber,'selected');
-    setMushafRecitationHeard('✓ تمت الآية — ابدأ الآية التالية.','good');
+    setMushafRecitationHeard('✓ الكلمات مطابقة — '+(session.tashkeelDetected?'تم رصد بعض الحركات.':'المتصفح لم يُظهر الحركات في الصوت.')+' ابدأ الآية التالية.','good');
    }
   }
  }finally{session.processing=false}
