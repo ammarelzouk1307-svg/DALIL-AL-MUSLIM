@@ -283,8 +283,9 @@
     };
   }
 
-  function qlBuildSiteCandidates(sequence, start) {
-    const hasFollowingVowel = QL_VOWELS.has(sequence[start + 1]);
+  function qlBuildSiteCandidates(sequence, wordIds, start) {
+    const hasFollowingVowel = QL_VOWELS.has(sequence[start + 1]) &&
+      wordIds[start + 1] === wordIds[start];
     const end = start + (hasFollowingVowel ? 2 : 1);
     const original = sequence.slice(start, end);
     const candidates = [];
@@ -342,7 +343,9 @@
     const sites = [];
     for (let i = 0; i < path.units.length; i++) {
       // The ikhfa nasal (30) is substitutable inside a consonant window, but is not a site.
-      if (path.units[i] >= 2 && path.units[i] <= 29) sites.push(qlBuildSiteCandidates(path.units, i));
+      if (path.units[i] >= 2 && path.units[i] <= 29) {
+        sites.push(qlBuildSiteCandidates(path.units, path.wordIds, i));
+      }
     }
     if (!sites.length) return { flags: [], checked: 0, available: false };
 
