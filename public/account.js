@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const VERSION='61';
+const VERSION='62';
 let currentUser=null,accountMode='login',accountBusy=false,listenTimer=null,leaderboardTimer=null;const leaderboardPhotoUrls=new Map(),leaderboardPhotoPending=new Set(),leaderboardPhotoChecked=new Set();
 let selectedPhotoFile=null,selectedPhotoUrl=null,settingsPhotoUrl=null;let pendingAccountCardUser=null,accountCardBlob=null,accountCardObjectUrl=null;
 const PHOTO_DB='dalil-account-photos';
@@ -14,6 +14,15 @@ async function deleteStoredPhoto(userId){
   tx.oncomplete=()=>{db.close();resolve(true)};
   tx.onerror=()=>{db.close();reject(tx.error||new Error('تعذر حذف صورة الحساب.'))};
   tx.onabort=()=>{db.close();reject(tx.error||new Error('تم إيقاف حذف صورة الحساب.'))};
+ });
+}
+async function clearAllStoredPhotos(){
+ const db=await openPhotoDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('photos','readwrite');tx.objectStore('photos').clear();
+  tx.oncomplete=()=>{db.close();resolve(true)};
+  tx.onerror=()=>{db.close();reject(tx.error||new Error('تعذر حذف صور الحسابات.'))};
+  tx.onabort=()=>{db.close();reject(tx.error||new Error('تم إيقاف حذف صور الحسابات.'))};
  });
 }
 async function preparePhoto(file){if(!file||!file.type||!file.type.startsWith('image/'))throw new Error('اختار ملف صورة صالح.');if(file.size>12*1024*1024)throw new Error('حجم الصورة كبير؛ اختار صورة أقل من 12 ميجابايت.');if(typeof createImageBitmap!=='function')throw new Error('المتصفح لا يدعم تجهيز الصور محليًا.');const bitmap=await createImageBitmap(file);const scale=Math.min(1,640/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');if(!ctx){bitmap.close();throw new Error('تعذر تجهيز الصورة.')}ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));if(!blob)throw new Error('تعذر ضغط الصورة.');return blob}
@@ -98,6 +107,34 @@ async function logout(){
  catch(error){showToast('تم حذف الحساب، لكن تعذر حذف صورة الحساب من التخزين المحلي.')}
  renderLeaderboard();showGate();
 }
+async function deleteAllLocalAccounts(){
+ const users=loadUsers(),count=users.length;
+ if(!count){$('accountError').textContent='لا توجد حسابات محفوظة على هذا الجهاز.';showToast('لا توجد حسابات محفوظة.');return}
+ const approved=confirm('تأكيد مسح جميع الحسابات المحفوظة على هذا الجهاز ('+count.toLocaleString('ar-EG')+' حسابًا)؟ سيتم حذف أسماء الحسابات وكلمات المرور المشفرة والنقاط وسجل الاستماع وصور الملفات الشخصية نهائيًا. لن يمكن التراجع عن الحذف.');
+ if(!approved)return;
+ stopClock();stopLeaderboardLive();
+ localStorage.removeItem('dalil_active_user');saveUsers([]);
+ currentUser=null;pendingAccountCardUser=null;accountCardBlob=null;
+ if(accountCardObjectUrl){URL.revokeObjectURL(accountCardObjectUrl);accountCardObjectUrl=null}
+ const preview=$('accountCardPreview');if(preview)preview.removeAttribute('src');
+ $('accountCardModal')?.classList.remove('open');
+ if(settingsPhotoUrl){URL.revokeObjectURL(settingsPhotoUrl);settingsPhotoUrl=null}
+ if(selectedPhotoUrl){URL.revokeObjectURL(selectedPhotoUrl);selectedPhotoUrl=null}
+ selectedPhotoFile=null;
+ try{clearPhotoPreview()}catch(error){}
+ leaderboardPhotoUrls.forEach(url=>{try{URL.revokeObjectURL(url)}catch(error){}});
+ leaderboardPhotoUrls.clear();leaderboardPhotoPending.clear();leaderboardPhotoChecked.clear();
+ const avatar=$('accountSettingsAvatar');if(avatar)avatar.textContent='👤';
+ const nameLabel=$('accountNameLabel');if(nameLabel)nameLabel.textContent='الحساب الشخصي';
+ const welcome=$('welcomeUserTitle');if(welcome)welcome.textContent='أهلاً بك في دليل المسلم 🌙';
+ try{
+  await clearAllStoredPhotos();
+  $('accountError').textContent='تم مسح جميع الحسابات وصورها من هذا الجهاز. يمكنك إنشاء حساب جديد الآن.';
+ }catch(error){
+  $('accountError').textContent='تم مسح الحسابات، لكن تعذر حذف صور الملفات الشخصية من التخزين. حاول مرة أخرى.';
+ }
+ renderLeaderboard();showGate();
+}
 function openReleaseNotes(manual){$('releaseVersion').textContent='الإصدار '+VERSION;$('releaseModal').classList.add('open');if(typeof window.renderReleaseArchivePage==='function')window.renderReleaseArchivePage(0);if(manual)$('releaseModal').dataset.manual='1'}
 function closeReleaseNotes(){localStorage.setItem('dalil_seen_release_version',VERSION);$('releaseModal').classList.remove('open');delete $('releaseModal').dataset.manual;if(pendingAccountCardUser){const user=pendingAccountCardUser;pendingAccountCardUser=null;setTimeout(()=>showAccountCard(user),260)}}
 function secondsLabel(n){n=Math.max(0,Math.floor(n||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+' س '+m+' د':m?m+' د '+s+' ث':s+' ث'}
@@ -133,6 +170,6 @@ function startClock(){if(listenTimer)return;listenTimer=setInterval(()=>{const a
 function stopClock(){if(listenTimer){clearInterval(listenTimer);listenTimer=null}}
 function awardPoint(ayah){if(!currentUser)return;const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),key=day+':'+Number(ayah);currentUser.claims=currentUser.claims||{};if(currentUser.claims[key])return;currentUser.claims[key]=Date.now();const cutoff=Date.now()-8*86400000;Object.keys(currentUser.claims).forEach(k=>{if(currentUser.claims[k]<cutoff)delete currentUser.claims[k]});currentUser.points=(currentUser.points||0)+1;saveUser();renderLeaderboard();showToast('⭐ أحسنت! كسبت نقطة لسماع آية جديدة اليوم.')}
 function hookPages(){const os=window.showPage;if(os&&!os.__dalilWrapped){const w=function(page){const r=os.apply(this,arguments);if(currentUser){currentUser.lastPage=page;saveUser()}if(page==='leaderboard')renderLeaderboard();return r};w.__dalilWrapped=true;window.showPage=w}const oo=window.openMushafReader;if(oo&&!oo.__dalilWrapped){const w=function(){if(currentUser){currentUser.lastPage='quran';saveUser()}return oo.apply(this,arguments)};w.__dalilWrapped=true;window.openMushafReader=w}const oc=window.closeMushafReader;if(oc&&!oc.__dalilWrapped){const w=function(){const r=oc.apply(this,arguments);if(currentUser){const p=document.querySelector('.nav-btn.active')?.dataset.page;currentUser.lastPage=p&&p!=='quran'?p:'home';saveUser()}return r};w.__dalilWrapped=true;window.closeMushafReader=w}const op=window.playMushafAyah;if(op&&!op.__dalilWrapped){const w=async function(number){const r=await op.apply(this,arguments),audio=$('mushafAudio');if(audio&&typeof audio.onended==='function'){const old=audio.onended;audio.onended=function(event){let done=false;try{done=typeof mushafRepeatRemaining!=='undefined'&&mushafRepeatRemaining<=0}catch(e){done=true}if(done)awardPoint(number);return old.call(this,event)}}return r};w.__dalilWrapped=true;window.playMushafAyah=w}const audio=$('mushafAudio');if(audio&&!audio.dataset.dalilClockBound){audio.addEventListener('playing',startClock);audio.addEventListener('pause',stopClock);audio.addEventListener('ended',stopClock);audio.dataset.dalilClockBound='1'}}
-window.setAccountMode=setAccountMode;window.toggleAccountPassword=toggleAccountPassword;window.submitAccount=submitAccount;window.previewAccountPhoto=previewAccountPhoto;window.updateAccountPhoto=updateAccountPhoto;window.openAccountCardForCurrentUser=openAccountCardForCurrentUser;window.saveAccountCard=saveAccountCard;window.closeAccountCard=closeAccountCard;window.logoutAccount=logout;window.openReleaseNotes=openReleaseNotes;window.closeReleaseNotes=closeReleaseNotes;window.renderLocalLeaderboard=renderLeaderboard;
+window.setAccountMode=setAccountMode;window.toggleAccountPassword=toggleAccountPassword;window.submitAccount=submitAccount;window.previewAccountPhoto=previewAccountPhoto;window.updateAccountPhoto=updateAccountPhoto;window.openAccountCardForCurrentUser=openAccountCardForCurrentUser;window.saveAccountCard=saveAccountCard;window.closeAccountCard=closeAccountCard;window.logoutAccount=logout;window.deleteAllLocalAccounts=deleteAllLocalAccounts;window.openReleaseNotes=openReleaseNotes;window.closeReleaseNotes=closeReleaseNotes;window.renderLocalLeaderboard=renderLeaderboard;
 hookPages();setTimeout(hookPages,100);setTimeout(hookPages,700);setTimeout(restoreSession,0);
 })();
