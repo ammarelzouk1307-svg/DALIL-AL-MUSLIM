@@ -2680,6 +2680,7 @@ async function setMushafMode(mode){
   const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SpeechRecognitionCtor){showToast('التعرّف الصوتي على العربية غير مدعوم في هذا المتصفح. جرّب Chrome حديثًا.');return}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){showToast('الميكروفون غير متاح. افتح التطبيق عبر اتصال آمن واسمح بإذن الميكروفون.');return}
+  if(!confirm('وضع التسميع يحتاج إلى الميكروفون. قد يعالج المتصفح الصوت عبر خدمة تعرّف على الكلام على الإنترنت، ولن يحفظ التطبيق تسجيلًا صوتيًا. هل تتابع؟'))return;
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(track=>track.stop());
    await loadMushafCoordinates();
