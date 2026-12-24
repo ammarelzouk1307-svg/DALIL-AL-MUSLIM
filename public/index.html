@@ -1745,6 +1745,90 @@ body[data-theme="light"] .mushaf-ayah-search-result p{color:#483712}
 @keyframes releasePagePrev{from{opacity:.2;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
+<style id="daily-activity-styles">
+.daily-activity-panel{position:relative;overflow:hidden;margin-bottom:16px;padding:19px;border:1px solid #65a98970;background:radial-gradient(ellipse at 10% 0%,#55b98a22,transparent 42%),linear-gradient(145deg,#123729f5,#071d16f7);box-shadow:0 18px 48px #0005}
+.daily-activity-heading,.daily-contest-heading{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.daily-activity-heading>div,.daily-contest-heading>div{min-width:0;flex:1}
+.daily-activity-heading b,.daily-contest-heading b{display:block;color:#f4e5b8;font-size:16px}
+.daily-activity-heading small,.daily-contest-heading small{display:block;color:#b8cfbf;font-size:10px;line-height:1.8;margin-top:4px}
+.daily-activity-mark{width:44px;height:44px;flex:none;border:1px solid #d7b86788;border-radius:15px;display:grid;place-items:center;color:#efd68f;font-size:28px;background:#d9b65b12}
+.daily-reset-chip{flex:none;border:1px solid #d7b86755;border-radius:20px;padding:7px 10px;background:#d9b65b10;color:#f0d893;font-size:9px;white-space:nowrap}
+.activity-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:21px 0 10px}
+.activity-ring-card{min-width:0;display:flex;align-items:center;flex-direction:column;text-align:center;padding:13px 7px 12px;border:1px solid #ffffff13;border-radius:18px;background:#ffffff08;animation:dailyCardIn .65s both}
+.activity-ring-card:nth-child(2){animation-delay:.08s}.activity-ring-card:nth-child(3){animation-delay:.16s}.activity-ring-card:nth-child(4){animation-delay:.24s}
+.activity-ring{--progress:0%;width:min(100%,104px);aspect-ratio:1;border-radius:50%;padding:7px;display:grid;place-items:center;background:conic-gradient(var(--ring-color) var(--progress),#ffffff17 0);box-shadow:0 0 20px color-mix(in srgb,var(--ring-color) 18%,transparent);transition:background .7s ease,transform .7s ease;animation:dailyRingFloat 4s ease-in-out infinite}
+.activity-ring-center{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#0c281d,#071811);border:1px solid #ffffff15;display:grid;place-items:center;padding:6px}
+.activity-ring-center b{font-variant-numeric:tabular-nums;font-size:12px;color:#fff0be;line-height:1.5}
+.activity-ring-card>b{display:block;color:#f0e5c4;font-size:12px;margin-top:10px}
+.activity-ring-card>small{display:block;color:#a9c5b2;font-size:9px;margin-top:4px;line-height:1.6}
+.daily-activity-note{font-size:10px;color:#adc7b7;line-height:1.9;margin:12px 2px 17px}
+.daily-contest-divider{height:1px;background:linear-gradient(90deg,transparent,#d9b65b70,transparent);margin:15px 0 18px}
+.daily-contest-heading>span{font-size:10px;color:#f1d992;background:#d9b65b13;border:1px solid #d9b65b55;border-radius:14px;padding:8px 10px;white-space:nowrap}
+.daily-contest-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}
+.daily-contest-tabs button{min-width:0;border:1px solid #ffffff1b;border-radius:13px;padding:10px 4px;background:#ffffff09;color:#c5d8cb;font-size:11px;transition:transform .25s,border-color .25s,background .25s}
+.daily-contest-tabs button:active{transform:scale(.96)}
+.daily-contest-tabs button.active{border-color:#d9b65b;background:linear-gradient(145deg,#7d612733,#d9b65b19);color:#ffe9a9;box-shadow:0 0 18px #d9b65b12}
+.daily-contest-subheading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.daily-contest-subheading>b{color:#f5e4b6;font-size:13px}
+.daily-contest-subheading>span{font-size:10px;color:#d4c18f}
+.daily-previous-winner{display:flex;flex-direction:column;gap:7px;border:1px solid #d9b65b44;background:linear-gradient(110deg,#d9b65b16,#ffffff06);padding:11px 12px;border-radius:14px;margin:11px 0}
+.daily-previous-winner>b{color:#f4da91;font-size:11px}
+.daily-previous-winner>span{color:#d9e3d2;font-size:10px;line-height:1.8}
+.daily-board-summary{color:#b8cdbd;font-size:10px;margin:10px 2px}
+.daily-board-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;direction:rtl}
+.daily-contest-leader{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-width:0;text-align:center;border:1px solid #ffffff20;border-radius:16px;padding:13px 5px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);animation:dailyCardIn .5s both}
+.daily-contest-leader.rank-1{border-color:#dfbd62;background:linear-gradient(150deg,#795b1e66,#ffffff08);transform:translateY(-4px)}
+.daily-contest-leader.rank-2{border-color:#c2cfca77}.daily-contest-leader.rank-3{border-color:#bc885b77}
+.daily-contest-leader.is-me{box-shadow:inset 0 0 0 1px #55c59c55}
+.daily-contest-medal{font-size:24px}
+.daily-contest-name{color:#f4e9ca;font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.daily-you-tag{color:#68d6ac;font-size:9px;min-height:12px}
+.daily-contest-leader strong{color:#f8d98e;font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.daily-contest-duration-label{color:#b8cdbd;font-size:8px}
+.daily-board-rest{display:grid;gap:7px;margin-top:10px}
+.daily-board-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 12px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff07;color:#e8e2cf;font-size:11px}
+.daily-board-row>b{color:#e4c878;text-align:center}
+.daily-board-row>span{overflow-wrap:anywhere}
+.daily-board-row>strong{color:#f4d991;font-size:10px;white-space:nowrap}
+.daily-board-row.is-me{border-color:#55c59c66;background:#1e65452a}
+.daily-board-empty{padding:19px 12px;text-align:center;border:1px dashed #a4c3ae55;border-radius:14px;color:#b8cdbd;font-size:11px;line-height:1.9}
+@keyframes dailyCardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dailyRingFloat{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
+body[data-theme="light"] .daily-activity-panel{background:linear-gradient(145deg,#f1f7ef,#e5eee4);border-color:#bad1bf}
+body[data-theme="light"] .daily-activity-heading b,body[data-theme="light"] .daily-contest-heading b,body[data-theme="light"] .activity-ring-card>b,body[data-theme="light"] .daily-contest-subheading>b{color:#244b36}
+body[data-theme="light"] .daily-activity-heading small,body[data-theme="light"] .daily-contest-heading small,body[data-theme="light"] .daily-activity-note,body[data-theme="light"] .activity-ring-card>small,body[data-theme="light"] .daily-board-summary{color:#637b69}
+body[data-theme="light"] .activity-ring-center{background:#f9fff8;border-color:#d0dece}
+body[data-theme="light"] .activity-ring-center b{color:#34543a}
+body[data-theme="light"] .daily-contest-tabs button{color:#4f6956;background:#fff9}
+body[data-theme="light"] .daily-contest-tabs button.active{color:#70551a;background:#f0dfb555}
+body[data-theme="light"] .daily-previous-winner{background:#fff9e8;border-color:#dfc77f}
+body[data-theme="light"] .daily-previous-winner>b{color:#755817}
+body[data-theme="light"] .daily-previous-winner>span{color:#526950}
+body[data-theme="light"] .daily-contest-leader{background:#fff;border-color:#d4e2d6}
+body[data-theme="light"] .daily-contest-name{color:#284c36}
+body[data-theme="light"] .daily-contest-duration-label{color:#748875}
+body[data-theme="light"] .daily-board-row{background:#fff;border-color:#d7e2d7;color:#34503a}
+body[data-theme="light"] .daily-board-empty{color:#607864;border-color:#b9cdbb}
+@media(max-width:460px){
+ .daily-activity-panel{padding:14px 11px}
+ .activity-rings{gap:7px;margin-top:16px}
+ .activity-ring-card{padding:10px 3px;border-radius:14px}
+ .activity-ring{width:min(100%,78px);padding:5px}
+ .activity-ring-center b{font-size:10px}
+ .activity-ring-card>b{font-size:10px}
+ .activity-ring-card>small{font-size:8px}
+ .daily-activity-heading b,.daily-contest-heading b{font-size:14px}
+ .daily-reset-chip{font-size:8px;padding:6px}
+ .daily-contest-heading>span{font-size:8px;padding:7px}
+ .daily-contest-tabs{gap:4px}
+ .daily-contest-tabs button{font-size:9px;padding:9px 2px}
+ .daily-contest-leader{padding:11px 3px}
+ .daily-contest-medal{font-size:20px}
+ .daily-contest-name{font-size:9px}
+ .daily-contest-leader strong{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.activity-ring,.activity-ring-card,.daily-contest-leader{animation:none!important;transition:none!important}}
+</style>
 <style id="dalil-prayer-recitation-v1">
 /* Refined action buttons */
 .gold-btn,.soft-btn,.mushaf-mode-menu button,.mushaf-nav-arrow,.mushaf-play-toggle,.mushaf-repeat-toggle{
@@ -2047,7 +2131,58 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
 <section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel qibla-panel"><div class="qibla-heading-row"><div><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><h3>اتجاه مكة المكرمة</h3><p>حدد موقعك لمعرفة زاوية القبلة من اتجاه الشمال.</p></div><div class="qibla-kaaba-badge" aria-hidden="true">🕋</div></div><div class="qibla-compass-stage"><div class="qibla-orbit qibla-orbit-one"></div><div class="qibla-orbit qibla-orbit-two"></div><div class="compass qibla-compass" role="img" aria-label="بوصلة توضح زاوية اتجاه القبلة من الشمال"><span class="qibla-cardinal qibla-north">شمال</span><span class="qibla-cardinal qibla-east">شرق</span><span class="qibla-cardinal qibla-south">جنوب</span><span class="qibla-cardinal qibla-west">غرب</span><div class="qibla-tick-ring" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"><svg viewBox="0 0 72 190" aria-hidden="true"><path d="M36 4 L57 87 L36 72 L15 87 Z" fill="#f5d889" stroke="#fff0bd" stroke-width="2"/><path d="M36 186 L57 87 L36 105 L15 87 Z" fill="#b77f27" stroke="#e4c06e" stroke-width="2"/><path d="M36 4 L36 186" stroke="#fff0bd" stroke-opacity=".55" stroke-width="2"/></svg></div><div class="qibla-compass-hub" aria-hidden="true"><span>✦</span></div></div></div><div class="qibla-readouts"><div class="qibla-angle-card"><small>زاوية القبلة من الشمال</small><strong id="qiblaDegree">—°</strong></div><div class="qibla-angle-card qibla-accuracy-card"><small>دقة تحديد الموقع</small><strong id="qiblaAccuracy">بانتظار الموقع</strong></div></div><h3 id="qiblaStatus" class="qibla-status">اضغط لتحديد اتجاه القبلة</h3><p class="qibla-hint">اسمح بالوصول للموقع لحساب الاتجاه بدقة أفضل. السهم يعرض زاوية القبلة نسبةً إلى الشمال.</p><button class="gold-btn qibla-locate-btn" onclick="getQibla()">⌖ تحديد موقعي وحساب القبلة</button></div></section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
-<section id="leaderboard" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>لوحة المتصدرين</h2></div><div class="panel leaderboard-panel"><div class="leaderboard-title"><span>🏆</span><div><b>كل المتصدرين</b><small>تحديث مباشر للنقاط والاستماع والنشاط</small></div><span class="leader-live"><i></i> مباشر</span></div><div id="leaderboardSummary" class="leaderboard-summary"></div><div id="leaderboardTop" class="leaderboard-top"></div><div class="leaderboard-lower-title">باقي المراكز — جميع الحسابات</div><div id="leaderboardRest" class="leaderboard-rest"></div><p class="leaderboard-local-note">اللوحة تعرض كل الحسابات المحفوظة على هذا الجهاز، وتتحدث أثناء فتح التطبيق. لا تظهر حسابات الأجهزة الأخرى إلا عند ربط التطبيق بخادم مشترك.</p></div></section><section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>حسابك</h3><div class="list-item account-settings-row"><div class="account-identity"><div class="account-settings-avatar" id="accountSettingsAvatar">👤</div><div><b id="accountNameLabel">الحساب الشخصي</b><small>الحساب مربوط باسم المستخدم ومحفوظ سحابيًا؛ تسجيل الخروج لا يحذف حسابك</small></div></div><div class="account-settings-actions"><button class="soft-btn" type="button" onclick="document.getElementById('settingsPhotoInput').click()">تغيير الصورة</button><input id="settingsPhotoInput" type="file" accept="image/*" hidden onchange="updateAccountPhoto(this)"><button class="soft-btn account-delete-button" onclick="logoutAccount()">تسجيل الخروج</button></div></div><div class="list-item"><div><b>ربط الكمبيوتر باستخدام QR</b><small>امسح الرمز الظاهر على الكمبيوتر لتسجيل الدخول بنفس حسابك</small></div><button class="soft-btn" type="button" onclick="openPairScanner()">مسح QR</button></div><div class="list-item"><div><b>بطاقة بيانات حسابك</b><small>إنشاء صورة PNG لبيانات الحساب وحفظها في صور الجهاز</small></div><button class="soft-btn" type="button" onclick="openAccountCardForCurrentUser()">حفظ الصورة</button></div><div class="list-item"><div><b>أخبار التطبيق</b><small>شوف آخر المزايا والتحديثات</small></div><button class="soft-btn" onclick="openReleaseNotes(true)">عرض الأخبار</button></div></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة، مع بقاء التطبيق مفتوحًا</small></div><button class="gold-btn prayer-notify-button" id="prayerNotifyButton" onclick="requestNotifications()">تفعيل تنبيهات الصلاة</button><small id="prayerNotificationStatus" class="prayer-notify-status">التنبيهات غير مفعّلة</small></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
+<section id="leaderboard" class="page">
+<div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>لوحة المتصدرين</h2></div>
+<section class="panel daily-activity-panel" aria-label="متابعة النشاط والمنافسة اليومية">
+  <div class="daily-activity-heading">
+    <span class="daily-activity-mark">◉</span>
+    <div><b>إنجازك اليوم</b><small>متابعة وقت الحفظ والتسميع والقراءة والاستماع</small></div>
+    <span class="daily-reset-chip" id="dailyResetCountdown">يتبقى --:--:--</span>
+  </div>
+  <div class="activity-rings">
+    <article class="activity-ring-card" data-activity-ring="memorize">
+      <div class="activity-ring" style="--ring-color:#ba8cff"><div class="activity-ring-center"><b data-activity-time>٠ ث</b></div></div>
+      <b>مدة الحفظ</b><small data-activity-meta>ابدأ وضع الحفظ</small>
+    </article>
+    <article class="activity-ring-card" data-activity-ring="recitation">
+      <div class="activity-ring" style="--ring-color:#39c7b2"><div class="activity-ring-center"><b data-activity-time>٠ ث</b></div></div>
+      <b>مدة التسميع</b><small data-activity-meta>ابدأ وضع التسميع</small>
+    </article>
+    <article class="activity-ring-card" data-activity-ring="reading">
+      <div class="activity-ring" style="--ring-color:#e6bd5a"><div class="activity-ring-center"><b data-activity-time>٠ ث</b></div></div>
+      <b>مدة القراءة</b><small data-activity-meta>افتح المصحف واقرأ</small>
+    </article>
+    <article class="activity-ring-card" data-activity-ring="listening">
+      <div class="activity-ring" style="--ring-color:#70a8ff"><div class="activity-ring-center"><b data-activity-time>٠ ث</b></div></div>
+      <b>مدة الاستماع</b><small data-activity-meta>ابدأ وضع السماع</small>
+    </article>
+  </div>
+  <p class="daily-activity-note">يُسجَّل الوقت أثناء استخدام الوضع نفسه في المصحف. الدائرة تكتمل تدريجيًا عند الوصول إلى ساعة نشاط في اليوم.</p>
+  <div class="daily-contest-divider"></div>
+  <div class="daily-contest-heading">
+    <div><b>🏆 المنافسات اليومية</b><small>كل نشاط له ترتيب وفائز مستقل، وتبدأ منافسة جديدة كل يوم.</small></div>
+    <span id="dailyContestCountdown">يتبقى --:--:-- على نهاية منافسات اليوم</span>
+  </div>
+  <div class="daily-contest-tabs" role="tablist" aria-label="اختيار المسابقة">
+    <button type="button" data-daily-contest="memorize" class="active" aria-pressed="true">🧠 الحفظ</button>
+    <button type="button" data-daily-contest="recitation" aria-pressed="false">🎙️ التسميع</button>
+    <button type="button" data-daily-contest="reading" aria-pressed="false">📖 القراءة</button>
+    <button type="button" data-daily-contest="listening" aria-pressed="false">🎧 الاستماع</button>
+  </div>
+  <div class="daily-contest-subheading">
+    <b id="dailyContestTitle">🧠 مسابقة الحفظ اليومية</b>
+    <span id="dailyContestPrize">🏆 الجائزة: ١٠ نقاط + وسام «بطل اليوم»</span>
+  </div>
+  <div id="dailyPreviousWinner" class="daily-previous-winner" aria-live="polite"></div>
+  <div id="dailyContestBoard" class="daily-contest-board" aria-live="polite">جارٍ تحميل منافسات اليوم...</div>
+</section>
+<div class="panel leaderboard-panel">
+  <div class="leaderboard-title"><span>📊</span><div><b>الإحصاءات التراكمية</b><small>إجمالي النقاط ووقت الاستماع منذ إنشاء الحساب</small></div><span class="leader-live"><i></i> مباشر</span></div>
+  <div id="leaderboardSummary" class="leaderboard-summary"></div><div id="leaderboardTop" class="leaderboard-top"></div>
+  <div class="leaderboard-lower-title">باقي المراكز — إجمالي النشاط</div><div id="leaderboardRest" class="leaderboard-rest"></div>
+  <p class="leaderboard-local-note">المنافسات اليومية بالأعلى تجمع الحسابات المسجلة على الخادم. هذا القسم يعرض الإحصاءات التراكمية المخزنة على هذا الجهاز.</p>
+</div>
+</section><section id="settings" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الإعدادات</h2></div><div class="panel"><h3>حسابك</h3><div class="list-item account-settings-row"><div class="account-identity"><div class="account-settings-avatar" id="accountSettingsAvatar">👤</div><div><b id="accountNameLabel">الحساب الشخصي</b><small>الحساب مربوط باسم المستخدم ومحفوظ سحابيًا؛ تسجيل الخروج لا يحذف حسابك</small></div></div><div class="account-settings-actions"><button class="soft-btn" type="button" onclick="document.getElementById('settingsPhotoInput').click()">تغيير الصورة</button><input id="settingsPhotoInput" type="file" accept="image/*" hidden onchange="updateAccountPhoto(this)"><button class="soft-btn account-delete-button" onclick="logoutAccount()">تسجيل الخروج</button></div></div><div class="list-item"><div><b>ربط الكمبيوتر باستخدام QR</b><small>امسح الرمز الظاهر على الكمبيوتر لتسجيل الدخول بنفس حسابك</small></div><button class="soft-btn" type="button" onclick="openPairScanner()">مسح QR</button></div><div class="list-item"><div><b>بطاقة بيانات حسابك</b><small>إنشاء صورة PNG لبيانات الحساب وحفظها في صور الجهاز</small></div><button class="soft-btn" type="button" onclick="openAccountCardForCurrentUser()">حفظ الصورة</button></div><div class="list-item"><div><b>أخبار التطبيق</b><small>شوف آخر المزايا والتحديثات</small></div><button class="soft-btn" onclick="openReleaseNotes(true)">عرض الأخبار</button></div></div><div class="panel"><h3>تخصيص دليل المسلم</h3><div class="list-item"><div><b>مظهر التطبيق</b><small>اختر الوضع الذهبي الداكن أو الفاتح</small></div><select id="themeSelect" class="field" onchange="changeTheme(this.value)"><option value="dark">ذهبي داكن</option><option value="light">ذهبي فاتح</option></select></div><div class="list-item"><div><b>الاهتزاز عند التسبيح</b><small>اهتزاز خفيف مع كل ضغطة</small></div><input type="checkbox" id="vibrateToggle" checked onchange="saveVibration(this.checked)"></div><div class="list-item"><div><b>تنبيهات الصلاة</b><small>إشعار تجريبي ثم تنبيه باسم كل صلاة، مع بقاء التطبيق مفتوحًا</small></div><button class="gold-btn prayer-notify-button" id="prayerNotifyButton" onclick="requestNotifications()">تفعيل تنبيهات الصلاة</button><small id="prayerNotificationStatus" class="prayer-notify-status">التنبيهات غير مفعّلة</small></div><div class="list-item"><div><b>تثبيت التطبيق</b><small>إضافة دليل المسلم للشاشة الرئيسية</small></div><button class="soft-btn" onclick="installApp()">تثبيت</button></div><div class="list-item"><div><b>حذف البيانات المحلية</b><small>مسح تقدم المسبحة والإعدادات</small></div><button class="soft-btn" onclick="clearData()">مسح</button></div><p class="muted" style="font-size:11px;line-height:1.9">تطبيق إرشادي؛ راجع الجهة الرسمية المحلية للتأكد من المواقيت وطريقة الحساب.</p></div><div class="panel mushaf-settings-panel"><div class="mushaf-settings-heading"><div><h3>شكل المصحف</h3><p>اختار الإطار والألوان اللي تحب تقرأ بيها</p></div><span>۞</span></div><div class="mushaf-style-grid" id="mushafStyleGrid"></div><small class="mushaf-style-note">تغيير الشكل يغيّر واجهة العرض فقط، ويحافظ على صفحات المصحف ونص الآيات كما هي.</small></div></section>
 </main>
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 <button class="nav-btn active" data-page="home" aria-label="الرئيسية" title="الرئيسية" onclick="showPage('home')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V10Z"/><path d="M9 21v-7h6v7"/></svg></span></button>
@@ -3943,5 +4078,5 @@ function updateMushafHeader(page){
   }
  },true);
 })();
-</script><script src="./quranlab-recitation.js?v=3"></script></body>
+</script><script src="./quranlab-recitation.js?v=3"></script><script src="./activity-tracker.js?v=1"></script></body>
 </html>
