@@ -104,10 +104,15 @@
     const mode = activeButton ? activeButton.dataset.mushafMode : "reading";
     const audio = $("mushafAudio");
 
-    if (mode === "memorize" && reader.dataset.dalilActivityMemorize === "1") return "memorize";
-    if (mode === "recitation" && reader.dataset.dalilActivityRecitation === "1") return "recitation";
+    let session = null;
+    try {
+      if (typeof mushafMemorizeSession !== "undefined") session = mushafMemorizeSession;
+    } catch (_) {}
+
+    if (mode === "memorize" && session && session.active && session.type !== "recitation") return "memorize";
+    if (mode === "recitation" && session && session.active && session.type === "recitation") return "recitation";
     if (mode === "listening" && audio && !audio.paused && !audio.ended) return "listening";
-    if (mode === "reading") return "reading";
+    if (mode === "reading" && document.visibilityState !== "hidden") return "reading";
     return null;
   }
 
@@ -166,6 +171,22 @@
       wrapped.__dailyActivityWrapped = true;
       window.closeMushafReader = wrapped;
     }
+  }
+
+  function hookPageNavigation() {
+    const original = window.showPage;
+    if (typeof original !== "function" || original.__dailyActivityWrapped) return;
+    const wrapped = function (page) {
+      const result = original.apply(this, arguments);
+      if (page === "leaderboard") {
+        lastBoardAt = 0;
+        renderRings();
+        loadDailyBoard(true);
+      }
+      return result;
+    };
+    wrapped.__dailyActivityWrapped = true;
+    window.showPage = wrapped;
   }
 
   function addSeconds(id, day, type, seconds) {
@@ -476,7 +497,9 @@
   bindTabs();
   renderTabs();
   hookMushafFunctions();
+  hookPageNavigation();
   setInterval(hookMushafFunctions, 800);
+  setInterval(hookPageNavigation, 800);
   setInterval(tick, 1000);
   setInterval(updateCountdown, 1000);
   setInterval(() => {
