@@ -114,7 +114,7 @@
               if (typeof setMushafMemorizeDockStatus === "function") {
                 setMushafMemorizeDockStatus("جاري تنزيل نموذج التسميع تلقائيًا: " + percent + "% (" + sizeDone + " من " + sizeTotal + " ميجابايت). اترك التطبيق مفتوحًا.");
               }
-              setHeard("جاري تجهيز نموذج التسميع: " + percent + "%\\n" + sizeDone + " / " + sizeTotal + " ميجابايت", "");
+              setHeard("جاري تجهيز نموذج التسميع: " + percent + "%\n" + sizeDone + " / " + sizeTotal + " ميجابايت", "");
             } else {
               if (typeof setMushafMemorizeDockStatus === "function") setMushafMemorizeDockStatus("جاري تجهيز نموذج التسميع تلقائيًا...");
             }
@@ -137,7 +137,7 @@
   function renderDecoded(decoded) {
     const lines = [];
     if (!decoded) {
-      setHeard("النص المسموع:\\nلم يلتقط النموذج كلمات واضحة.\\n\\nالنتيجة:\\nلم تكتمل المحاولة.", "error");
+      setHeard("النص المسموع:\nلم يلتقط النموذج كلمات واضحة.\n\nالنتيجة:\nلم تكتمل المحاولة.", "error");
       return;
     }
 
@@ -167,7 +167,7 @@
     lines.push("مراجعة الحركات والتجويد:");
     lines.push("لم يصدر حكم نهائي على صحة الحركات أو أحكام التجويد في هذه المحاولة.");
 
-    setHeard(lines.join("\\n"), heardText ? "" : "error");
+    setHeard(lines.join("\n"), heardText ? "" : "error");
   }
 
   function setReadyState(session, message, state) {
