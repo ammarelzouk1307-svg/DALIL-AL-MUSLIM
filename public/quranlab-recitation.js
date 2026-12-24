@@ -912,8 +912,9 @@
           refreshMushafRecitationVerseVisuals();
         }
         setMushafRecitationHeard(
-          "انتهى تسميع الآية السابقة. استعد للآية التالية.",
-          ""
+          heardMessage + " — الآية التالية بعد لحظات",
+          judgement.status === "mixed" ? "error" :
+            judgement.status === "correct" ? "good" : ""
         );
         if (typeof setMushafMemorizeDockStatus === "function") {
           setMushafMemorizeDockStatus(
@@ -923,7 +924,7 @@
         window.setTimeout(() => {
           if (!isCurrent() || !appSession.active || getAppSession() !== appSession) return;
           window.startMushafRecitationRecognition();
-        }, 1200);
+        }, 2000);
       } else if (typeof setMushafMemorizeDockStatus === "function") {
         setMushafMemorizeDockStatus(
           judgement.status === "unclear"
