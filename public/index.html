@@ -1612,6 +1612,63 @@ body[data-theme="light"] .account-delete-button{background:linear-gradient(145de
 @media(max-width:430px){.bottom-nav{width:calc(100% - 26px)!important;min-height:65px!important;gap:5px!important;padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important}.nav-btn{height:49px!important;min-height:49px!important}.nav-icon{width:40px!important;height:40px!important}.nav-icon svg{width:24px!important;height:24px!important}}
 @media(max-width:350px){.bottom-nav{gap:2px!important;width:calc(100% - 18px)!important}.nav-icon{width:37px!important;height:37px!important}}
 
+
+/* v59 — illustrated three-story news pages with swipe and page turn */
+.release-archive-card{width:min(650px,100%)!important;max-height:min(92svh,920px)!important;padding:21px 20px 17px!important;gap:9px!important}
+.release-archive-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.release-archive-heading h2{margin:3px 0 0!important;font-size:23px!important}
+.release-archive-count{flex:0 0 auto;padding:7px 10px;border:1px solid #d9b65b66;border-radius:12px;background:#d9b65b12;color:#f3dfa0;font-size:10px;font-weight:800}
+.release-archive-intro{margin:0!important;font-size:10px!important;line-height:1.7!important}
+.release-news-viewport{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9b65b66 transparent}
+.release-news{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;margin:0!important;overflow:visible!important;max-height:none!important;padding:2px 2px 7px!important}
+.release-story{position:relative;isolation:isolate;display:grid;grid-template-columns:112px minmax(0,1fr);direction:rtl;align-items:stretch;gap:12px;min-height:128px;padding:8px;border:1px solid #78947b5e;border-radius:17px;background:linear-gradient(110deg,#ffffff0d,#ffffff04);box-shadow:inset 0 1px #ffffff10,0 7px 18px #0003;overflow:hidden;animation:releaseStoryEnter .32s ease both;animation-delay:calc(var(--story-index)*55ms)}
+.release-story:before{content:"";position:absolute;z-index:-1;right:0;top:12px;bottom:12px;width:3px;border-radius:4px;background:linear-gradient(180deg,#f6dfa0,#8eb48f);box-shadow:0 0 12px #d9b65b55}
+.release-story-art{width:112px;min-height:112px;margin:0;display:grid;place-items:center;overflow:hidden;border:1px solid #d9b65b45;border-radius:12px;background:radial-gradient(circle at 50% 40%,#31563b,#0b1a11 78%)}
+.release-story-art svg{display:block;width:100%;height:100%;min-height:112px}
+.release-story-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:2px 0}
+.release-story-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#bcd0bc;font-size:8px;line-height:1.4}
+.release-story-meta small{flex:0 0 auto;padding:3px 6px;border:1px solid #d9b65b55;border-radius:8px;color:#f0d88e;background:#d9b65b10;font-size:8px}
+.release-story h3{margin:0;color:#fff0bd;font-size:12px;font-weight:900;line-height:1.6}
+.release-story p{margin:0;color:#c7d7c8;font-size:9px;line-height:1.75}
+.release-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:4px 3px 2px}
+.release-page-arrow{width:38px;height:36px;display:grid;place-items:center;border:1px solid #d9b65b75;border-radius:12px;background:linear-gradient(145deg,#244b32,#102317);color:#f5dda0;transition:transform .18s,opacity .18s}
+.release-page-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.release-page-arrow:active:not(:disabled){transform:scale(.92)}
+.release-page-arrow:disabled{opacity:.28;cursor:default}
+.release-page-middle{display:flex;flex-direction:column;align-items:center;gap:6px}
+.release-page-middle strong{font-size:10px;color:#ffe7a5;font-variant-numeric:tabular-nums}
+.release-page-dots{display:flex;align-items:center;justify-content:center;gap:5px}
+.release-page-dots button{width:6px;height:6px;min-width:6px;padding:0;border:0;border-radius:99px;background:#78927a;opacity:.6;transition:width .2s,opacity .2s,background .2s}
+.release-page-dots button.active{width:20px;background:#e2c574;opacity:1;box-shadow:0 0 9px #d9b65b66}
+.release-archive-card .release-close{min-height:42px!important;flex:0 0 auto!important;margin-top:2px}
+.release-news-viewport.release-turn-next .release-story{animation-name:releasePageNext}
+.release-news-viewport.release-turn-prev .release-story{animation-name:releasePagePrev}
+@keyframes releaseStoryEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes releasePageNext{from{opacity:.25;transform:translateX(-22px) rotateY(-3deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
+@keyframes releasePagePrev{from{opacity:.25;transform:translateX(22px) rotateY(3deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
+@media(max-width:430px){
+ .release-archive-card{padding:17px 13px 13px!important;gap:7px!important;max-height:calc(100svh - 16px)!important}
+ .release-archive-heading h2{font-size:20px!important}
+ .release-story{grid-template-columns:91px minmax(0,1fr);gap:9px;min-height:118px;padding:7px;border-radius:14px}
+ .release-story-art{width:91px;min-height:102px}
+ .release-story-art svg{min-height:102px}
+ .release-story h3{font-size:10px;line-height:1.55}
+ .release-story p{font-size:8px;line-height:1.65}
+ .release-story-meta{font-size:7px}
+ .release-story-meta small{font-size:7px;padding:2px 5px}
+ .release-page-arrow{width:35px;height:33px}
+}
+@media(prefers-reduced-motion:reduce){.release-story,.release-news-viewport.release-turn-next .release-story,.release-news-viewport.release-turn-prev .release-story{animation:none!important}}
+body[data-theme="light"] .release-archive-count{background:#f5e9c8;color:#775a16;border-color:#d8c180}
+body[data-theme="light"] .release-story{background:linear-gradient(110deg,#fffefa,#eef5ed);border-color:#d1dfd0;box-shadow:0 6px 14px #24452f0d}
+body[data-theme="light"] .release-story-art{background:radial-gradient(circle at 50% 40%,#dcebd8,#fbf4de 78%)}
+body[data-theme="light"] .release-story h3{color:#23472f}
+body[data-theme="light"] .release-story p{color:#657b68}
+body[data-theme="light"] .release-story-meta{color:#728574}
+body[data-theme="light"] .release-story-meta small{color:#795c17;background:#f8edcf;border-color:#ddc989}
+body[data-theme="light"] .release-page-arrow{background:linear-gradient(145deg,#f7e9c3,#e4eddf);color:#6c541c;border-color:#d7c17e}
+body[data-theme="light"] .release-page-middle strong{color:#755410}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -1751,26 +1808,18 @@ body[data-theme="light"] .account-delete-button{background:linear-gradient(145de
 </div><div class="toast" id="toast"></div>
 <div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل دخولك أو أنشئ حسابًا لحفظ تقدمك على هذا الجهاز.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()"><label for="accountNameInput">اسم المستخدم</label><input id="accountNameInput" name="username" autocomplete="username" maxlength="28" placeholder="اكتب اسمك" required><div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>اختار أو غيّر صورة البروفايل؛ هتتحفظ على الجهاز</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div><label for="accountPasswordInput">كلمة المرور</label><div class="account-password-wrap"><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required><button id="accountPasswordToggle" class="account-password-toggle" type="button" onclick="toggleAccountPassword()" aria-pressed="false">إظهار</button></div><p id="accountError" class="account-error" aria-live="polite"></p><button id="accountSubmitButton" class="gold-btn account-submit" type="submit">دخول</button></form><p class="account-privacy">لن نحفظ كلمة المرور كنص أو في صورة؛ نحفظ بصمتها للتحقق منها. الحساب والبيانات هنا على هذا الجهاز فقط، وليست مزامنة بين الأجهزة.</p></div></div>
 <div class="account-card-modal" id="accountCardModal" aria-modal="true" role="dialog" aria-labelledby="accountCardTitle"><div class="account-card-dialog"><div class="account-card-dialog-head"><div><b id="accountCardTitle">بطاقة بيانات حسابك</b><small>صورة جاهزة للحفظ في المعرض</small></div><button type="button" class="account-card-x" aria-label="إغلاق" onclick="closeAccountCard()">×</button></div><img id="accountCardPreview" class="account-card-preview" alt="معاينة بطاقة بيانات الحساب"><p class="account-card-safe-note">كلمة السر تظهر كنقاط مخفية، ولا يتم كشفها داخل الصورة.</p><button type="button" class="gold-btn account-card-save" onclick="saveAccountCard()">📥 حفظ الصورة في المعرض</button><button type="button" class="soft-btn account-card-cancel" onclick="closeAccountCard()">إغلاق</button></div></div>
-<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle"><div class="release-card">
-<div class="release-top"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 8h10m-10 4h10m-10 4h6"/></svg></span><small id="releaseVersion">الإصدار 58</small></div>
-<div class="eyebrow">مركز أخبار دليل المسلم</div><h2 id="releaseTitle">كل جديدك في مكان واحد</h2>
-<p>أرشيف المزايا والتطويرات السابقة، مع آخر التحديثات في المقدمة.</p>
-<div class="release-news" id="releaseNews">
-<div><b>الإصدار 57 — شريط حفظ ذكي وإعادة تلقائية</b><small>إزالة اسم السورة ورقم الآية ونصها من شريط الحفظ، ونقل رسائل التقدم مثل «ممتاز» إلى شريط صغير أسفل المصحف. عند عدم سماع أي صوت خلال 3 ثوانٍ، تظهر رسالة ثم يعيد القارئ الآية تلقائيًا.</small></div>
-<div><b>الإصدار 58 — حذف الحساب وشريط تنقل بالأيقونات</b><small>أصبح خيار الإعدادات يحذف الحساب المحلي بالكامل بعد تأكيدك، بما في ذلك الاسم وبصمة كلمة المرور والنقاط وسجل الاستماع وصورة الحساب، بدل تسجيل الخروج فقط. كما أصبح شريط التنقل السفلي أيقونات فقط من دون أسماء مكتوبة، مع تحسين شكل الأيقونات وحالة التحديد.</small></div>
-<div><b>الإصدار 56 — أرشيف شامل وتجربة أسرع</b><small>جمع سجل المزايا القديمة والجديدة في مكان واحد، إزالة شاشة التحميل الافتتاحية، فتح التطبيق مباشرة، وإعادة تنظيم أزرار الصفحة الرئيسية وشريط التنقل بأيقونات خطية متناسقة بدل الإيموجي.</small></div>
-<div><b>الإصدار 55 — تحكم متقدم في المصحف</b><small>قائمة الأوضاع أسفل زر الثلاث نقاط، شريط حفظ أصغر داخل الشريط السفلي، تشغيل مرة واحدة افتراضيًا مع تكرار اختياري، وإزالة السهم الإضافي بجوار القارئ. التلاوة تواصل تسلسلها حتى مع تقليب الصفحات.</small></div>
-<div><b>الإصدار 54 — أوضاع القراءة والسماع والحفظ</b><small>ثلاثة أوضاع للمصحف: قراءة، استماع، وحفظ بالتسميع الصوتي ومقارنة النص المنطوق بالآية، مع اختيار القارئ وإمكانية إعادة الآية. المقارنة نصية وليست تقييمًا لأحكام التجويد.</small></div>
-<div><b>الإصدار 53 — تطوير اتجاه القبلة</b><small>تحسين شكل البوصلة، وإظهار اتجاه القبلة وبيانات الاتجاه وحالة تحديد الموقع بطريقة أوضح.</small></div>
-<div><b>الإصدار 51 — بطاقات الأذكار والطباعة</b><small>تصميم بطاقات أذكار أنيق، حفظ العدادات والتقدم، وإضافة تنسيق للطباعة حتى تقدر تطبع الأذكار في شكل مرتب.</small></div>
-<div><b>الإصدار 49 — المتصدرون والحسابات</b><small>توسيع لوحة المتصدرين وإظهار جميع الحسابات الموجودة على الجهاز، مع تحديث مباشر لوقت الاستماع والنقاط والنشاط، وتحسين عرض صور الملفات الشخصية.</small></div>
-<div><b>الإصدار 48 — صور الحسابات</b><small>إضافة صورة للملف الشخصي وحفظها محليًا على الجهاز، مع إمكانية تغيير الصورة والاحتفاظ بها عند تسجيل الدخول مرة أخرى.</small></div>
-<div><b>الإصدار 47 — العلامات وتحسين الواجهة</b><small>إضافة علامة مرجعية للمصحف، تحسين عناصر القراءة، وتنسيق عرض مواقيت الصلاة بنظام 12 ساعة.</small></div>
-<div><b>تطويرات المصحف السابقة — تجربة التقليب والقراءة</b><small>تحسين اختيار السور، ترتيب صفحات المصحف واتجاه التقليب، جعل حركة الصفحة تبدأ من جهة السحب، ضبط مفصلة تقليب الصفحة، وتحسين أشرطة التحكم والقارئ والعلامة المرجعية.</small></div>
-<div><b>تطويرات الأذكار والمسبحة</b><small>بطاقات للأذكار، تغيير الذكر داخل البطاقة، حفظ العدد والتقدم، تصميم مسبحة مرئية، وطلب تأكيد قبل تصفير العداد.</small></div>
-<div><b>تطويرات الصلاة والقبلة والتقويم</b><small>عرض مواقيت الصلاة، الصلاة القادمة والوقت المتبقي، إعدادات المدينة والتنبيهات، بوصلة القبلة، الأدعية والتقويم الهجري.</small></div>
-<div><b>تطويرات الحساب والإنجاز</b><small>إنشاء حساب وتسجيل دخول على نفس الجهاز، حفظ كلمة المرور كبصمة مشفرة للتحقق، تسجيل وقت الاستماع، نقاط يومية للآيات، إحصائيات المستخدم ولوحة المتصدرين.</small></div>
-<div><b>الهوية وتجربة التطبيق</b><small>تصميم إسلامي بالزمردي والذهبي، شعار هلال شفاف، وضع فاتح وداكن، تحسين الواجهة للموبايل، وإمكانية تثبيت التطبيق كتطبيق ويب مع تخزين مؤقت لدعم فتحه عند ضعف الاتصال.</small></div>
+<div class="release-modal" id="releaseModal" aria-modal="true" role="dialog" aria-labelledby="releaseTitle">
+<div class="release-card release-archive-card">
+<div class="release-top"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 8h10m-10 4h10m-10 4h6"/></svg></span><small id="releaseVersion">الإصدار 59</small></div>
+<div class="release-archive-heading"><div><div class="eyebrow">مركز أخبار دليل المسلم</div><h2 id="releaseTitle">رحلة التطوير والتحديثات</h2></div><span class="release-archive-count" id="releaseArchiveCount">18 خبرًا</span></div>
+<p class="release-archive-intro">كل تطوير له حكايته؛ اقلب الصفحات واكتشف المزايا بالصور والتفاصيل.</p>
+<div class="release-news-viewport" id="releaseNewsViewport" aria-live="polite">
+<div class="release-news" id="releaseNews"></div>
+</div>
+<div class="release-pagination" aria-label="التنقل بين صفحات الأخبار">
+<button type="button" id="releasePrev" class="release-page-arrow" onclick="changeReleaseArchivePage(-1)" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+<div class="release-page-middle"><strong id="releasePageIndicator">١ / ٦</strong><div class="release-page-dots" id="releasePageDots"></div></div>
+<button type="button" id="releaseNext" class="release-page-arrow" onclick="changeReleaseArchivePage(1)" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
 </div>
 <button class="gold-btn release-close" onclick="closeReleaseNotes()">إغلاق الأخبار</button>
 </div></div><script>
@@ -2830,6 +2879,76 @@ try{init()}catch(startError){console.error('App initialization error:',startErro
 if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 <script src="./account.js"></script>
+
+<script>
+(function(){
+ 'use strict';
+ const stories=[
+  {version:'59',category:'مركز الأخبار',title:'أرشيف الأخبار بقى صفحات مصوّرة',art:'news',description:'حوّلنا سجل التحديثات إلى صفحات متتابعة؛ كل صفحة تضم ثلاثة أخبار مفصّلة، ومع كل خبر رسمة توضيحية مصممة داخل التطبيق. تقدر تتنقل بالسهمين أو تسحب يمينًا وشمالًا، وتتابع رقم الصفحة والنقاط أسفل الأرشيف. الرسومات محفوظة داخل التطبيق، لذلك لا تحتاج إلى تحميل صور من الإنترنت.'},
+  {version:'58',category:'الحساب والواجهة',title:'حذف الحساب نهائيًا وشريط أيقونات فقط',art:'account',description:'أصبح خيار الحساب يحذف الحساب المحلي بعد موافقتك، بما يشمل اسم المستخدم وبصمة كلمة المرور والنقاط وسجل الاستماع وصورة الملف الشخصي. كما أصبح شريط التنقل السفلي يعتمد على أيقونات واضحة فقط من دون أسماء مكتوبة، مع تمييز القسم النشط بتأثير ذهبي.'},
+  {version:'57',category:'المصحف والحفظ',title:'إعادة الآية تلقائيًا عند عدم سماع صوت',art:'voice',description:'نقلنا رسائل الحفظ مثل «ممتاز» و«دورك الآن» إلى شريط صغير أسفل المصحف، وأزلنا سطر اسم السورة ورقم الآية والنص الطويل من أدوات الحفظ. أثناء التسميع، إذا لم يلتقط المتصفح صوتًا خلال ثلاث ثوانٍ، تظهر رسالة قصيرة ثم يعيد القارئ الآية نفسها تلقائيًا.'},
+  {version:'56',category:'الرئيسية والأداء',title:'واجهة رئيسية منظمة وفتح أسرع',art:'home',description:'أعدنا ترتيب أقسام الصفحة الرئيسية داخل بطاقات أكثر وضوحًا، واستبدلنا الرموز التعبيرية في أزرار الأقسام برسومات SVG متناسقة. أزلنا شاشة التحميل الافتتاحية وتأخير استعادة الجلسة، وأصبح سجل الأخبار يجمع التحديثات القديمة والجديدة.'},
+  {version:'55',category:'القرآن الكريم',title:'تحكم أذكى في القراءة والاستماع',art:'book',description:'أصبحت قائمة أوضاع المصحف تظهر بمحاذاة زر الثلاث نقاط، مع إبقاء اختيار السور في زر مستقل. القارئ يقرأ الآية مرة واحدة افتراضيًا، والتكرار اختياري. كما تستمر التلاوة في تسلسلها حتى لو قلبت إلى صفحة أخرى، من دون إجبار المصحف على الرجوع للصفحة القديمة.'},
+  {version:'54',category:'أوضاع المصحف',title:'ثلاث طرق لاستخدام المصحف',art:'modes',description:'أضفنا أوضاع القراءة والاستماع والحفظ. في وضع الحفظ يستمع المستخدم لتلاوة الشيخ ثم يقرأ الآية عبر الميكروفون، ويقارن التطبيق النص الذي يتعرف عليه المتصفح بنص الآية. المطابقة نصية تقريبية وليست حكمًا على التجويد أو صحة المخارج.'},
+  {version:'53',category:'اتجاه القبلة',title:'بوصلة قبلة أوضح وأكثر تفصيلًا',art:'compass',description:'حسّنا تصميم بوصلة القبلة لتعرض الاتجاه بصورة أسهل، وأضفنا قراءة زاوية القبلة من الشمال وبيان دقة تحديد الموقع وحالة الحساب. يحتاج حساب الاتجاه إلى السماح بإذن الموقع، وقد تختلف دقته حسب الجهاز والمكان.'},
+  {version:'51',category:'الأذكار والطباعة',title:'بطاقات أذكار مع إمكانية الطباعة',art:'cards',description:'طوّرنا شكل بطاقات الأذكار لتكون أوضح وأسهل في القراءة والمتابعة، وأضفنا الاحتفاظ بالعداد والتقدم. كما أضفنا تنسيقًا خاصًا للطباعة حتى يمكن إخراج الأذكار والبطاقات في صفحات مرتبة أو حفظها بصيغة PDF من نافذة الطباعة.'},
+  {version:'49',category:'لوحة المتصدرين',title:'لوحة تعرض الحسابات وإحصائيات الاستماع',art:'leader',description:'وسّعنا لوحة المتصدرين لتعرض الحسابات المحفوظة على الجهاز، مع ترتيب حسب وقت الاستماع والنقاط وإظهار إجمالي الحسابات والآيات المسجلة وأيام النشاط. التحديث مباشر أثناء فتح التطبيق، لكن الحسابات لا تنتقل تلقائيًا بين أجهزة مختلفة.'},
+  {version:'48',category:'الملف الشخصي',title:'إضافة صورة شخصية محفوظة على الجهاز',art:'profile',description:'أصبح بإمكانك اختيار صورة للملف الشخصي أثناء إنشاء الحساب أو تغييرها لاحقًا من الإعدادات. تُحفظ الصورة محليًا في مساحة تخزين المتصفح، وتظهر في صفحة الحساب ولوحة المتصدرين عند استخدام الحساب على الجهاز نفسه.'},
+  {version:'47',category:'المرجعيات والوقت',title:'علامة مرجعية للمصحف ونظام 12 ساعة',art:'bookmark',description:'أضفنا زرًا لحفظ صفحة المصحف في المرجعيات والعودة إليها لاحقًا، مع توضيح حالة الصفحة المحفوظة. كما طوّرنا عرض أوقات الصلاة ليستخدم نظام 12 ساعة، مع تحسينات إضافية على عناصر القراءة والتنقل.'},
+  {version:'سابق',category:'تطوير المصحف',title:'تقليب الصفحات واختيار السور',art:'pages',description:'مرّ قارئ المصحف بعدة تحسينات على اختيار السورة والجزء والمرجعيات، وعلى اتجاه حركة تقليب الصفحات ونقطة بداية الحركة من جهة السحب. شملت التحسينات أيضًا شكل الورقة وحافتها وأشرطة التحكم، مع الحفاظ على صفحات المصحف نفسها.'},
+  {version:'سابق',category:'الأذكار والمسبحة',title:'أذكار محفوظة ومسبحة تفاعلية',art:'tasbeeh',description:'أضفنا بطاقات للأذكار وإمكانية الانتقال بين الأذكار، مع عدادات تحفظ تقدمك. كما تطور شكل المسبحة الإلكترونية إلى تصميم مرئي بحبات وفواصل، وأُضيف تأكيد قبل إعادة العداد إلى الصفر لتجنب المسح بالخطأ.'},
+  {version:'سابق',category:'مواقيت الصلاة',title:'الصلاة القادمة والتنبيهات',art:'prayer',description:'تطورت صفحة الصلاة لتعرض مواقيت اليوم والصلاة القادمة والوقت المتبقي، مع إمكانية تغيير المدينة أو استخدام الموقع الحالي. كما أضيفت إعدادات تنبيهات الصلاة، مع ضرورة السماح بإشعارات المتصفح والتحقق من المواقيت المعتمدة محليًا.'},
+  {version:'سابق',category:'القبلة والتقويم والأدعية',title:'أدوات يومية في أقسام مستقلة',art:'tools',description:'أضفنا أقسامًا مستقلة لاتجاه القبلة والتقويم الهجري والأدعية. يمكن تحديد الموقع لحساب اتجاه القبلة، وعرض التاريخ الهجري عند توفر الخدمة أو باستخدام التاريخ المحلي البديل. وقد يختلف التاريخ الهجري حسب رؤية الهلال والجهة الرسمية.'},
+  {version:'سابق',category:'الحساب والإنجاز',title:'متابعة وقت الاستماع والنقاط',art:'progress',description:'يدعم التطبيق إنشاء حساب محلي وتسجيل الدخول على الجهاز نفسه، مع الاحتفاظ ببصمة كلمة المرور بدل تخزينها كنص عادي. كما يسجل وقت الاستماع ويمنح نقاطًا يومية عند الاستماع إلى آيات جديدة، ويعرض الإحصائيات في الملف الشخصي ولوحة المتصدرين.'},
+  {version:'سابق',category:'المظهر والهوية',title:'هوية زمردية وذهبية ووضعان للعرض',art:'brand',description:'تدرجت هوية دليل المسلم إلى درجات الأخضر الزمردي والذهبي، مع شعار الهلال الشفاف وتفاصيل زجاجية. وأصبح بإمكان المستخدم الاختيار بين المظهر الداكن والفاتح، مع تكييف البطاقات والأزرار وشاشات المصحف مع المظهر المختار.'},
+  {version:'سابق',category:'التثبيت والعمل دون اتصال',title:'تثبيت التطبيق على الشاشة الرئيسية',art:'install',description:'أضفنا دعم تطبيق الويب التقدمي (PWA) ليتمكن المتصفح المتوافق من تثبيت دليل المسلم على الشاشة الرئيسية. كما يستخدم التطبيق التخزين المؤقت لبعض الملفات الأساسية لتسهيل فتح الواجهة عند ضعف الاتصال، بينما تحتاج بعض الخدمات والمحتويات المتصلة بالإنترنت إلى الشبكة.'}
+ ];
+ const perPage=3,totalPages=Math.ceil(stories.length/perPage);
+ let currentPage=0,swipeStart=null;
+ const $id=id=>document.getElementById(id);
+ function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+ function art(type){
+  const common='<rect x="12" y="12" width="296" height="146" rx="22" fill="#153323" stroke="#d8b765" stroke-opacity=".38"/><circle cx="272" cy="45" r="22" fill="#d8b765" fill-opacity=".12"/><path d="M30 130h260" stroke="#d8b765" stroke-opacity=".2"/>';
+  const drawings={
+   news:'<rect x="83" y="35" width="122" height="94" rx="10" fill="#0b1b12" stroke="#e2c573" stroke-width="3"/><path d="M100 58h88m-88 15h70m-70 15h78" stroke="#f3dfa0" stroke-width="5" stroke-linecap="round"/><path d="m221 92 15 14 31-36" fill="none" stroke="#87d6a4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="54" r="18" fill="#d9bb70"/><path d="M72 43v22m-11-11h22" stroke="#153323" stroke-width="4" stroke-linecap="round"/>',
+   account:'<rect x="89" y="31" width="120" height="106" rx="16" fill="#0b1b12" stroke="#d9bb70" stroke-width="3"/><circle cx="148" cy="65" r="19" fill="#d9bb70"/><path d="M111 117c4-20 19-30 37-30s33 10 37 30" fill="#4b946b"/><path d="m218 91 13 13 29-33" fill="none" stroke="#8bd9a7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+   voice:'<rect x="130" y="30" width="44" height="76" rx="22" fill="#d9bb70"/><path d="M116 78v9a36 36 0 0 0 72 0v-9m-36 45v17m-25 0h50" fill="none" stroke="#f4dfa0" stroke-width="6" stroke-linecap="round"/><path d="M78 75h16l12-20v74l-12-20H78zm132-13q23 18 0 36m15-52q42 34 0 68" fill="none" stroke="#8bd9a7" stroke-width="5" stroke-linecap="round"/>',
+   home:'<rect x="78" y="30" width="150" height="108" rx="16" fill="#0b1b12" stroke="#d9bb70" stroke-width="3"/><rect x="94" y="47" width="118" height="24" rx="7" fill="#2d6242"/><rect x="94" y="81" width="52" height="42" rx="7" fill="#d9bb70" fill-opacity=".45"/><rect x="153" y="81" width="59" height="42" rx="7" fill="#477f5b"/><path d="M104 59h40m-39 34h30m-30 12h24m38-12h28" stroke="#f6e8bd" stroke-width="4" stroke-linecap="round"/>',
+   book:'<path d="M72 47q43-16 78 10v76q-35-26-78-10zm156 0q-43-16-78 10v76q35-26 78-10z" fill="#d9bb70" fill-opacity=".2" stroke="#f3dfa0" stroke-width="4"/><path d="M150 57v76m-61-49 41 3m-41 13 41 3m41-19 41-3m-41 16 41-3" stroke="#f3dfa0" stroke-width="4" stroke-linecap="round"/><path d="M218 35v34l-12-8-12 8V35" fill="#76bb8c" stroke="#f3dfa0" stroke-width="3"/>',
+   modes:'<rect x="65" y="48" width="62" height="80" rx="12" fill="#1b5338" stroke="#e0c477" stroke-width="3"/><rect x="130" y="29" width="62" height="99" rx="12" fill="#284c36" stroke="#e0c477" stroke-width="3"/><rect x="195" y="48" width="62" height="80" rx="12" fill="#1b5338" stroke="#e0c477" stroke-width="3"/><path d="M78 83h36m-36 13h30m-17-49v-9m-9 9h18m27 30h34m-34 13h34m-17-30v-9m-9 9h18m19 23h36m-36 13h30" stroke="#f5e5b4" stroke-width="4" stroke-linecap="round"/><circle cx="161" cy="105" r="7" fill="#d9bb70"/>',
+   compass:'<circle cx="158" cy="85" r="55" fill="#0b1b12" stroke="#d9bb70" stroke-width="4"/><circle cx="158" cy="85" r="43" fill="none" stroke="#e8d8a7" stroke-opacity=".45" stroke-width="2"/><path d="m177 54-18 38-38 18 18-38z" fill="#e4c573" stroke="#fff0bd" stroke-width="3" stroke-linejoin="round"/><circle cx="158" cy="85" r="6" fill="#fff0bd"/><path d="M158 20v12m0 106v12m-65-65h12m106 0h12" stroke="#9bd7aa" stroke-width="4" stroke-linecap="round"/>',
+   cards:'<rect x="73" y="53" width="95" height="78" rx="10" fill="#0b1b12" stroke="#d9bb70" stroke-width="3" transform="rotate(-9 73 53)"/><rect x="124" y="40" width="108" height="82" rx="10" fill="#244d34" stroke="#f0d58c" stroke-width="3"/><path d="M142 63h70m-70 14h58m-58 14h65" stroke="#f3dfa0" stroke-width="4" stroke-linecap="round"/><path d="M234 96h32v35h-32zm7-9h18v9h-18" fill="none" stroke="#9bd7aa" stroke-width="4" stroke-linejoin="round"/>',
+   leader:'<path d="M70 130h48V97H70zm60 0h48V58h-48zm60 0h48V80h-48z" fill="#d9bb70" fill-opacity=".35" stroke="#e8d59e" stroke-width="3"/><path d="m154 45 8-17 8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12z" fill="#f2d68c"/><path d="M91 88h14m-14 13h14m45-28h15m-15 13h15m45 0h15" stroke="#f5e5b4" stroke-width="4" stroke-linecap="round"/>',
+   profile:'<rect x="94" y="27" width="128" height="112" rx="18" fill="#0b1b12" stroke="#d9bb70" stroke-width="3"/><circle cx="158" cy="67" r="24" fill="#e2c477"/><path d="M116 126q7-36 42-36t42 36" fill="#4c9168"/><circle cx="230" cy="112" r="22" fill="#1c5739" stroke="#9ad5a7" stroke-width="3"/><path d="m219 112 8 8 16-18" fill="none" stroke="#f4e2ad" stroke-width="4" stroke-linecap="round"/>',
+   bookmark:'<path d="M92 30h124v112l-62-34-62 34z" fill="#0b1b12" stroke="#e4c573" stroke-width="4" stroke-linejoin="round"/><path d="M116 58h76m-76 17h76" stroke="#f1dfa9" stroke-width="5" stroke-linecap="round"/><circle cx="238" cy="55" r="24" fill="#286044" stroke="#e4c573" stroke-width="3"/><path d="M238 41v15l10 7" stroke="#fff0bd" stroke-width="4" fill="none" stroke-linecap="round"/>',
+   pages:'<path d="M83 45q37-12 70 10v79q-33-22-70-10zm150 0q-37-12-70 10v79q33-22 70-10z" fill="#244d34" stroke="#e8d59e" stroke-width="3"/><path d="M158 55v79M99 76l40 4m-40 12 40 4m37-20 40-4m-40 16 40-4" stroke="#f4dfa9" stroke-width="4" stroke-linecap="round"/><path d="m241 39 22 20-22 20" stroke="#d9bb70" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+   tasbeeh:'<circle cx="157" cy="83" r="47" fill="none" stroke="#d9bb70" stroke-width="5"/><g fill="#4c9168" stroke="#b8dfc2" stroke-width="2"><circle cx="157" cy="36" r="9"/><circle cx="190" cy="50" r="9"/><circle cx="204" cy="83" r="9"/><circle cx="190" cy="116" r="9"/><circle cx="157" cy="130" r="9"/><circle cx="124" cy="116" r="9"/><circle cx="110" cy="83" r="9"/><circle cx="124" cy="50" r="9"/></g><circle cx="157" cy="83" r="21" fill="#d9bb70" fill-opacity=".25"/><path d="M228 50v64m-13-51 13 14 13-14" stroke="#f2d78e" stroke-width="4" stroke-linecap="round"/>',
+   prayer:'<path d="M82 125V87q0-25 25-25t25 25v38m26 0V64q0-30 30-30t30 30v61m24 0V87q0-25 25-25t25 25v38" fill="#28593d" stroke="#e2c573" stroke-width="4"/><path d="M71 125h194M158 32V17m-11 10h22" stroke="#f4dfa9" stroke-width="4" stroke-linecap="round"/><circle cx="158" cy="83" r="17" fill="#0b1b12" stroke="#d9bb70" stroke-width="3"/><path d="M158 72v12l8 5" stroke="#f5e6b8" stroke-width="3" fill="none" stroke-linecap="round"/>',
+   tools:'<circle cx="115" cy="83" r="36" fill="#0b1b12" stroke="#d9bb70" stroke-width="4"/><path d="m127 58-15 30-12 20 30-15z" fill="#e4c573"/><rect x="173" y="41" width="75" height="83" rx="12" fill="#28593d" stroke="#e4c573" stroke-width="3"/><path d="M190 65h40m-40 14h30m-30 14h36" stroke="#f2e3b5" stroke-width="4" stroke-linecap="round"/>',
+   progress:'<rect x="76" y="36" width="164" height="98" rx="15" fill="#0b1b12" stroke="#d9bb70" stroke-width="3"/><path d="M98 106V88h23v18m13 0V70h23v36m13 0V54h23v52m13 0V82h23v24" stroke="#8ed0a1" stroke-width="7" fill="none" stroke-linecap="round"/><path d="m94 64 24-12 23 6 25-18" stroke="#f0d58c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+   brand:'<path d="M172 30a52 52 0 1 0 39 86A46 46 0 0 1 172 30Z" fill="#e2c573"/><rect x="95" y="27" width="130" height="120" rx="22" fill="none" stroke="#e2c573" stroke-width="3"/><path d="M127 118h66m-55-15h44" stroke="#9ad5a7" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="133" r="3" fill="#fff0bd"/>',
+   install:'<rect x="105" y="23" width="108" height="132" rx="18" fill="#0b1b12" stroke="#d9bb70" stroke-width="4"/><rect x="117" y="39" width="84" height="95" rx="8" fill="#28593d"/><path d="M147 82h24m-12-12v24m-32 29h64" stroke="#f4dfa9" stroke-width="5" stroke-linecap="round"/><path d="m224 62 18 18 18-18m-18-17v35" fill="none" stroke="#e4c573" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  return '<svg viewBox="0 0 320 170" role="img" aria-label="رسم توضيحي للخبر" focusable="false">'+common+(drawings[type]||drawings.news)+'</svg>';
+ }
+ window.renderReleaseArchivePage=function(page){
+  const list=$id('releaseNews'),viewport=$id('releaseNewsViewport');if(!list)return;
+  currentPage=Math.max(0,Math.min(totalPages-1,Number(page)||0));
+  const items=stories.slice(currentPage*perPage,(currentPage+1)*perPage);
+  list.innerHTML=items.map((story,index)=>'<article class="release-story" style="--story-index:'+index+'"><figure class="release-story-art">'+art(story.art)+'</figure><div class="release-story-copy"><div class="release-story-meta"><span>'+esc(story.category)+'</span><small>'+(story.version==='سابق'?'تطوير سابق':'الإصدار '+esc(story.version))+'</small></div><h3>'+esc(story.title)+'</h3><p>'+esc(story.description)+'</p></div></article>').join('');
+  const indicator=$id('releasePageIndicator');if(indicator)indicator.textContent=(currentPage+1).toLocaleString('ar-EG')+' / '+totalPages.toLocaleString('ar-EG');
+  const prev=$id('releasePrev'),next=$id('releaseNext');if(prev)prev.disabled=currentPage===0;if(next)next.disabled=currentPage===totalPages-1;
+  const dots=$id('releasePageDots');if(dots)dots.innerHTML=Array.from({length:totalPages},(_,i)=>'<button type="button" class="'+(i===currentPage?'active':'')+'" onclick="renderReleaseArchivePage('+i+')" aria-label="الانتقال إلى الصفحة '+(i+1)+'" aria-current="'+(i===currentPage?'page':'false')+'"></button>').join('');
+  if(viewport){viewport.scrollTop=0;viewport.classList.remove('release-turn-next','release-turn-prev');void viewport.offsetWidth;viewport.classList.add('release-turn-next')}
+ };
+ window.changeReleaseArchivePage=function(delta){window.renderReleaseArchivePage(currentPage+Number(delta||0))};
+ const viewport=$id('releaseNewsViewport');
+ if(viewport){
+  viewport.addEventListener('touchstart',event=>{if(event.touches&&event.touches.length===1)swipeStart={x:event.touches[0].clientX,y:event.touches[0].clientY}},{passive:true});
+  viewport.addEventListener('touchend',event=>{if(!swipeStart||!event.changedTouches||!event.changedTouches[0])return;const dx=event.changedTouches[0].clientX-swipeStart.x,dy=event.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25)window.changeReleaseArchivePage(dx>0?-1:1)},{passive:true});
+ }
+})();
+</script>
 <script>
 let mushafPickerTab='surah';
 function setMushafPickerTab(tab){
