@@ -1974,7 +1974,7 @@ function readQuranCache(kind,id){try{const raw=localStorage.getItem('dalil_quran
 function writeQuranCache(kind,id,data){try{localStorage.setItem('dalil_quran_'+kind+'_'+id,JSON.stringify({saved:Date.now(),data}));const prefix='dalil_quran_'+kind+'_';const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));if(keys.length>18){keys.map(k=>({key:k,time:(JSON.parse(localStorage.getItem(k)||'{}').saved||0)})).sort((a,b)=>a.time-b.time).slice(0,keys.length-18).forEach(x=>localStorage.removeItem(x.key))}}catch(e){}}
 async function fetchQuranJson(path,validator){const controllers=[];const tasks=QURAN_API_BASES.map(base=>(async()=>{const controller=new AbortController();controllers.push(controller);const timer=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(base+path,{signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(validator&&!validator(data))throw new Error('بيانات غير مكتملة');return data}catch(error){throw error}finally{clearTimeout(timer)}})());try{return await Promise.any(tasks)}catch(error){throw new Error('تعذر الوصول إلى مصادر القرآن')}finally{controllers.forEach(c=>c.abort())}}
 
-let mushafCurrentPage=604,mushafSpreadStart=604,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0,mushafMode='reading',mushafMemorizeSession=null,mushafRecognition=null,mushafRecognitionRestartTimer=null,mushafRecognitionSilenceTimer=null,mushafMemorizeSessionToken=0;
+let mushafCurrentPage=604,mushafSpreadStart=604,mushafBusy=false,mushafTurning=false,mushafHistoryActive=false,mushafPointerState=null,mushafReturnNavPage='home',mushafSelectedAyah=null,mushafSelectedPage=1,mushafActiveReciter=null,mushafAutoChain=false,mushafAudioToken=0,mushafRepeatCount=0,mushafRepeatRemaining=0,mushafMode='reading',mushafMemorizeSession=null,mushafRecognition=null,mushafRecognitionRestartTimer=null,mushafRecognitionSilenceTimer=null,mushafMemorizeSessionToken=0,mushafRecitationModeActive=false;
 try{if(localStorage.getItem('dalil_mushaf_order')!=='reverse-v1'){const oldPage=Number(localStorage.getItem('dalil_mushaf_last_page'));const reversedPage=oldPage>=1&&oldPage<=604?605-oldPage:604;localStorage.setItem('dalil_mushaf_last_page',String(reversedPage));localStorage.setItem('dalil_mushaf_order','reverse-v1')}}catch(e){}
 const MUSHAF_PAGE_BASES=[
  'https://cdn.jsdelivr.net/gh/MoKhawatmi/tajweed-mushaf-verse-maps@master/Quran%20Pages%20Images/p_',
@@ -2058,7 +2058,7 @@ function renderMushafAyahHits(page,layer){
  const ns='http://www.w3.org/2000/svg',fragment=document.createDocumentFragment();
  verses.forEach(verse=>{
   const group=document.createElementNS(ns,'g');
-  group.setAttribute('class','mushaf-ayah-hit');
+  group.setAttribute('class','mushaf-ayah-hit'+(mushafMemorizeSession&&mushafMemorizeSession.type==='recitation'&&mushafMemorizeSession.heard&&mushafMemorizeSession.heard.has(Number(verse.ayah))?' heard':''));
   group.setAttribute('data-ayah',String(verse.ayah));
   group.setAttribute('data-page',String(page));
   group.setAttribute('role','button');
@@ -2349,7 +2349,8 @@ function toggleMushafChrome(force){
 function setMushafAyahHighlight(number,state){
  document.querySelectorAll('.mushaf-ayah-hit').forEach(hit=>{
   const selected=Number(hit.dataset.ayah)===Number(number);
-  hit.classList.toggle('selected',selected&&state!=='none');
+  if(selected&&state==='heard')hit.classList.add('heard');
+  hit.classList.toggle('selected',selected&&state!=='none'&&state!=='heard');
   hit.classList.toggle('playing',selected&&state==='playing');
  });
 }
@@ -2510,8 +2511,8 @@ function setupMushafPageTurn(){
 }
 function chooseMushafAyah(number,page){
  number=Number(number);page=Number(page);if(!number||!page)return;
- if(mushafMode==='memorize'&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('الحفظ مستمر في الصفحة التي بدأت منها؛ أنهِ وضع الحفظ لاختيار آية أخرى.');return}
- mushafSelectedAyah=number;mushafSelectedPage=page;mushafAutoChain=false;mushafAudioToken++;
+ if((mushafMode==='memorize'||mushafMode==='recitation')&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('أنهِ الجلسة الحالية أولًا لاختيار آية أخرى.');return}
+ mushafSelectedAyah=number;mushafSelectedPage=page;mushafAutoChain=false;mushafAudioToken++;if(mushafRecitationModeActive)updateMushafRecitationRange();
  const audio=$('mushafAudio');if(audio){audio.onended=null;audio.onerror=null;audio.onplaying=null;audio.onpause=null;audio.pause();audio.removeAttribute('src');audio.load()}
  setMushafAyahHighlight(number,'selected');
  const button=$('mushafPlaybackToggle');if(button){button.disabled=false;button.textContent='▶';button.setAttribute('aria-label','تشغيل التلاوة');button.title='تشغيل التلاوة'}
@@ -2636,14 +2637,20 @@ function updateMushafModeMenu(){
 }
 function setMushafMemorizeDockStatus(message){
  const status=$('mushafMemorizeStatus');
- if(status){status.textContent=message;status.hidden=!mushafMemorizeSession}
+ if(status){status.textContent=message;status.hidden=!(mushafMemorizeSession||mushafRecitationModeActive)}
 }
 function updateMushafMemorizeDock(){
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus'),session=mushafMemorizeSession,reader=$('mushafReader');
- const visible=!!session;
+ const visible=!!session||mushafRecitationModeActive;
+ const recitation=mushafRecitationModeActive||(session&&session.type==='recitation');
  if(dock)dock.hidden=!visible;
  if(status)status.hidden=!visible;
- if(reader)reader.classList.toggle('mushaf-memorize-active',visible);
+ if(reader){reader.classList.toggle('mushaf-memorize-active',visible);reader.classList.toggle('mushaf-recit-mode',!!recitation)}
+ const recitationControls=$('mushafRecitationControls'),audioControls=$('mushafAudioMemorizeControls'),title=$('mushafMemorizeTitle');
+ if(recitationControls)recitationControls.hidden=!recitation;
+ if(audioControls)audioControls.hidden=!!recitation;
+ if(title)title.textContent=recitation?'التسميع الصوتي':'الحفظ الصوتي';
+ if(recitation)updateMushafRecitationRange();
 }
 async function setMushafMode(mode){
  closeMushafModeMenu();
@@ -2658,6 +2665,26 @@ async function setMushafMode(mode){
    mushafSelectedAyah=Number(start);mushafSelectedPage=mushafCurrentPage;
    await playMushafAyah(start,getSelectedMushafReciter(),false);showToast('بدأ وضع السماع بالقارئ المختار');
   }catch(error){showToast('تعذر تجهيز آيات الصفحة؛ حاول مرة أخرى')}
+  return;
+ }
+ if(mode==='recitation'){
+  if(mushafMode==='recitation'&&mushafRecitationModeActive){showToast('وضع التسميع جاهز. حدد عدد الآيات ثم ابدأ.');updateMushafRecitationRange();return}
+  stopMushafMemorize();stopMushafRecitation();
+  const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognitionCtor){showToast('التعرّف الصوتي على العربية غير مدعوم في هذا المتصفح. جرّب Chrome حديثًا.');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){showToast('الميكروفون غير متاح. افتح التطبيق عبر اتصال آمن واسمح بإذن الميكروفون.');return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(track=>track.stop());
+   await loadMushafCoordinates();
+   mushafMode='recitation';mushafRecitationModeActive=true;mushafMemorizeSession=null;
+   updateMushafModeMenu();updateMushafMemorizeDock();updateMushafRecitationRange();
+   const start=mushafSelectedPage===mushafCurrentPage&&mushafSelectedAyah?mushafSelectedAyah:((mushafCoordsByPage.get(mushafCurrentPage)||[]).slice().sort((a,b)=>a.ayah-b.ayah)[0]?.ayah||null);
+   if(start){mushafSelectedAyah=Number(start);mushafSelectedPage=mushafCurrentPage;setMushafAyahHighlight(start,'selected')}
+   setMushafMemorizeDockStatus('حدد آية من المصحف، واختر عدد الآيات، ثم اضغط ابدأ التسميع.');
+  }catch(error){
+   mushafMode='reading';mushafRecitationModeActive=false;updateMushafModeMenu();updateMushafMemorizeDock();
+   showToast(error&&error.name==='NotAllowedError'?'لم يتم السماح باستخدام الميكروفون.':'تعذر تجهيز وضع التسميع. تحقق من الميكروفون والاتصال.');
+  }
   return;
  }
  if(mode==='memorize'){
@@ -2698,6 +2725,133 @@ function mushafTextSimilarity(expected,heard){
  const prev=new Array(b.length+1);for(let j=0;j<=b.length;j++)prev[j]=j;
  for(let i=1;i<=a.length;i++){let diagonal=prev[0];prev[0]=i;for(let j=1;j<=b.length;j++){const old=prev[j],cost=a[i-1]===b[j-1]?0:1;prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diagonal+cost);diagonal=old}}
  return 1-prev[b.length]/Math.max(a.length,b.length);
+}
+function getMushafRecitationStart(){
+ if(mushafSelectedAyah&&mushafSelectedPage===mushafCurrentPage)return Number(mushafSelectedAyah);
+ const list=(mushafCoordsByPage.get(mushafCurrentPage)||[]).slice().sort((a,b)=>a.ayah-b.ayah);
+ return list.length?Number(list[0].ayah):null;
+}
+function updateMushafRecitationRange(){
+ const label=$('mushafRecitationRangeLabel'),countSelect=$('mushafRecitationCount');
+ if(!label||!countSelect)return;
+ const start=getMushafRecitationStart(),count=Math.max(1,Math.min(30,Number(countSelect.value)||5));
+ if(!start){label.textContent='حدد آية من المصحف لتحديد البداية.';return}
+ const end=Math.min(6236,start+count-1);
+ label.textContent='من الآية '+start.toLocaleString('ar-EG')+' إلى الآية '+end.toLocaleString('ar-EG')+' — '+(end-start+1).toLocaleString('ar-EG')+' آيات';
+}
+function setMushafRecitationHeard(text,state){
+ const box=$('mushafRecitationHeard');if(!box)return;
+ box.textContent=text||'';box.className='mushaf-recitation-heard'+(state?' '+state:'');
+}
+async function startMushafRecitationSession(){
+ if(!mushafRecitationModeActive)return;
+ const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognitionCtor){setMushafMemorizeDockStatus('التعرّف الصوتي غير مدعوم في هذا المتصفح.');return}
+ const start=getMushafRecitationStart();
+ if(!start){setMushafMemorizeDockStatus('حدد آية من المصحف أولًا بالضغط عليها.');return}
+ const count=Math.max(1,Math.min(30,Number($('mushafRecitationCount')?.value)||5));
+ const end=Math.min(6236,start+count-1);
+ try{
+  await loadMushafCoordinates();
+  const firstPage=mushafPageByAyah.get(start),lastPage=mushafPageByAyah.get(end);
+  if(!firstPage||!lastPage)throw new Error('تعذر تحديد صفحات الآيات المختارة.');
+  const pages=[];
+  for(let page=firstPage;page<=lastPage;page++){
+   const data=await fetchMushafPageVerses(page);pages.push(...(data.ayahs||[]));
+  }
+  const verses=pages.filter(item=>Number(item.number)>=start&&Number(item.number)<=end).sort((a,b)=>Number(a.number)-Number(b.number));
+  if(verses.length!==end-start+1)throw new Error('لم تكتمل آيات النطاق المختار. حاول مرة أخرى.');
+  stopMushafRecitation();
+  mushafMemorizeSession={id:++mushafMemorizeSessionToken,type:'recitation',active:true,page:firstPage,verses,index:0,heard:new Set(),partialText:'',processing:false};
+  mushafMode='recitation';mushafRecitationModeActive=true;
+  mushafSelectedAyah=start;mushafSelectedPage=firstPage;
+  if(mushafCurrentPage!==firstPage)await loadMushafSpread(firstPage,true);
+  setMushafAyahHighlight(start,'selected');updateMushafModeMenu();updateMushafMemorizeDock();
+  setMushafRecitationHeard('ابدأ القراءة من الآية المحددة. سيظهر النص الذي يلتقطه الميكروفون هنا.');
+  setMushafMemorizeDockStatus('جاهز للتسميع من '+start.toLocaleString('ar-EG')+' إلى '+end.toLocaleString('ar-EG')+'. اقرأ بوضوح.');
+  startMushafRecitationRecognition();
+ }catch(error){
+  setMushafMemorizeDockStatus(error.message||'تعذر تجهيز آيات التسميع.');
+  setMushafRecitationHeard('تعذر تجهيز النطاق. حاول مرة أخرى.','error');
+ }
+}
+async function acceptMushafRecitationVerse(session,heard){
+ if(!session||!session.active||session!==mushafMemorizeSession||session.processing)return;
+ const current=session.verses[session.index];if(!current)return;
+ session.processing=true;
+ const expected=String(current.text||'');
+ const combined=[session.partialText,heard].filter(Boolean).join(' ').trim();
+ const expectedNorm=normalizeMushafSpeech(expected),combinedNorm=normalizeMushafSpeech(combined);
+ const best=Math.max(mushafTextSimilarity(expected,heard),mushafTextSimilarity(expected,combined));
+ const isPrefix=combinedNorm.length>=8&&expectedNorm.startsWith(combinedNorm);
+ const isContained=combinedNorm.length>=12&&expectedNorm.includes(combinedNorm);
+ if(best>=0.84||combinedNorm===expectedNorm||combinedNorm.includes(expectedNorm)){
+  const accepted=Number(current.number);
+  session.heard.add(accepted);session.partialText='';
+  const visiblePage=mushafPageByAyah.get(accepted)||mushafCurrentPage;
+  if(visiblePage===mushafCurrentPage)setMushafAyahHighlight(accepted,'heard');
+  setMushafRecitationHeard('ممتاز! تم تسميع الآية '+accepted.toLocaleString('ar-EG')+' بنجاح.','good');
+  session.index++;
+  if(session.index>=session.verses.length){
+   session.active=false;cancelMushafRecognition();
+   setMushafMemorizeDockStatus('ما شاء الله! انتهيت من تسميع كل الآيات المختارة. يمكنك إنهاء الوضع أو اختيار نطاق جديد.');
+   session.processing=false;return;
+  }
+  const next=session.verses[session.index],nextNumber=Number(next.number),nextPage=mushafPageByAyah.get(nextNumber)||session.page;
+  mushafSelectedAyah=nextNumber;mushafSelectedPage=nextPage;
+  if(nextPage!==mushafCurrentPage)await loadMushafSpread(nextPage,true);
+  setMushafAyahHighlight(nextNumber,'selected');
+  setMushafRecitationHeard('ممتاز! الآية السابقة صحيحة. أكمل الآية '+nextNumber.toLocaleString('ar-EG')+'.','good');
+  setMushafMemorizeDockStatus('تم تسميع '+session.heard.size.toLocaleString('ar-EG')+' من '+session.verses.length.toLocaleString('ar-EG')+' آيات. تابع القراءة.');
+ }else if(isPrefix||isContained||combinedNorm.length<12){
+  session.partialText=combined;
+  setMushafRecitationHeard('سمعنا جزءًا: '+combined,'');
+  setMushafMemorizeDockStatus('سمعت جزءًا من الآية. كمّل القراءة، ولم يتم احتسابها بعد.');
+ }else{
+  session.partialText='';
+  setMushafRecitationHeard('خلط في الآية '+Number(current.number).toLocaleString('ar-EG')+': '+heard,'error');
+  setMushafMemorizeDockStatus('فيه اختلاف في الكلمات. راجع الآية وحاول مرة ثانية.');
+ }
+ session.processing=false;
+}
+function startMushafRecitationRecognition(){
+ const session=mushafMemorizeSession;
+ if(!session||!session.active||session.type!=='recitation'){setMushafMemorizeDockStatus('اضغط «ابدأ التسميع» وحدد عدد الآيات أولًا.');return}
+ const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognitionCtor){setMushafMemorizeDockStatus('التعرّف الصوتي على العربية غير مدعوم في هذا المتصفح.');return}
+ cancelMushafRecognition();
+ const recognition=new SpeechRecognitionCtor();mushafRecognition=recognition;
+ recognition.lang='ar-EG';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=3;
+ recognition.onstart=()=>{
+  if(mushafRecognition!==recognition||!session.active)return;
+  setMushafMemorizeDockStatus('الميكروفون يعمل. اقرأ الآية الحالية بصوت واضح.');
+ };
+ recognition.onresult=event=>{
+  if(mushafRecognition!==recognition||!session.active||session!==mushafMemorizeSession||session.processing)return;
+  let interim='',finalText='';
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   const result=event.results[i];if(!result||!result[0])continue;
+   const transcript=String(result[0].transcript||'').trim();if(!transcript)continue;
+   if(result.isFinal)finalText=transcript;else interim=transcript;
+  }
+  if(interim){
+   setMushafRecitationHeard('أسمعك: '+interim,'');
+   setMushafMemorizeDockStatus('ممتاز، كمّل الآية. يظهر النص هنا أثناء التسميع.');
+  }
+  if(finalText)acceptMushafRecitationVerse(session,finalText);
+ };
+ recognition.onerror=event=>{
+  if(mushafRecognition!==recognition||!session.active)return;
+  const messages={'not-allowed':'إذن الميكروفون غير مسموح. فعّله من إعدادات المتصفح.','audio-capture':'لم يتم العثور على ميكروفون.','network':'التعرّف الصوتي يحتاج اتصالًا بالإنترنت.','language-not-supported':'خدمة التعرف لا تدعم العربية على هذا المتصفح.','no-speech':'لم أسمع صوتًا. ابدأ القراءة مرة أخرى.'};
+  setMushafMemorizeDockStatus(messages[event.error]||'تعذر التقاط الصوت. اضغط إعادة تشغيل الميكروفون.');
+ };
+ recognition.onend=()=>{
+  if(mushafRecognition===recognition)mushafRecognition=null;
+  if(!session.active||session!==mushafMemorizeSession||session.processing)return;
+  setTimeout(()=>{if(session.active&&session===mushafMemorizeSession&&!mushafRecognition)startMushafRecitationRecognition()},450);
+ };
+ try{recognition.start();setMushafMemorizeDockStatus('ابدأ التسميع الآن. اقرأ الآية المحددة.')}
+ catch(error){mushafRecognition=null;setMushafMemorizeDockStatus('تعذر تشغيل الميكروفون. اضغط إعادة تشغيل الميكروفون.')}
 }
 function startMushafSpeechRecognition(){
  const session=mushafMemorizeSession;if(!session||!session.active)return;
@@ -2788,8 +2942,11 @@ function repeatMushafMemorizeAyah(){
 }
 function stopMushafMemorize(){
  if(mushafMemorizeSession)mushafMemorizeSession.active=false;
- mushafMemorizeSession=null;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
- const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;$('mushafReader')?.classList.remove('mushaf-memorize-active');closeMushafModeMenu();updateMushafModeMenu();
+ mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
+ document.querySelectorAll('.mushaf-ayah-hit.heard').forEach(hit=>hit.classList.remove('heard'));
+ const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
+ $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode');closeMushafModeMenu();updateMushafModeMenu();
+ const heard=$('mushafRecitationHeard');if(heard){heard.textContent='النص الذي يسمعه التطبيق سيظهر هنا.';heard.className='mushaf-recitation-heard'}
 }
 
 (function bindMushafAyahAndPageEvents(){
@@ -2920,7 +3077,7 @@ function showPrayer(t,city){
  $('prayerDetails').innerHTML=arr.map(p=>'<div class="list-item"><b>'+p.n+'</b><strong style="color:var(--gold2)">'+p.time+'</strong></div>').join('');
  updateNextPrayer(arr);
  if(city&&$('prayerCity'))$('prayerCity').textContent=city;
- if(typeof Notification!=='undefined'&&Notification.permission==='granted')schedulePrayerNotifications(t,city||$('prayerCity')?.textContent||'القاهرة');
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&prayerNotificationsEnabled())schedulePrayerNotifications(t,city||$('prayerCity')?.textContent||'القاهرة');
 }
 function updateNextPrayer(arr){const now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes();let next=null,minutes=0;for(const p of arr){const parts=p.time24.split(':').map(Number);if(parts.length!==2||parts.some(Number.isNaN))continue;const at=parts[0]*60+parts[1];if(at>nowMinutes){next=p;minutes=at-nowMinutes;break}}if(!next&&arr.length){next=arr[0];const parts=next.time.split(':').map(Number);minutes=(24-nowMinutes)+(parts[0]*60+parts[1])}if(!next)return;$('nextPrayerName').textContent=next.n;$('nextPrayerTime').textContent=next.time;const hours=Math.floor(minutes/60),mins=minutes%60;$('nextPrayerLeft').textContent=hours?'متبقي '+hours+' س '+mins+' د':'متبقي '+mins+' دقيقة'}
 function getLocationPrayer(){
@@ -2991,33 +3148,44 @@ async function showDalilNotification(title,body,tag){
   try{new Notification(title,options);return true}catch(e){return false}
  }
 }
-function schedulePrayerNotifications(timings,city){
+function prayerNotificationsEnabled(){
+ try{return localStorage.getItem('dalil_prayer_notifications_enabled')==='1'}catch(e){return false}
+}
+function updatePrayerNotificationUI(){
+ const button=$('prayerNotifyButton'),status=$('prayerNotificationStatus');
+ const enabled=prayerNotificationsEnabled()&&typeof Notification!=='undefined'&&Notification.permission==='granted';
+ if(button){button.textContent=enabled?'إيقاف تنبيهات الصلاة':'تفعيل تنبيهات الصلاة';button.classList.toggle('active',enabled);button.setAttribute('aria-pressed',enabled?'true':'false')}
+ if(status){status.textContent=enabled?'التنبيهات مفعّلة لهذا الجهاز':'التنبيهات غير مفعّلة';status.classList.toggle('enabled',enabled)}
+}
+function clearPrayerNotificationTimers(){
  prayerNotificationTimers.forEach(timer=>clearTimeout(timer));prayerNotificationTimers=[];
- if(!timings||!('Notification'in window)||Notification.permission!=='granted')return;
- const now=Date.now(),jobs=[];
- for(let dayOffset=0;dayOffset<=0;dayOffset++){
-  const day=new Date();day.setDate(day.getDate()+dayOffset);
-  prayerNames.forEach(([key,name])=>{
-   const time=cleanTime(timings[key]),parts=time.split(':').map(Number);
-   if(parts.length!==2||parts.some(v=>!Number.isFinite(v))||parts[0]>23||parts[1]>59)return;
-   const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),parts[0],parts[1],0,0);
-   if(at.getTime()<=now+1500)return;
-   jobs.push({key,name,at,dateKey:prayerLocalDateKey(day)});
-  });
- }
+}
+function schedulePrayerNotifications(timings,city){
+ clearPrayerNotificationTimers();
+ if(!timings||!('Notification'in window)||Notification.permission!=='granted'||!prayerNotificationsEnabled())return;
+ const now=Date.now(),jobs=[],day=new Date();
+ prayerNames.forEach(([key,name])=>{
+  const raw=cleanTime24(timings[key]),parts=raw.split(':').map(Number);
+  if(parts.length!==2||parts.some(v=>!Number.isFinite(v))||parts[0]<0||parts[0]>23||parts[1]<0||parts[1]>59)return;
+  const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),parts[0],parts[1],0,0);
+  if(at.getTime()<=now+1200)return;
+  jobs.push({key,name,at,dateKey:prayerLocalDateKey(day)});
+ });
  jobs.forEach(job=>{
-  const delay=job.at.getTime()-Date.now();
+  const delay=Math.max(0,job.at.getTime()-Date.now());
   const timer=setTimeout(async()=>{
    const notifyKey='dalil_prayer_notice_'+encodeURIComponent(city||'القاهرة')+'_'+job.dateKey+'_'+job.key;
    try{if(localStorage.getItem(notifyKey)==='1')return}catch(e){}
-   if(Date.now()-job.at.getTime()>30*60*1000)return;
-   const shown=await showDalilNotification('الصلاة','حان الآن وقت صلاة '+job.name,notifyKey);
+   const lateBy=Date.now()-job.at.getTime();
+   if(lateBy>20*60*1000)return;
+   const shown=await showDalilNotification('حان وقت الصلاة','حان الآن وقت صلاة '+job.name+' في '+(city||'مدينتك')+'. تقبّل الله طاعتك.',notifyKey);
    if(shown){try{localStorage.setItem(notifyKey,'1')}catch(e){}}
-  },Math.max(0,delay));
+  },delay);
   prayerNotificationTimers.push(timer);
  });
  const midnight=new Date();midnight.setHours(24,0,5,0);
  const refresh=setTimeout(()=>{
+  if(!prayerNotificationsEnabled())return;
   if(city==='موقعك الحالي')getLocationPrayer();
   else{
    const cityInput=$('cityInput');if(cityInput&&city)cityInput.value=city;
@@ -3028,25 +3196,47 @@ function schedulePrayerNotifications(timings,city){
 }
 async function requestNotifications(){
  if(!('Notification'in window)){showToast('المتصفح لا يدعم الإشعارات');return}
+ if(prayerNotificationsEnabled()){
+  try{localStorage.setItem('dalil_prayer_notifications_enabled','0')}catch(e){}
+  clearPrayerNotificationTimers();updatePrayerNotificationUI();
+  setPrayerStatus('تم إيقاف تنبيهات الصلاة على هذا الجهاز.');
+  showToast('تم إيقاف تنبيهات الصلاة');return;
+ }
  try{
   let permission=Notification.permission;
   if(permission!=='granted')permission=await Notification.requestPermission();
-  if(permission!=='granted'){showToast('لم يتم السماح بالإشعارات');return}
-  const testShown=await showDalilNotification('دليل المسلم','تم تفعيل الإشعارات التجريبية بنجاح. ستصلك تنبيهات عند دخول أوقات الصلاة.','dalil-test-'+Date.now());
-  showToast(testShown?'تم إرسال إشعار تجريبي':'تعذر عرض الإشعار التجريبي على هذا المتصفح');
-  const cached=readPrayerCache();
-  if(cached&&cached.timings){
-   if($('prayerCity'))$('prayerCity').textContent=cached.city||'القاهرة';
-   showPrayer(cached.timings,cached.city||'القاهرة');
-  }else{
-   await loadPrayerByCity();
+  if(permission!=='granted'){
+   setPrayerStatus(permission==='denied'?'الإشعارات محظورة من إعدادات المتصفح. افتح إعدادات الموقع واسمح بها.':'لم يتم منح إذن الإشعارات.');
+   showToast('اسمح بالإشعارات من المتصفح أولًا');updatePrayerNotificationUI();return;
   }
-  setPrayerStatus('الإشعارات مفعّلة؛ سيتم التنبيه عند دخول كل صلاة أثناء تشغيل التطبيق.');
- }catch(error){showToast('تعذر تفعيل الإشعارات على هذا المتصفح')}
+  try{localStorage.setItem('dalil_prayer_notifications_enabled','1')}catch(e){}
+  const testShown=await showDalilNotification('دليل المسلم','تم تفعيل إشعارات الصلاة. سننبهك عند دخول كل صلاة.','dalil-test-'+Date.now());
+  await loadPrayerByCity();
+  const cache=readPrayerCache();
+  if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
+  updatePrayerNotificationUI();
+  setPrayerStatus('التنبيهات مفعّلة. ستظهر عند دخول أوقات الصلاة ما دام التطبيق مفتوحًا أو يعمل في الخلفية.');
+  showToast(testShown?'تم التفعيل وإرسال إشعار تجريبي':'تم حفظ التفعيل؛ تحقق من إذن الإشعارات في المتصفح.');
+ }catch(error){
+  try{localStorage.setItem('dalil_prayer_notifications_enabled','0')}catch(e){}
+  updatePrayerNotificationUI();setPrayerStatus('تعذر تجهيز التنبيهات. تحقق من اتصال الإنترنت وإذن الإشعارات.');
+  showToast('تعذر تفعيل إشعارات الصلاة');
+ }
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden||!prayerNotificationsEnabled()||!('Notification'in window)||Notification.permission!=='granted')return;
+ const cache=readPrayerCache();
+ if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
+ if(!cache||Date.now()-Number(cache.saved||0)>6*60*60*1000)loadPrayerByCity();
+});
+window.addEventListener('focus',()=>{
+ if(!prayerNotificationsEnabled())return;
+ const cache=readPrayerCache();if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة');
+});
 function clearData(){if(confirm('هل أنت متأكد؟ سيتم حذف تقدم المسبحة والإعدادات المحفوظة.')){['dalil_count','dalil_total','dalil_zikr','dalil_vibrate'].forEach(k=>localStorage.removeItem(k));count=0;total=0;$('count').textContent=0;$('totalCount').textContent=0;showToast('تم مسح البيانات المحلية')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else showToast('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية')}
 try{init()}catch(startError){console.error('App initialization error:',startError)}
+setTimeout(updatePrayerNotificationUI,0);
 
 if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -3062,6 +3252,7 @@ if('serviceWorker'in navigator){
  },{once:true});
 }
 </script>
+document.addEventListener('pageshow',()=>{if(prayerNotificationsEnabled()){const cache=readPrayerCache();if(cache&&cache.timings)schedulePrayerNotifications(cache.timings,cache.city||'القاهرة')}});
 <script src="./account.js"></script>
 
 <script>
