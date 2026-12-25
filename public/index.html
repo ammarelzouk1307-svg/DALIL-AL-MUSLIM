@@ -2500,6 +2500,64 @@ body[data-theme="light"] .qibla-sensor-card small,body[data-theme="light"] .qibl
 body[data-theme="light"] .qibla-sensor-card strong{color:#805a0d}
 @media(prefers-reduced-motion:reduce){.qibla-sensor-light.active{animation:none}}
 </style>
+
+<style id="dalil-ai-assistant-v1">
+.assistant-panel{padding:clamp(12px,3vw,22px)!important;overflow:hidden}
+.assistant-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.assistant-avatar{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border:1px solid #d8b7658a;border-radius:16px;background:linear-gradient(145deg,#d8b76538,#1a614433);box-shadow:inset 0 1px #fff2,0 8px 20px #0003}
+.assistant-avatar svg{width:27px;height:27px;fill:#f0d486;stroke:#fff0bd;stroke-width:.7}
+.assistant-head-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;text-align:right}
+.assistant-head-copy b{font-size:13px;color:#f7e6ba}
+.assistant-head-copy small{font-size:9px;color:#aebda8}
+.assistant-head-copy small i{display:inline-block;width:7px;height:7px;margin-left:4px;border-radius:50%;background:#4bd995;box-shadow:0 0 9px #4bd995}
+.assistant-new-btn{padding:8px 10px;border:1px solid #d8b76566;border-radius:11px;background:#d8b76513;color:#f0d58e;font-size:9px;font-weight:800;white-space:nowrap}
+.assistant-disclaimer{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;margin-bottom:13px;border:1px solid #d8b76538;border-radius:13px;background:#d8b7650c}
+.assistant-disclaimer>span{color:#e6c56f;font-size:17px;line-height:1.3}
+.assistant-disclaimer p{margin:0;color:#cfc3a4;font-size:10px;line-height:1.8}
+.assistant-suggestions{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.assistant-suggestions button{flex:0 0 auto;padding:8px 10px;border:1px solid #d8b7654d;border-radius:999px;background:linear-gradient(120deg,#d8b76517,#1b76501b);color:#efdda9;font-size:9px;font-weight:700}
+.assistant-messages{display:flex;flex-direction:column;gap:12px;min-height:245px;max-height:min(49vh,520px);overflow:auto;padding:13px 9px;margin:0 0 11px;border:1px solid #d8b7652b;border-radius:16px;background:radial-gradient(circle at 50% 0,#24523855,transparent 55%),#07180f;scroll-behavior:smooth}
+.assistant-welcome{max-width:330px;margin:auto;text-align:center;padding:18px 10px;color:#e8ddb9}
+.assistant-welcome>div{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 11px;border:1px solid #d8b76566;border-radius:17px;color:#f1d58a;font-size:25px;background:#d8b76512}
+.assistant-welcome>b{display:block;color:#f6e4b8;font-size:14px}
+.assistant-welcome p{margin:8px 0;color:#c8c1a8;font-size:10px;line-height:1.9}
+.assistant-welcome small{color:#9eaf9e;font-size:9px}
+.assistant-message{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:94%}
+.assistant-message.user{align-self:flex-end;align-items:flex-end}
+.assistant-message.assistant{align-self:flex-start}
+.assistant-message-label{padding:0 5px;color:#a6b9a8;font-size:8px}
+.assistant-bubble{padding:10px 12px;border:1px solid #d8b76532;border-radius:15px 15px 15px 4px;background:linear-gradient(145deg,#1d3d2a,#11271a);color:#f0e6c9;font-size:12px;line-height:2;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-message.user .assistant-bubble{border-color:#d8b76565;border-radius:15px 15px 4px 15px;background:linear-gradient(145deg,#4c3d1d,#2d321d);color:#fff0c9}
+.assistant-message.typing .assistant-bubble{padding:13px 15px}
+.assistant-typing-dots{display:flex;align-items:center;gap:5px;min-width:54px}
+.assistant-typing-dots i{width:6px;height:6px;border-radius:50%;background:#e2c474;animation:assistantTyping 1s ease-in-out infinite}
+.assistant-typing-dots i:nth-child(2){animation-delay:.15s}.assistant-typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes assistantTyping{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.assistant-status{min-height:17px;margin:0 2px 8px;color:#aeb99f;font-size:9px;line-height:1.7}
+.assistant-composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid #d8b7658a;border-radius:17px;background:linear-gradient(120deg,#183526,#0b1b12);box-shadow:inset 0 1px #ffffff10,0 8px 24px #0003}
+.assistant-composer textarea{display:block;flex:1;min-width:0;min-height:42px;max-height:118px;resize:vertical;padding:11px 10px;border:0;outline:0;background:transparent;color:#fff0c8;font-family:inherit;font-size:12px;line-height:1.7}
+.assistant-composer textarea::placeholder{color:#9eaf9e}
+.assistant-composer button{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border:1px solid #f2d78c;border-radius:14px;background:linear-gradient(145deg,#f1d78f,#b48736);color:#142317;box-shadow:0 5px 14px #0003;transition:transform .2s,opacity .2s}
+.assistant-composer button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.assistant-composer button:active{transform:scale(.95)}
+.assistant-composer button:disabled{opacity:.5;cursor:wait}
+.assistant-footer-note{margin:8px 3px 0;color:#8c9e8b;font-size:8px;line-height:1.6}
+body[data-theme="light"] .assistant-head-copy b,body[data-theme="light"] .assistant-disclaimer p,body[data-theme="light"] .assistant-welcome>b{color:#533d12}
+body[data-theme="light"] .assistant-head-copy small,body[data-theme="light"] .assistant-status,body[data-theme="light"] .assistant-footer-note{color:#806d43}
+body[data-theme="light"] .assistant-disclaimer{background:#fff7df;border-color:#dec98f}
+body[data-theme="light"] .assistant-new-btn,body[data-theme="light"] .assistant-suggestions button{color:#76520d;background:#fff7df;border-color:#dec98f}
+body[data-theme="light"] .assistant-messages{background:radial-gradient(circle at 50% 0,#eedca955,transparent 55%),#fffaf0;border-color:#dec98f}
+body[data-theme="light"] .assistant-welcome,body[data-theme="light"] .assistant-welcome p{color:#705d38}
+body[data-theme="light"] .assistant-welcome small{color:#87764e}
+body[data-theme="light"] .assistant-message-label{color:#796a49}
+body[data-theme="light"] .assistant-bubble{background:linear-gradient(145deg,#fff4d9,#f3e5c4);color:#49350f;border-color:#dfc98e}
+body[data-theme="light"] .assistant-message.user .assistant-bubble{background:linear-gradient(145deg,#e8d7a8,#fff2d3);color:#49350f}
+body[data-theme="light"] .assistant-composer{background:linear-gradient(120deg,#fff8e7,#f1e2bc);border-color:#cfb36d}
+body[data-theme="light"] .assistant-composer textarea{color:#49350f}
+body[data-theme="light"] .assistant-composer textarea::placeholder{color:#927c4d}
+@media(max-width:420px){.assistant-head{gap:8px}.assistant-avatar{width:41px;height:41px;flex-basis:41px}.assistant-head-copy b{font-size:11px}.assistant-new-btn{padding:7px 8px;font-size:8px}.assistant-messages{min-height:230px;max-height:47vh}.assistant-composer{gap:6px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.assistant-typing-dots i{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
@@ -2518,6 +2576,7 @@ body[data-theme="light"] .qibla-sensor-card strong{color:#805a0d}
 <button class="tile" type="button" onclick="showPage('calendar')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9h18M8 13h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span class="tile-copy"><b>التقويم الهجري</b><small>التاريخ والمناسبات</small></span><span class="tile-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
 <button class="tile" type="button" onclick="showPage('leaderboard')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V11h4v9m4 0V5h4v15m4 0v-8h-4"/><path d="M3 20h18"/></svg></span><span class="tile-copy"><b>المتصدرون</b><small>النقاط ووقت الاستماع</small></span><span class="tile-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
 <button class="tile" type="button" onclick="openReleaseNotes(true)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 8h10m-10 4h10m-10 4h6"/></svg></span><span class="tile-copy"><b>أخبار التطبيق</b><small>أرشيف كل التحديثات</small></span><span class="tile-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
+<button class="tile assistant-home-tile" type="button" onclick="showPage('assistant')"><span class="ico assistant-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9-1.9 5.8-1.9-5.8L4.3 11l5.8-2z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg></span><span class="tile-copy"><b>المساعد الذكي</b><small>اسأل وتعلّم وافهم أكثر</small></span><span class="tile-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
 <button class="tile" type="button" onclick="showPage('settings')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 2 .5 2.1a8 8 0 0 1 3 0L14 2h3l.5 2.7a8.5 8.5 0 0 1 2.1 2.1L22 7.3v3l-2.1.5a8 8 0 0 1 0 3l2.1.5v3l-2.4.5a8.5 8.5 0 0 1-2.1 2.1L17 22h-3l-.5-2.1a8 8 0 0 1-3 0L10 22H7l-.5-2.1a8.5 8.5 0 0 1-2.1-2.1L2 17.3v-3l2.1-.5a8 8 0 0 1 0-3L2 10.3v-3l2.4-.5a8.5 8.5 0 0 1 2.1-2.1L7 2h3Z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tile-copy"><b>الإعدادات</b><small>خصص تجربتك</small></span><span class="tile-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
 </div>
 <div class="quick-actions"><button class="quick-action" type="button" onclick="showPage('qibla')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z"/><path d="M12 2v2m10 8h-2M12 22v-2M2 12h2"/></svg></span>اتجاه القبلة</button><button class="quick-action" type="button" onclick="showPage('dua')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z"/><path d="M12 2v2m-9 7H1m22 0h-2"/></svg></span>الأدعية</button><button class="quick-action" type="button" onclick="showPage('calendar')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9h18M8 13h2m4 0h2m-8 4h2m4 0h2"/></svg></span>التقويم الهجري</button></div>
@@ -2554,6 +2613,32 @@ body[data-theme="light"] .qibla-sensor-card strong{color:#805a0d}
 </svg><span class="tasbeeh-center"><strong id="count" aria-live="polite">0</strong><small>اضغط للتسبيح</small></span></button><div class="row" style="justify-content:center"><button class="gold-btn" onclick="incrementTasbeeh()">تسبيحة +</button><button class="soft-btn" onclick="resetTasbeeh()">إعادة العداد</button></div><p class="muted" style="font-size:11px">إجمالي تسبيحاتك المحفوظة: <b id="totalCount">0</b></p></div></section>
 <section id="prayer" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>مواقيت الصلاة</h2></div><div class="panel"><div class="eyebrow">مَوَاقِيتُ الصَّلَاةِ</div><h3>صلاتك أولويتك 🤍</h3><p class="muted" style="font-size:12px;line-height:1.9">المواقيت تُجلب حسب موقعك أو المدينة المختارة. تأكد من مطابقتها للتقويم المعتمد في منطقتك.</p><div class="row"><input id="cityInput" class="field" value="Cairo" placeholder="اكتب المدينة" style="flex:1"><button class="gold-btn" onclick="loadPrayerByCity()">تحديث</button></div><div id="prayerDetails" class="list"></div><button class="soft-btn" style="margin-top:14px" onclick="getLocationPrayer()">استخدم موقعي الحالي</button></div></section>
 <section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel qibla-panel"><div class="qibla-heading-row"><div><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><h3>بوصلة القبلة الحيّة</h3><p>تحدد موقعك الحقيقي وتستخدم مستشعر اتجاه الهاتف لتوجيه البوصلة لحظيًا.</p></div><div class="qibla-kaaba-badge" aria-hidden="true">🕋</div></div><div class="qibla-compass-stage"><div class="qibla-orbit qibla-orbit-one"></div><div class="qibla-orbit qibla-orbit-two"></div><div class="compass qibla-compass" id="qiblaCompass" role="img" aria-label="بوصلة حية؛ يوضح السهم اتجاه القبلة عند تدوير الهاتف"><span class="qibla-cardinal qibla-north">شمال</span><span class="qibla-cardinal qibla-east">شرق</span><span class="qibla-cardinal qibla-south">جنوب</span><span class="qibla-cardinal qibla-west">غرب</span><div class="qibla-tick-ring" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"><svg viewBox="0 0 72 190" aria-hidden="true"><path d="M36 4 L57 87 L36 72 L15 87 Z" fill="#f5d889" stroke="#fff0bd" stroke-width="2"/><path d="M36 186 L57 87 L36 105 L15 87 Z" fill="#b77f27" stroke="#e4c06e" stroke-width="2"/><path d="M36 4 L36 186" stroke="#fff0bd" stroke-opacity=".55" stroke-width="2"/></svg></div><div class="qibla-compass-hub" aria-hidden="true"><span>✦</span></div></div></div><div class="qibla-readouts"><div class="qibla-angle-card"><small>زاوية القبلة من الشمال الحقيقي</small><strong id="qiblaDegree">—°</strong></div><div class="qibla-angle-card"><small>دقة تحديد الموقع GPS</small><strong id="qiblaAccuracy">بانتظار الموقع</strong></div></div><div class="qibla-sensor-card"><span class="qibla-sensor-light" id="qiblaSensorLight"></span><div><small>مستشعر البوصلة</small><strong id="qiblaSensorState">لم يبدأ بعد</strong></div><span class="qibla-sensor-live">LIVE</span></div><h3 id="qiblaStatus" class="qibla-status" aria-live="polite">اضغط لبدء البوصلة وتحديد موقعك</h3><p class="qibla-hint">بعد السماح بالموقع والبوصلة، ضع الهاتف أفقيًا والشاشة لأعلى، ولفّه بهدوء على سطح مستوٍ. اجعل أعلى الهاتف في اتجاه السهم الذهبي؛ عندها تكون مواجهة القبلة. أبعد الهاتف عن المغناطيس والأجهزة المعدنية.</p><button class="gold-btn qibla-locate-btn" onclick="getQibla()">⌖ تشغيل البوصلة وتحديد موقعي</button><p class="qibla-footnote">تعتمد القراءة على GPS ومستشعر الهاتف؛ قد تتأثر البوصلة بالمجالات المغناطيسية، ولا تتوفر البوصلة الحية على بعض الأجهزة أو المتصفحات.</p></div></section>
+<section id="assistant" class="page">
+<div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>المساعد الذكي</h2></div>
+<div class="panel assistant-panel">
+ <div class="assistant-head">
+  <div class="assistant-avatar" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5 19.3 12l8.7 4-8.7 3.2L16 28l-3.3-8.8L4 16l8.7-4z"/><path d="m25 3 1.2 3.2L29.5 7.5l-3.3 1.2L25 12l-1.2-3.3-3.3-1.2 3.3-1.3z"/></svg></div>
+  <div class="assistant-head-copy"><b>رفيقك للمعرفة الإسلامية</b><small><i></i> اسأل براحتك — إجابات باللغة العربية</small></div>
+  <button type="button" class="assistant-new-btn" onclick="clearAssistantChat()">محادثة جديدة</button>
+ </div>
+ <div class="assistant-disclaimer"><span>✦</span><p>مساعد للتعلّم والاسترشاد، وليس جهة إفتاء. قد يخطئ الذكاء الاصطناعي؛ تحقّق من الآيات والأحاديث والمسائل الشرعية المهمة من مصادر موثوقة أو أهل العلم.</p></div>
+ <div class="assistant-suggestions" id="assistantSuggestions">
+  <button type="button" onclick="askAssistantSuggestion('اشرح لي معنى آية الكرسي بطريقة سهلة.')">📖 شرح آية</button>
+  <button type="button" onclick="askAssistantSuggestion('ما أذكار الصباح الصحيحة؟ اذكر المصدر والعدد إن كنت متأكدًا.')">🌅 أذكار الصباح</button>
+  <button type="button" onclick="askAssistantSuggestion('علّمني كيف أحافظ على الصلاة في وقتها.')">🕌 المحافظة على الصلاة</button>
+  <button type="button" onclick="askAssistantSuggestion('ما الفرق بين الحديث الصحيح والضعيف؟')">📚 علوم الحديث</button>
+ </div>
+ <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions text">
+  <div class="assistant-welcome"><div>۞</div><b>السلام عليكم ورحمة الله</b><p>أنا المساعد الذكي في دليل المسلم. اسألني عن معاني الآيات، والأذكار، والعبادات، والسيرة، واللغة العربية.</p><small>ابدأ بسؤال من الاقتراحات أو اكتب سؤالك بالأسفل.</small></div>
+ </div>
+ <div class="assistant-status" id="assistantStatus" aria-live="polite">المحادثة محفوظة على هذا الجهاز فقط.</div>
+ <form class="assistant-composer" id="assistantForm" onsubmit="sendAssistantMessage(event)">
+  <textarea id="assistantInput" rows="1" maxlength="2500" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك للمساعد" required></textarea>
+  <button type="submit" id="assistantSendButton" aria-label="إرسال السؤال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 4-5"/></svg></button>
+ </form>
+ <div class="assistant-footer-note">لا تكتب كلمات المرور أو أي بيانات شخصية داخل المحادثة.</div>
+</div>
+</section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
 <section id="leaderboard" class="page">
@@ -2739,7 +2824,7 @@ body[data-theme="light"] .qibla-sensor-card strong{color:#805a0d}
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 
-function showPage(id){const target=$(id);if(!target||!target.classList.contains('page')){if(typeof showToast==='function')showToast('القسم غير متاح حاليًا، حاول مرة أخرى');return false}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri();return true}
+function showPage(id){const target=$(id);if(!target||!target.classList.contains('page')){if(typeof showToast==='function')showToast('القسم غير متاح حاليًا، حاول مرة أخرى');return false}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri();if(id==='assistant')initAssistantChat();return true}
 function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";document.body.dataset.theme=safeTheme;localStorage.setItem("dalil_theme",safeTheme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=safeTheme==="light"?"#fff8e8":"#100d06";if($("themeSelect"))$("themeSelect").value=safeTheme}
 function changeTheme(theme){applyTheme(theme);showToast(theme==="light"?"تم تفعيل الوضع الذهبي الفاتح":"تم تفعيل الوضع الذهبي الداكن")}
@@ -4718,7 +4803,93 @@ function updateMushafHeader(page){
   if(typeof toggleMushafChrome==='function')toggleMushafChrome();
  },true);
 })();
-</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script>
+</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2">
+const DALIL_ASSISTANT_STORAGE_KEY='dalil_assistant_history_v1';
+let assistantHistory=[],assistantBusy=false,assistantInitialized=false;
+function loadAssistantHistory(){
+ try{const saved=JSON.parse(localStorage.getItem(DALIL_ASSISTANT_STORAGE_KEY)||'[]');assistantHistory=Array.isArray(saved)?saved.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-40):[]}
+ catch(error){assistantHistory=[]}
+}
+function saveAssistantHistory(){
+ try{localStorage.setItem(DALIL_ASSISTANT_STORAGE_KEY,JSON.stringify(assistantHistory.slice(-40)))}catch(error){}
+}
+function renderAssistantChat(){
+ const box=$('assistantMessages');if(!box)return;
+ box.replaceChildren();
+ if(!assistantHistory.length){
+  const welcome=document.createElement('div');welcome.className='assistant-welcome';
+  const mark=document.createElement('div');mark.textContent='۞';
+  const title=document.createElement('b');title.textContent='السلام عليكم ورحمة الله';
+  const desc=document.createElement('p');desc.textContent='أنا المساعد الذكي في دليل المسلم. اسألني عن معاني الآيات، والأذكار، والعبادات، والسيرة، واللغة العربية.';
+  const hint=document.createElement('small');hint.textContent='ابدأ بسؤال من الاقتراحات أو اكتب سؤالك بالأسفل.';
+  welcome.append(mark,title,desc,hint);box.append(welcome);
+ }else{
+  assistantHistory.forEach(message=>{
+   const row=document.createElement('div');row.className='assistant-message '+message.role;
+   const badge=document.createElement('span');badge.className='assistant-message-label';badge.textContent=message.role==='user'?'أنت':'المساعد';
+   const bubble=document.createElement('div');bubble.className='assistant-bubble';bubble.textContent=message.content;
+   row.append(badge,bubble);box.append(row);
+  });
+ }
+ box.scrollTop=box.scrollHeight;
+}
+function initAssistantChat(){
+ if(!assistantInitialized){loadAssistantHistory();assistantInitialized=true;}
+ renderAssistantChat();
+}
+function askAssistantSuggestion(text){
+ const input=$('assistantInput');if(!input)return;input.value=text;input.focus();sendAssistantMessage();
+}
+function clearAssistantChat(){
+ if(assistantBusy){showToast('انتظر انتهاء الإجابة الحالية أولاً');return}
+ if(assistantHistory.length&&!confirm('هل تريد بدء محادثة جديدة ومسح المحادثة المحفوظة على هذا الجهاز؟'))return;
+ assistantHistory=[];saveAssistantHistory();renderAssistantChat();
+ const status=$('assistantStatus');if(status)status.textContent='بدأت محادثة جديدة. المحادثة محفوظة على هذا الجهاز فقط.';
+}
+function appendAssistantMessage(role,content){
+ assistantHistory.push({role,content:String(content),at:Date.now()});
+ assistantHistory=assistantHistory.slice(-40);saveAssistantHistory();renderAssistantChat();
+}
+function setAssistantBusy(busy){
+ assistantBusy=!!busy;const send=$('assistantSendButton'),input=$('assistantInput');
+ if(send){send.disabled=assistantBusy;send.classList.toggle('busy',assistantBusy);send.setAttribute('aria-label',assistantBusy?'جارٍ تجهيز الإجابة':'إرسال السؤال')}
+ if(input)input.disabled=assistantBusy;
+}
+async function sendAssistantMessage(event){
+ if(event&&typeof event.preventDefault==='function')event.preventDefault();
+ if(assistantBusy)return;
+ const input=$('assistantInput'),status=$('assistantStatus'),textValue=String(input?.value||'').trim();
+ if(!textValue){if(input)input.focus();return}
+ if(textValue.length>2500){if(status)status.textContent='السؤال طويل جدًا؛ اختصره إلى ٢٥٠٠ حرف.';return}
+ if(!navigator.onLine){if(status)status.textContent='تحتاج إلى اتصال بالإنترنت لاستخدام المساعد.';return}
+ const previous=assistantHistory.slice(-10).map(m=>({role:m.role,content:m.content}));
+ appendAssistantMessage('user',textValue);input.value='';setAssistantBusy(true);
+ if(status)status.textContent='المساعد يجهّز الإجابة…';
+ const box=$('assistantMessages');
+ const typing=document.createElement('div');typing.className='assistant-message assistant typing';typing.id='assistantTyping';
+ const typingBadge=document.createElement('span');typingBadge.className='assistant-message-label';typingBadge.textContent='المساعد';
+ const typingBubble=document.createElement('div');typingBubble.className='assistant-bubble assistant-typing-dots';typingBubble.innerHTML='<i></i><i></i><i></i>';
+ typing.append(typingBadge,typingBubble);if(box){box.append(typing);box.scrollTop=box.scrollHeight}
+ try{
+  const response=await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[...previous,{role:'user',content:textValue}]})});
+  let data={};try{data=await response.json()}catch(error){}
+  if(!response.ok){
+   if(response.status===401)throw new Error('سجّل الدخول إلى حسابك في دليل المسلم أولًا، ثم ارجع للمساعد.');
+   throw new Error(data.error||'تعذر الحصول على إجابة الآن. حاول مرة أخرى.');
+  }
+  const answer=String(data.answer||'').trim();if(!answer)throw new Error('وصل رد فارغ من خدمة الذكاء الاصطناعي. حاول مرة أخرى.');
+  appendAssistantMessage('assistant',answer);
+  if(status)status.textContent='تم الرد • راجع المصادر الشرعية عند الحاجة.';
+ }catch(error){
+  if(status)status.textContent=error.message||'حدث خطأ في الاتصال بالمساعد.';
+  appendAssistantMessage('assistant','تعذّر إكمال الطلب: '+(error.message||'حدث خطأ غير متوقع.'));
+ }finally{
+  const oldTyping=$('assistantTyping');if(oldTyping)oldTyping.remove();
+  setAssistantBusy(false);
+  if(input)input.focus();
+ }
+}
+</script>
 
 </body>
 </html>
