@@ -51,12 +51,12 @@ async function consumeDailyQuota(env, userId) {
   const path = '$."' + key + '"';
   const now = Math.floor(Date.now() / 1000);
   const safeJson = "CASE WHEN json_valid(claims_json) THEN claims_json ELSE '{}' END";
-  await env.DB.prepare(
-    `UPDATE users
-        SET claims_json = json_set(\${safeJson}, ?, MIN(?, COALESCE(CAST(json_extract(\${safeJson}, ?) AS INTEGER), 0) + 1)),
-            updated_at = ?
-      WHERE id = ?`
-  ).bind(path, DAILY_LIMIT + 1, path, now, userId).run();
+  const updateSql =
+    "UPDATE users " +
+    "SET claims_json = json_set(" + safeJson + ", ?, MIN(?, COALESCE(CAST(json_extract(" + safeJson + ", ?) AS INTEGER), 0) + 1)), " +
+    "updated_at = ? " +
+    "WHERE id = ?";
+  await env.DB.prepare(updateSql).bind(path, DAILY_LIMIT + 1, path, now, userId).run();
   const row = await env.DB.prepare(
     "SELECT CAST(json_extract(claims_json, ?) AS INTEGER) AS used FROM users WHERE id = ?"
   ).bind(path, userId).first();
