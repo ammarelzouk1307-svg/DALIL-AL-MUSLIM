@@ -2559,7 +2559,7 @@ body[data-theme="light"] .assistant-composer textarea::placeholder{color:#927c4d
 @media(prefers-reduced-motion:reduce){.assistant-typing-dots i{animation:none}}
 </style>
 <style id="dalil-nabdah-v2">
-#assistant.active{position:fixed!important;inset:66px 0 0!important;z-index:22!important;display:flex!important;flex-direction:column!important;width:100%;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 80% 0,#16412d55,transparent 42%),var(--bg,#100d06)}
+body:has(#assistant.active)>header{display:none!important}body:has(#assistant.active){overflow:hidden!important;padding-bottom:0!important}body:has(#assistant.active) main{max-width:none!important;margin:0!important;padding:0!important}#assistant.active{position:fixed!important;inset:0!important;z-index:22!important;display:flex!important;flex-direction:column!important;width:100%;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 80% 0,#16412d55,transparent 42%),var(--bg,#100d06)}
 body:has(#assistant.active){overflow:hidden}
 body:has(#assistant.active) .bottom-nav{display:none!important}
 .nb-topbar{height:68px;min-height:68px;display:flex;align-items:center;gap:9px;padding:9px clamp(12px,3vw,25px);border-bottom:1px solid #d7b45a35;background:#100d06ee;backdrop-filter:blur(22px);box-shadow:0 7px 24px #0002}
