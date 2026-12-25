@@ -4803,9 +4803,10 @@ function updateMushafHeader(page){
   if(typeof toggleMushafChrome==='function')toggleMushafChrome();
  },true);
 })();
-</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2">
+</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script>
+<script>
 const DALIL_ASSISTANT_STORAGE_KEY='dalil_assistant_history_v1';
-let assistantHistory=[],assistantBusy=false,assistantInitialized=false;
+let assistantHistory=[],assistantBusy=false,assistantInitialized=false,assistantServiceChecked=false;
 function loadAssistantHistory(){
  try{const saved=JSON.parse(localStorage.getItem(DALIL_ASSISTANT_STORAGE_KEY)||'[]');assistantHistory=Array.isArray(saved)?saved.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-40):[]}
  catch(error){assistantHistory=[]}
@@ -4879,7 +4880,7 @@ async function sendAssistantMessage(event){
   }
   const answer=String(data.answer||'').trim();if(!answer)throw new Error('وصل رد فارغ من خدمة الذكاء الاصطناعي. حاول مرة أخرى.');
   appendAssistantMessage('assistant',answer);
-  if(status)status.textContent='تم الرد • راجع المصادر الشرعية عند الحاجة.';
+  if(status)status.textContent='تم الرد • متبقي '+(Number.isFinite(Number(data.remaining))?data.remaining:'—')+' سؤال اليوم. راجع المصادر الشرعية عند الحاجة.';
  }catch(error){
   if(status)status.textContent=error.message||'حدث خطأ في الاتصال بالمساعد.';
   appendAssistantMessage('assistant','تعذّر إكمال الطلب: '+(error.message||'حدث خطأ غير متوقع.'));
@@ -4888,6 +4889,20 @@ async function sendAssistantMessage(event){
   setAssistantBusy(false);
   if(input)input.focus();
  }
+}
+async function initAssistantChat(){
+ if(!assistantInitialized){loadAssistantHistory();assistantInitialized=true;renderAssistantChat();}
+ if(assistantServiceChecked)return;
+ assistantServiceChecked=true;
+ const status=$('assistantStatus');if(status)status.textContent='جارٍ التحقق من اتصال المساعد…';
+ try{
+  const response=await fetch('/api/assistant/chat',{method:'GET',headers:{'Accept':'application/json'},credentials:'same-origin'});
+  let data={};try{data=await response.json()}catch(error){}
+  if(response.status===401){if(status)status.textContent='سجّل الدخول إلى حسابك من صفحة الحساب لاستخدام المساعد.';return;}
+  if(!response.ok){if(status)status.textContent=data.error||'تعذر التحقق من الخدمة الآن.';return;}
+  if(!data.ready){if(status)status.textContent=data.message||'المساعد يحتاج إلى إكمال الربط في Cloudflare.';return;}
+  if(status)status.textContent='المساعد متصل وجاهز • سجل المحادثة محفوظ على هذا الجهاز.';
+ }catch(error){if(status)status.textContent='تعذر التحقق من الاتصال. تأكد من اتصال الإنترنت.';}
 }
 </script>
 
