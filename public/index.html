@@ -2252,6 +2252,87 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
  .mushaf-book-shell.has-bookmark:after{animation:none!important}
 }
 </style>
+
+<style id="mushaf-external-buttons-motion-v3">
+/* More polished motion for the controls surrounding the Mushaf. */
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon,
+.mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+.mushaf-play-toggle,.mushaf-repeat-toggle,
+.mushaf-font-tools button,.mushaf-mode-menu button{
+ position:relative!important;
+ overflow:hidden!important;
+ isolation:isolate;
+ transform:translateZ(0);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),
+   filter .22s ease,border-color .22s ease,
+   background .22s ease,box-shadow .22s ease!important;
+}
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon,
+.mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+.mushaf-play-toggle,.mushaf-repeat-toggle,.mushaf-font-tools button{
+ border:1px solid #d8b65f!important;
+ background:linear-gradient(145deg,#254431 0%,#10271b 58%,#0b1912 100%)!important;
+ color:#ffe8ad!important;
+ box-shadow:inset 0 1px 0 #ffffff24,0 5px 13px #0007,0 0 12px #d9b65b20!important;
+}
+.mushaf-toolbar-actions .mushaf-head-icon:before,
+.mushaf-return-actions .mushaf-return:before,
+.mushaf-return-actions .mushaf-bookmark-icon:before,
+.mushaf-nav-arrow:before,.mushaf-side-control:before,
+.mushaf-action:before,.mushaf-play-toggle:before,
+.mushaf-repeat-toggle:before,.mushaf-font-tools button:before{
+ content:""!important;position:absolute!important;inset:0!important;
+ z-index:-1!important;pointer-events:none!important;
+ background:linear-gradient(112deg,transparent 18%,#fff3 47%,transparent 70%)!important;
+ transform:translateX(-135%) skewX(-16deg);
+ animation:mushafButtonShimmer 5.6s ease-in-out infinite;
+}
+.mushaf-toolbar-actions .mushaf-head-icon:nth-child(2n):before,
+.mushaf-font-tools button:nth-child(2n):before{animation-delay:1.8s}
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon{animation:mushafButtonFloat 3.8s ease-in-out infinite}
+.mushaf-toolbar-actions .mushaf-head-icon:nth-child(2n),
+.mushaf-return-actions .mushaf-return{animation-delay:.45s}
+.mushaf-toolbar-actions button:hover,.mushaf-return-actions button:hover,
+.mushaf-nav-arrow:hover,.mushaf-side-control:hover,.mushaf-action:hover,
+.mushaf-play-toggle:hover,.mushaf-repeat-toggle:hover,.mushaf-font-tools button:hover,
+.mushaf-mode-menu button:hover{
+ transform:translateY(-3px) scale(1.045)!important;
+ filter:brightness(1.2) saturate(1.12)!important;
+ border-color:#ffe4a0!important;
+ box-shadow:inset 0 1px 0 #ffffff35,0 8px 18px #0008,0 0 17px #e4bd6480!important;
+}
+.mushaf-toolbar-actions button:active,.mushaf-return-actions button:active,
+.mushaf-nav-arrow:active,.mushaf-side-control:active,.mushaf-action:active,
+.mushaf-play-toggle:active,.mushaf-repeat-toggle:active,.mushaf-font-tools button:active,
+.mushaf-mode-menu button:active{
+ transform:scale(.92)!important;filter:brightness(1.28)!important;
+}
+.mushaf-return-actions .mushaf-bookmark-icon.saved{
+ border-color:#ff777d!important;
+ background:linear-gradient(145deg,#76232b,#321017)!important;
+ box-shadow:0 0 16px #e52c4670,inset 0 1px #ffffff30!important;
+}
+@keyframes mushafButtonFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes mushafButtonShimmer{0%,72%,100%{transform:translateX(-135%) skewX(-16deg)}88%{transform:translateX(135%) skewX(-16deg)}}
+@media(prefers-reduced-motion:reduce){
+ .mushaf-toolbar-actions .mushaf-head-icon,
+ .mushaf-return-actions .mushaf-return,
+ .mushaf-return-actions .mushaf-bookmark-icon,
+ .mushaf-toolbar-actions .mushaf-head-icon:before,
+ .mushaf-return-actions .mushaf-return:before,
+ .mushaf-return-actions .mushaf-bookmark-icon:before,
+ .mushaf-nav-arrow:before,.mushaf-side-control:before,.mushaf-action:before,
+ .mushaf-play-toggle:before,.mushaf-repeat-toggle:before,.mushaf-font-tools button:before{
+  animation:none!important;translate:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
