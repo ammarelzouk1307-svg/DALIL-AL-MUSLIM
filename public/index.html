@@ -5093,7 +5093,7 @@ function updateMushafHeader(page){
   chat.messages.push({role:'user',content:text,at:Date.now()});if(chat.title==='محادثة جديدة')chat.title=text.slice(0,38)+(text.length>38?'…':'');chat.updatedAt=Date.now();save();
   if(input){input.value='';input.style.height='auto'}
   const requestToken=++activeRequestToken,controller=new AbortController();activeRequestController=controller;let requestTimedOut=false;
-  const timeoutId=setTimeout(()=>{requestTimedOut=true;controller.abort()},48000);
+  const timeoutId=setTimeout(()=>{requestTimedOut=true;controller.abort()},18000);
   setBusy(true);setStatus('جارٍ إرسال سؤالك إلى نبضة…');renderThreads();
   try{
    const response=await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[...previous,{role:'user',content:text}]}),signal:controller.signal});
@@ -5103,7 +5103,7 @@ function updateMushafHeader(page){
    const answer=String(data.answer||'').trim();if(!answer)throw new Error('وصل رد فارغ. حاول مرة أخرى.');target.messages.push({role:'assistant',content:answer,at:Date.now()});target.updatedAt=Date.now();save();setStatus('وصل رد نبضة. راجع المصادر الموثوقة في المسائل الشرعية المهمة.');
   }catch(error){
    if(requestToken===activeRequestToken){
-    const message=requestTimedOut?'الرد اتأخر عن المعتاد، فأوقفت التحميل بدل ما يفضل شغال. جرّب مرة أخرى لاحقًا.':(error.message||'حدث خطأ غير متوقع.');
+    const message=requestTimedOut?'لم يصل رد خلال 18 ثانية، فأوقفت التحميل بدل استمرار النقاط. لم تصل إجابة من الخدمة؛ حاول لاحقًا.':(error.message||'حدث خطأ غير متوقع.');
     target.messages.push({role:'assistant',content:'تعذّر إكمال الطلب: '+message,at:Date.now()});target.updatedAt=Date.now();save();setStatus(message);
    }
   }finally{
