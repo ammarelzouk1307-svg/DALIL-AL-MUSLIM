@@ -2894,8 +2894,29 @@ function setupMushafPageTurn(){
  });
  page.addEventListener('contextmenu',e=>e.preventDefault());
 }
+function revealOtherMushafRecitationAyah(number){
+ const session=mushafMemorizeSession,n=Number(number);
+ if(!session||session.type!=='recitation'||!session.active||!n)return false;
+ const current=session.verses&&session.verses[session.index];
+ if(!current||Number(current.number)===n)return false;
+ if(session.selectedAyahs)session.selectedAyahs.delete(n);
+ if(session.verseVisualStates)session.verseVisualStates.delete(n);
+ const hit=document.querySelector('.mushaf-ayah-hit[data-ayah="'+n+'"]');
+ if(hit){
+  hit.classList.remove('recit-masked','recit-correct','recit-wrong','hearing','heard');
+  hit.querySelectorAll('polygon').forEach(polygon=>{
+   ['fill','stroke','stroke-width','opacity'].forEach(property=>polygon.style.removeProperty(property));
+  });
+ }
+ refreshMushafRecitationVerseVisuals();
+ return true;
+}
 function chooseMushafAyah(number,page){
  number=Number(number);page=Number(page);if(!number||!page)return;
+ if(mushafMode==='recitation'&&mushafMemorizeSession&&mushafMemorizeSession.active&&mushafMemorizeSession.type==='recitation'){
+  revealOtherMushafRecitationAyah(number);
+  return;
+ }
  if((mushafMode==='memorize'||mushafMode==='recitation')&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('أنهِ الجلسة الحالية أولًا لاختيار آية أخرى.');return}
  mushafSelectedAyah=number;mushafSelectedPage=page;mushafAutoChain=false;mushafAudioToken++;if(mushafRecitationModeActive)updateMushafRecitationRange();
  const audio=$('mushafAudio');if(audio){audio.onended=null;audio.onerror=null;audio.onplaying=null;audio.onpause=null;audio.pause();audio.removeAttribute('src');audio.load()}
@@ -3077,6 +3098,7 @@ async function setMushafMode(mode){
   return;
  }
  if(mode==='memorize'){
+  if(mushafMode==='recitation'||mushafRecitationModeActive)stopMushafMemorize();
   if(mushafMode==='memorize'&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('وضع الحفظ يعمل بالفعل');return}
   const SpeechRecognitionCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SpeechRecognitionCtor){showToast('التعرّف على التلاوة غير مدعوم في هذا المتصفح.');return}
@@ -3517,7 +3539,12 @@ function repeatMushafMemorizeAyah(){
 function stopMushafMemorize(){
  if(mushafMemorizeSession){mushafMemorizeSession.active=false;if(mushafMemorizeSession.recitationRestartTimer)clearTimeout(mushafMemorizeSession.recitationRestartTimer);}
  mushafMemorizeSession=null;mushafRecitationModeActive=false;mushafMemorizeSessionToken++;stopMushafRecitation();mushafMode='reading';
- document.querySelectorAll('.mushaf-ayah-hit.heard,.mushaf-ayah-hit.hearing,.mushaf-ayah-hit.recit-masked,.mushaf-ayah-hit.recit-correct,.mushaf-ayah-hit.recit-wrong').forEach(hit=>hit.classList.remove('heard','hearing','recit-masked','recit-correct','recit-wrong'));
+ document.querySelectorAll('.mushaf-ayah-hit').forEach(hit=>{
+  hit.classList.remove('heard','hearing','recit-masked','recit-correct','recit-wrong');
+  hit.querySelectorAll('polygon').forEach(polygon=>{
+   ['fill','stroke','stroke-width','opacity'].forEach(property=>polygon.style.removeProperty(property));
+  });
+ });
  const dock=$('mushafMemorizeDock'),status=$('mushafMemorizeStatus');if(dock)dock.hidden=true;if(status)status.hidden=true;
  $('mushafReader')?.classList.remove('mushaf-memorize-active','mushaf-recit-mode','mushaf-recit-running');closeMushafModeMenu();updateMushafModeMenu();
  const heard=$('mushafRecitationHeard');if(heard){heard.textContent='النص الذي يسمعه التطبيق سيظهر هنا.';heard.className='mushaf-recitation-heard'}
