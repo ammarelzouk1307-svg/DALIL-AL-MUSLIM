@@ -2553,7 +2553,7 @@ body[data-theme="light"] .qibla-sensor-card strong{color:#805a0d}
 <path d="M121 137 Q180 94 239 137" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>
 </svg><span class="tasbeeh-center"><strong id="count" aria-live="polite">0</strong><small>اضغط للتسبيح</small></span></button><div class="row" style="justify-content:center"><button class="gold-btn" onclick="incrementTasbeeh()">تسبيحة +</button><button class="soft-btn" onclick="resetTasbeeh()">إعادة العداد</button></div><p class="muted" style="font-size:11px">إجمالي تسبيحاتك المحفوظة: <b id="totalCount">0</b></p></div></section>
 <section id="prayer" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>مواقيت الصلاة</h2></div><div class="panel"><div class="eyebrow">مَوَاقِيتُ الصَّلَاةِ</div><h3>صلاتك أولويتك 🤍</h3><p class="muted" style="font-size:12px;line-height:1.9">المواقيت تُجلب حسب موقعك أو المدينة المختارة. تأكد من مطابقتها للتقويم المعتمد في منطقتك.</p><div class="row"><input id="cityInput" class="field" value="Cairo" placeholder="اكتب المدينة" style="flex:1"><button class="gold-btn" onclick="loadPrayerByCity()">تحديث</button></div><div id="prayerDetails" class="list"></div><button class="soft-btn" style="margin-top:14px" onclick="getLocationPrayer()">استخدم موقعي الحالي</button></div></section>
-<section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel qibla-panel"><div class="qibla-heading-row"><div><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><h3>بوصلة القبلة الحيّة</h3><p>تحدد موقعك الحقيقي وتستخدم مستشعر اتجاه الهاتف لتوجيه البوصلة لحظيًا.</p></div><div class="qibla-kaaba-badge" aria-hidden="true">🕋</div></div><div class="qibla-compass-stage"><div class="qibla-orbit qibla-orbit-one"></div><div class="qibla-orbit qibla-orbit-two"></div><div class="compass qibla-compass" id="qiblaCompass" role="img" aria-label="بوصلة حية؛ يوضح السهم اتجاه القبلة عند تدوير الهاتف"><span class="qibla-cardinal qibla-north">شمال</span><span class="qibla-cardinal qibla-east">شرق</span><span class="qibla-cardinal qibla-south">جنوب</span><span class="qibla-cardinal qibla-west">غرب</span><div class="qibla-tick-ring" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"><svg viewBox="0 0 72 190" aria-hidden="true"><path d="M36 4 L57 87 L36 72 L15 87 Z" fill="#f5d889" stroke="#fff0bd" stroke-width="2"/><path d="M36 186 L57 87 L36 105 L15 87 Z" fill="#b77f27" stroke="#e4c06e" stroke-width="2"/><path d="M36 4 L36 186" stroke="#fff0bd" stroke-opacity=".55" stroke-width="2"/></svg></div><div class="qibla-compass-hub" aria-hidden="true"><span>✦</span></div></div></div><div class="qibla-readouts"><div class="qibla-angle-card"><small>زاوية القبلة من الشمال الحقيقي</small><strong id="qiblaDegree">—°</strong></div><div class="qibla-angle-card"><small>دقة تحديد الموقع GPS</small><strong id="qiblaAccuracy">بانتظار الموقع</strong></div></div><div class="qibla-sensor-card"><span class="qibla-sensor-light" id="qiblaSensorLight"></span><div><small>مستشعر البوصلة</small><strong id="qiblaSensorState">لم يبدأ بعد</strong></div><span class="qibla-sensor-live">LIVE</span></div><h3 id="qiblaStatus" class="qibla-status" aria-live="polite">اضغط لبدء البوصلة وتحديد موقعك</h3><p class="qibla-hint">بعد السماح بالموقع والبوصلة، أمسك الهاتف بشكل رأسي ولفّه بهدوء. اجعل السهم الذهبي يتجه لأعلى الشاشة؛ عندها تكون مواجهة القبلة. أبعد الهاتف عن المغناطيس والأجهزة المعدنية.</p><button class="gold-btn qibla-locate-btn" onclick="getQibla()">⌖ تشغيل البوصلة وتحديد موقعي</button><p class="qibla-footnote">تعتمد القراءة على GPS ومستشعر الهاتف؛ قد تتأثر البوصلة بالمجالات المغناطيسية، ولا تتوفر البوصلة الحية على بعض الأجهزة أو المتصفحات.</p></div></section>
+<section id="qibla" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>اتجاه القبلة</h2></div><div class="panel qibla-panel"><div class="qibla-heading-row"><div><div class="eyebrow">وَجِّهْ قَلْبَكَ وَبَدَنَكَ</div><h3>بوصلة القبلة الحيّة</h3><p>تحدد موقعك الحقيقي وتستخدم مستشعر اتجاه الهاتف لتوجيه البوصلة لحظيًا.</p></div><div class="qibla-kaaba-badge" aria-hidden="true">🕋</div></div><div class="qibla-compass-stage"><div class="qibla-orbit qibla-orbit-one"></div><div class="qibla-orbit qibla-orbit-two"></div><div class="compass qibla-compass" id="qiblaCompass" role="img" aria-label="بوصلة حية؛ يوضح السهم اتجاه القبلة عند تدوير الهاتف"><span class="qibla-cardinal qibla-north">شمال</span><span class="qibla-cardinal qibla-east">شرق</span><span class="qibla-cardinal qibla-south">جنوب</span><span class="qibla-cardinal qibla-west">غرب</span><div class="qibla-tick-ring" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"><svg viewBox="0 0 72 190" aria-hidden="true"><path d="M36 4 L57 87 L36 72 L15 87 Z" fill="#f5d889" stroke="#fff0bd" stroke-width="2"/><path d="M36 186 L57 87 L36 105 L15 87 Z" fill="#b77f27" stroke="#e4c06e" stroke-width="2"/><path d="M36 4 L36 186" stroke="#fff0bd" stroke-opacity=".55" stroke-width="2"/></svg></div><div class="qibla-compass-hub" aria-hidden="true"><span>✦</span></div></div></div><div class="qibla-readouts"><div class="qibla-angle-card"><small>زاوية القبلة من الشمال الحقيقي</small><strong id="qiblaDegree">—°</strong></div><div class="qibla-angle-card"><small>دقة تحديد الموقع GPS</small><strong id="qiblaAccuracy">بانتظار الموقع</strong></div></div><div class="qibla-sensor-card"><span class="qibla-sensor-light" id="qiblaSensorLight"></span><div><small>مستشعر البوصلة</small><strong id="qiblaSensorState">لم يبدأ بعد</strong></div><span class="qibla-sensor-live">LIVE</span></div><h3 id="qiblaStatus" class="qibla-status" aria-live="polite">اضغط لبدء البوصلة وتحديد موقعك</h3><p class="qibla-hint">بعد السماح بالموقع والبوصلة، ضع الهاتف أفقيًا والشاشة لأعلى، ولفّه بهدوء على سطح مستوٍ. اجعل أعلى الهاتف في اتجاه السهم الذهبي؛ عندها تكون مواجهة القبلة. أبعد الهاتف عن المغناطيس والأجهزة المعدنية.</p><button class="gold-btn qibla-locate-btn" onclick="getQibla()">⌖ تشغيل البوصلة وتحديد موقعي</button><p class="qibla-footnote">تعتمد القراءة على GPS ومستشعر الهاتف؛ قد تتأثر البوصلة بالمجالات المغناطيسية، ولا تتوفر البوصلة الحية على بعض الأجهزة أو المتصفحات.</p></div></section>
 <section id="dua" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>الأدعية</h2></div><div class="list" id="duaList"></div></section>
 <section id="calendar" class="page"><div class="backline"><button onclick="showPage('home')">→ الرئيسية</button><h2>التقويم الهجري</h2></div><div class="panel" style="text-align:center"><div style="font-size:45px;color:var(--gold)">🌙</div><div class="eyebrow">التاريخ الهجري اليوم</div><h2 id="hijriDate">جارٍ جلب التاريخ...</h2><p class="muted" id="gregDate"></p><p class="muted" style="font-size:11px">قد يختلف التاريخ حسب رؤية الهلال والجهة الرسمية في بلدك.</p></div></section>
 <section id="leaderboard" class="page">
@@ -4213,7 +4213,7 @@ function getLocationPrayer(){
   }catch(e){const cache=readPrayerCache();if(cache&&cache.timings){showPrayer(cache.timings);setPrayerStatus('تعذر تحديث موقعك؛ نعرض آخر مواقيت محفوظة')}else{setPrayerStatus('لم نتمكن من جلب المواقيت الآن. يمكنك المحاولة لاحقًا.')}}
  },()=>setPrayerStatus('لم يتم السماح بالوصول للموقع. يمكنك اختيار المدينة يدويًا.'))
 }
-let qiblaBearing=null,qiblaHeading=null,qiblaOrientationStarted=false,qiblaSensorHasReading=false;
+let qiblaBearing=null,qiblaHeading=null,qiblaMagneticHeading=null,qiblaDeclination=0,qiblaDeclinationReady=false,qiblaOrientationStarted=false,qiblaSensorHasReading=false;
 function normalizeQiblaAngle(value){return (value%360+360)%360}
 function updateQiblaCompass(){
  const compass=$('qiblaCompass'),needle=$('needle');
@@ -4225,22 +4225,33 @@ function setQiblaSensorState(message,active){
  if(state)state.textContent=message;
  if(light)light.classList.toggle('active',!!active);
 }
+async function getQiblaMagneticDeclination(latitude,longitude){
+ try{
+  const model=await import('https://esm.sh/magvar@2.2.0');
+  const value=Number(model.magvar(latitude,longitude));
+  if(!Number.isFinite(value))throw new Error('Invalid WMM declination');
+  return value;
+ }catch(error){return null}
+}
 function startQiblaOrientation(){
  if(qiblaOrientationStarted)return true;
  if(typeof DeviceOrientationEvent==='undefined')return false;
  const handle=(event,absoluteSource)=>{
-  let heading=null;
+  let magneticHeading=null;
   if(Number.isFinite(event.webkitCompassHeading)){
-   heading=normalizeQiblaAngle(event.webkitCompassHeading);
+   magneticHeading=normalizeQiblaAngle(event.webkitCompassHeading);
   }else if(Number.isFinite(event.alpha)&&(absoluteSource||event.absolute===true)){
    const screenAngle=Number((screen.orientation&&screen.orientation.angle)??window.orientation??0)||0;
-   heading=normalizeQiblaAngle(360-event.alpha+screenAngle);
+   magneticHeading=normalizeQiblaAngle(360-event.alpha+screenAngle);
   }
-  if(heading===null)return;
-  qiblaHeading=heading;qiblaSensorHasReading=true;updateQiblaCompass();
+  if(magneticHeading===null)return;
+  qiblaMagneticHeading=magneticHeading;
+  qiblaHeading=normalizeQiblaAngle(magneticHeading+(qiblaDeclinationReady?qiblaDeclination:0));
+  qiblaSensorHasReading=true;updateQiblaCompass();
   const sensorAccuracy=Number(event.webkitCompassAccuracy);
-  setQiblaSensorState(Number.isFinite(sensorAccuracy)&&sensorAccuracy>=0?'نشطة • دقة ±'+Math.round(sensorAccuracy)+'°':'البوصلة تعمل الآن',true);
-  if(qiblaBearing!==null&&$('qiblaStatus'))$('qiblaStatus').textContent='البوصلة نشطة — لف الهاتف حتى يتجه السهم الذهبي لأعلى الشاشة.';
+  const accuracyText=Number.isFinite(sensorAccuracy)&&sensorAccuracy>=0?' • ±'+Math.round(sensorAccuracy)+'°':'';
+  setQiblaSensorState((qiblaDeclinationReady?'نشطة • تصحيح الشمال مطبّق':'البوصلة تعمل الآن')+accuracyText,true);
+  if(qiblaBearing!==null&&$('qiblaStatus'))$('qiblaStatus').textContent=qiblaDeclinationReady?'البوصلة نشطة وتم تصحيح الانحراف المغناطيسي — لف الهاتف حتى يتجه السهم الذهبي لأعلى الشاشة.':'البوصلة نشطة؛ تصحيح الانحراف المغناطيسي غير متاح حاليًا.';
  };
  window.addEventListener('deviceorientationabsolute',e=>handle(e,true),true);
  window.addEventListener('deviceorientation',e=>handle(e,false),true);
@@ -4249,9 +4260,9 @@ function startQiblaOrientation(){
  setTimeout(()=>{
   if(!qiblaSensorHasReading){
    setQiblaSensorState('المستشعر غير متاح على هذا الجهاز',false);
-   if(qiblaBearing!==null&&$('qiblaStatus'))$('qiblaStatus').textContent='تم حساب اتجاه القبلة، لكن البوصلة الحية غير مدعومة هنا. يمكنك استخدام زاوية القبلة من الشمال.';
+   if(qiblaBearing!==null&&$('qiblaStatus'))$('qiblaStatus').textContent='تم حساب اتجاه القبلة، لكن البوصلة الحية غير مدعومة هنا.';
   }
- },4500);
+ },5000);
  return true;
 }
 async function getQibla(){
@@ -4267,7 +4278,7 @@ async function getQibla(){
  let sensorPermission=true;
  try{
   if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-   const permission=await DeviceOrientationEvent.requestPermission();
+   const permission=await DeviceOrientationEvent.requestPermission(true);
    sensorPermission=permission==='granted';
   }
  }catch(error){sensorPermission=false}
@@ -4282,14 +4293,19 @@ async function getQibla(){
   const lat=latitude*Math.PI/180,lon=longitude*Math.PI/180,kaLat=21.4225*Math.PI/180,kaLon=39.8262*Math.PI/180;
   const y=Math.sin(kaLon-lon),x=Math.cos(lat)*Math.tan(kaLat)-Math.sin(lat)*Math.cos(kaLon-lon);
   qiblaBearing=normalizeQiblaAngle(Math.atan2(y,x)*180/Math.PI);
+  qiblaDeclinationReady=false;
+  const declination=await getQiblaMagneticDeclination(latitude,longitude);
+  if(Number.isFinite(declination)){qiblaDeclination=declination;qiblaDeclinationReady=true}
+  if(qiblaMagneticHeading!==null)qiblaHeading=normalizeQiblaAngle(qiblaMagneticHeading+(qiblaDeclinationReady?qiblaDeclination:0));
   updateQiblaCompass();
   if(degree)degree.textContent=qiblaBearing.toFixed(1)+'°';
   const gpsAccuracy=Number(position.coords.accuracy);
   if(accuracy)accuracy.textContent=Number.isFinite(gpsAccuracy)?'± '+Math.round(gpsAccuracy)+' متر':'تم تحديد الموقع';
   if(status){
-   if(qiblaSensorHasReading)status.textContent='تم تحديد موقعك والبوصلة تعمل لحظيًا. وجّه السهم الذهبي لأعلى الشاشة.';
+   if(qiblaSensorHasReading&&qiblaDeclinationReady)status.textContent='تم تحديد موقعك وتصحيح الشمال المغناطيسي بنموذج WMM2025. وجّه السهم الذهبي لأعلى الشاشة.';
+   else if(qiblaSensorHasReading)status.textContent='تم حساب القبلة والبوصلة تعمل، لكن تعذّر تحميل تصحيح الشمال المغناطيسي؛ قد يوجد فرق بسيط في اتجاه السهم.';
    else if(!sensorPermission)status.textContent='تم تحديد القبلة، لكن إذن مستشعر البوصلة غير متاح. اسمح به من إعدادات المتصفح.';
-   else status.textContent='تم حساب القبلة من موقعك. البوصلة الحية غير مدعومة؛ الزاوية محسوبة من الشمال.';
+   else status.textContent='تم حساب القبلة من موقعك. في هذا الجهاز البوصلة الحية غير متاحة.';
   }
   if(Number.isFinite(gpsAccuracy)&&gpsAccuracy>500&&status)status.textContent+=' دقة GPS الحالية منخفضة؛ جرّب مكانًا مفتوحًا.';
  }catch(error){
