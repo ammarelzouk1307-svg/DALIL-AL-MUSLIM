@@ -2104,7 +2104,7 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 
 </head>
 <body>
-<header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
+<header><div class="brand"><div class="brand-mark"><img src="./logo-day.svg" class="auto-day-night-logo" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
 <section id="home" class="page active">
 <div class="welcome"><div><div class="eyebrow">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><h2 id="welcomeUserTitle">أهلاً بك في دليل المسلم 🌙</h2><p>اجعل لقلبك نصيباً من الذكر والطمأنينة كل يوم.</p></div><div class="date-chip" id="todayDate">اليوم</div></div>
@@ -2316,7 +2316,7 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
   </div>
   <audio id="mushafAudio" preload="none"></audio>
 </div><div class="toast" id="toast"></div>
-<div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./icon-v46.svg" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل باسم مستخدم وكلمة مرور لحفظ تقدمك ومتابعته من أجهزتك.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button><button id="accountPairButton" class="pair-shortcut" type="button" hidden title="الدخول باستخدام QR من الهاتف" aria-label="الدخول باستخدام QR" onclick="openDesktopPairModal()">▦</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()">
+<div class="account-gate" id="accountGate" aria-modal="true" role="dialog" aria-labelledby="accountGateTitle"><div class="account-card"><div class="account-moon"><img src="./logo-day.svg" class="auto-day-night-logo" alt=""></div><div class="eyebrow">أهلاً بك في</div><h2 id="accountGateTitle">دليل المسلم</h2><p class="account-subtitle">سجّل باسم مستخدم وكلمة مرور لحفظ تقدمك ومتابعته من أجهزتك.</p><div class="account-switch"><button id="accountLoginTab" class="active" type="button" onclick="setAccountMode('login')">دخول</button><button id="accountRegisterTab" type="button" onclick="setAccountMode('register')">حساب جديد</button><button id="accountPairButton" class="pair-shortcut" type="button" hidden title="الدخول باستخدام QR من الهاتف" aria-label="الدخول باستخدام QR" onclick="openDesktopPairModal()">▦</button></div><form id="accountForm" autocomplete="on" onsubmit="event.preventDefault();submitAccount()">
 <div id="accountUsernameField"><label for="accountUsernameInput">اسم المستخدم</label><input id="accountUsernameInput" name="username" type="text" autocomplete="username" minlength="2" maxlength="28" placeholder="اكتب اسم المستخدم" required></div>
 <div class="account-photo-control" id="accountPhotoControl"><div class="account-photo-preview" id="accountPhotoPreview">👤</div><div class="account-photo-info"><b>صورة الحساب</b><small>الصورة محفوظة على هذا الجهاز فقط حاليًا</small></div><button class="soft-btn" type="button" onclick="document.getElementById('accountPhotoInput').click()">اختيار صورة</button><input id="accountPhotoInput" type="file" accept="image/*" hidden onchange="previewAccountPhoto(this)"></div>
 <label for="accountPasswordInput">كلمة المرور</label><div class="account-password-wrap"><input id="accountPasswordInput" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="٨ أحرف على الأقل" required><button id="accountPasswordToggle" class="account-password-toggle" type="button" onclick="toggleAccountPassword()" aria-pressed="false">إظهار</button></div>
@@ -4220,5 +4220,16 @@ function updateMushafHeader(page){
   }
  },true);
 })();
-</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script></body>
+</script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script><script>
+(function(){
+ function updateDalilLogo(){
+  var h=new Date().getHours();
+  var logo=h>=6&&h<18?'./logo-day.svg':'./logo-night.svg';
+  document.querySelectorAll('.auto-day-night-logo').forEach(function(img){if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);});
+ }
+ updateDalilLogo();
+ setInterval(updateDalilLogo,60000);
+})();
+</script>
+</body>
 </html>
