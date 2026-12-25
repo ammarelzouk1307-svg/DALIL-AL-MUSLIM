@@ -2917,11 +2917,13 @@ function setupMushafPageTurn(){
   if(current.longPressed){if(e.cancelable)e.preventDefault();return}
   if(!current.moved&&current.hit&&mushafMode==='meanings'){
    showMushafMeaning(Number(current.hit.dataset.ayah),Number(current.hit.dataset.page));
+   toggleMushafChrome();
    if(e.cancelable)e.preventDefault();
    return;
   }
   if(!current.moved&&current.hit&&mushafMode==='recitation'&&mushafRecitationModeActive){
    chooseMushafAyah(Number(current.hit.dataset.ayah),Number(current.hit.dataset.page));
+   toggleMushafChrome();
    if(e.cancelable)e.preventDefault();
    return;
   }
@@ -4218,6 +4220,20 @@ function updateMushafHeader(page){
   if(picker?.classList.contains('open')&&!event.target.closest('.mushaf-surah-card')&&!event.target.closest('#mushafIndexButton')){
    if(typeof closeMushafSurahPicker==='function')closeMushafSurahPicker();
   }
+ },true);
+})();
+</script>
+<script id="mushaf-anywhere-chrome-toggle">
+(function(){
+ if(window.__dalilAnywhereChromeToggle)return;
+ window.__dalilAnywhereChromeToggle=true;
+ document.addEventListener('click',function(event){
+  const reader=document.getElementById('mushafReader');
+  if(!reader||!reader.classList.contains('open'))return;
+  if(!reader.contains(event.target))return;
+  if(event.target.closest('#mushafSinglePage'))return;
+  if(event.target.closest('button,select,input,textarea,a,[role="button"],.mushaf-mode-menu,.mushaf-surah-card'))return;
+  if(typeof toggleMushafChrome==='function')toggleMushafChrome();
  },true);
 })();
 </script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script>
