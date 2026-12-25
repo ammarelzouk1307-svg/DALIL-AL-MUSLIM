@@ -2605,6 +2605,46 @@ body[data-theme="light"] .nb-composer-dock{background:linear-gradient(180deg,#ff
 @media(max-width:760px){.nb-sidebar{position:absolute;z-index:4;top:0;bottom:0;right:0;width:min(300px,84vw);max-width:84vw;transform:translateX(105%);transition:transform .25s ease;box-shadow:-12px 0 35px #0005}.nb-layout.sidebar-open .nb-sidebar{transform:translateX(0)}.nb-layout.sidebar-open .nb-side-backdrop{display:block;position:absolute;z-index:3;inset:0;background:#0008;backdrop-filter:blur(2px)}.nb-sidebar-heading button{display:block}.nb-scroll{padding:18px 12px}.nb-bubble{max-width:88%;font-size:12px;padding:11px 13px}.nb-composer-dock{padding-left:10px;padding-right:10px}.nb-suggestions{grid-template-columns:1fr}.nb-empty{justify-content:center}}
 @media(max-width:390px){.nb-topbar{gap:6px;padding-inline:9px}.nb-top-icon{width:38px;height:38px;flex-basis:38px}.nb-brand-heart{width:36px;height:36px}.nb-top-brand b{font-size:15px}.nb-top-brand small{font-size:8px}.nb-empty-heart{width:68px;height:68px}}
 @media(prefers-reduced-motion:reduce){.nb-brand-heart svg,.nb-empty-heart svg,.nb-typing .nb-bubble span{animation:none}.nb-message,.nb-empty{animation:none}.nb-sidebar{transition:none}}
+
+/* Nabdah visual refinement: filled pulse heart, compact sidebar, free-flow AI replies */
+.nb-brand-heart svg .nb-heart-core,.nb-empty-heart svg .nb-heart-core,.nb-heart-avatar svg .nb-heart-core{fill:url(#nbHeartGradient);stroke:#f8df99;stroke-width:1.1;filter:drop-shadow(0 2px 3px #0005)}
+.nb-brand-heart svg .nb-heart-glint,.nb-empty-heart svg .nb-heart-glint,.nb-heart-avatar svg .nb-heart-glint{fill:none;stroke:#fff4cf;stroke-width:1.5;stroke-linecap:round;opacity:.9}
+.nb-brand-heart svg .nb-heart-pulse,.nb-empty-heart svg .nb-heart-pulse,.nb-heart-avatar svg .nb-heart-pulse{fill:none;stroke:#29432e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb-empty-heart{background:radial-gradient(circle at 45% 35%,#315e3c,#102619 74%)}
+.nb-heart-avatar{background:linear-gradient(145deg,#284f35,#102419);border-color:#e4c36f99}
+.nb-message.user{justify-content:flex-end}
+.nb-user-bubble{max-width:min(82%,740px);padding:12px 16px;border:1px solid #d5b35b66;border-radius:19px 19px 5px 19px;background:linear-gradient(145deg,#493b1d,#2e2919);color:#fff1ca;font-size:13px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 7px 18px #0002}
+.nb-message.assistant{justify-content:flex-start;align-items:flex-start;gap:11px;margin-bottom:22px}
+.nb-message.assistant .nb-heart-avatar{margin-top:4px}
+.nb-assistant-text{flex:1;min-width:0;max-width:100%;padding:2px 0 9px;color:#f0ead7;font-size:13px;line-height:2.05;white-space:pre-wrap;overflow-wrap:anywhere}
+.nb-code-card{width:min(100%,820px);margin:9px 0 13px;overflow:hidden;border:1px solid #bc984b88;border-radius:15px;background:#09140e;box-shadow:0 9px 25px #0004;direction:ltr;text-align:left}
+.nb-code-head{height:39px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 11px;border-bottom:1px solid #d1ae5a35;background:linear-gradient(100deg,#1d3525,#122118);color:#f0d78e;font-size:10px}
+.nb-code-copy{padding:6px 11px;border:1px solid #d4b15f70;border-radius:9px;background:#e4c46a18;color:#f5dc98;font-size:10px;font-weight:800}
+.nb-code-card pre{max-height:430px;overflow:auto;margin:0;padding:15px;color:#e8f0dc;font:12px/1.8 Consolas,"Courier New",monospace;tab-size:2;white-space:pre;direction:ltr;text-align:left;scrollbar-width:thin;scrollbar-color:#806c3e #0b160f}
+.nb-code-card code{font:inherit;white-space:pre}
+.nb-thinking{display:flex;align-items:center;gap:5px;min-height:34px;padding:7px 2px}
+.nb-thinking span{width:7px;height:7px;border-radius:50%;background:#eccd79;animation:nbDots 1.1s ease-in-out infinite}
+.nb-thinking span:nth-child(2){animation-delay:.15s}.nb-thinking span:nth-child(3){animation-delay:.3s}
+.nb-layout.sidebar-collapsed .nb-sidebar{width:0;flex-basis:0;min-width:0;padding-left:0;padding-right:0;border-left:0;opacity:0;pointer-events:none;transition:width .24s ease,flex-basis .24s ease,padding .24s ease,opacity .18s ease}
+.nb-sidebar{transition:width .24s ease,flex-basis .24s ease,padding .24s ease,opacity .18s ease}
+body[data-theme="light"] .nb-user-bubble{background:linear-gradient(145deg,#f2e3bf,#fff4dc);color:#4b3812;border-color:#dfc98e}
+body[data-theme="light"] .nb-assistant-text{color:#3f3929}
+body[data-theme="light"] .nb-code-card{background:#f7f1e3;border-color:#d8bf7f}
+body[data-theme="light"] .nb-code-head{background:#ede2c4;color:#694c12;border-color:#deca91}
+body[data-theme="light"] .nb-code-card pre{background:#fffaf0;color:#2b3b2f}
+body[data-theme="light"] .nb-code-copy{color:#694c12;border-color:#c9ad67;background:#fff8e7}
+@media(max-width:760px){
+ .nb-layout.sidebar-collapsed .nb-sidebar{width:min(300px,84vw);flex-basis:auto;min-width:0;opacity:1}
+ .nb-layout.sidebar-open .nb-sidebar{opacity:1}
+ .nb-message{width:100%;gap:7px}
+ .nb-user-bubble{max-width:88%;padding:10px 13px;font-size:12px}
+ .nb-assistant-text{font-size:12px;line-height:2}
+ .nb-heart-avatar{width:30px;height:30px;flex-basis:30px;border-radius:11px}
+ .nb-heart-avatar svg{width:20px;height:20px}
+ .nb-code-card{width:100%;max-width:100%}
+ .nb-code-card pre{max-height:340px;padding:12px;font-size:11px}
+ .nb-layout.sidebar-open .nb-sidebar{transform:translateX(0)}
+}
 </style>
 </head>
 <body>
@@ -4858,7 +4898,7 @@ function updateMushafHeader(page){
 (function(){
  'use strict';
  const STORE='dalil_nabdah_conversations_v1',ACTIVE='dalil_nabdah_active_v1',LEGACY='dalil_assistant_history_v1';
- const HEART='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39S7 29 7 17.5C7 10.3 16.2 6.5 24 14c7.8-7.5 17-3.7 17 3.5C41 29 24 39 24 39Z"/><path d="M12 24h7l3-6 5 12 3-6h6"/></svg>';
+ const HEART='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="nbHeartGradient" x1="8" y1="7" x2="39" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe7a0"/><stop offset=".48" stop-color="#e8bd58"/><stop offset="1" stop-color="#b77d2c"/></linearGradient></defs><path class="nb-heart-core" d="M24 40S5.5 28.8 5.5 16.9C5.5 7.6 16.7 4.6 24 13.2 31.3 4.6 42.5 7.6 42.5 16.9 42.5 28.8 24 40 24 40Z"/><path class="nb-heart-glint" d="M12 16.5c.6-3.5 3.4-5.3 6.3-4.9"/><path class="nb-heart-pulse" d="M11 24h7l3-6 5.2 12 3.1-6H37"/></svg>';
  let chats=[],activeId='',loaded=false,busy=false,serviceChecked=false;
  function makeId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
  function current(){return chats.find(item=>item.id===activeId)||null}
@@ -4871,7 +4911,11 @@ function updateMushafHeader(page){
   if(!chats.length){try{const legacy=JSON.parse(localStorage.getItem(LEGACY)||'[]');if(Array.isArray(legacy)&&legacy.length){const messages=legacy.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-80);if(messages.length){const first=messages.find(m=>m.role==='user');chats.push({id:makeId(),title:first?first.content.slice(0,38):'محادثة سابقة',createdAt:Date.now(),updatedAt:Date.now(),messages})}}}catch(error){}}
   activeId=localStorage.getItem(ACTIVE)||'';if(!chats.some(c=>c.id===activeId))activeId=chats[0]?.id||'';if(!activeId)createRecord();else save();
  }
- function addHeart(parent){const icon=document.createElement('span');icon.className='nb-heart-avatar';icon.innerHTML=HEART;parent.append(icon)}
+ function addHeart(parent){const icon=document.createElement('span');icon.className='nb-heart-avatar';icon.innerHTML=HEART;icon.setAttribute('aria-label','نبضة');parent.append(icon)}
+ function appendAssistantText(parent,text){if(!text)return;const block=document.createElement('div');block.className='nb-assistant-text';block.textContent=text;parent.append(block)}
+ function copyCode(code,button){const original=button.textContent;const done=()=>{button.textContent='تم النسخ ✓';setStatus('تم نسخ الكود.');setTimeout(()=>{button.textContent=original},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy())}else fallbackCopy();function fallbackCopy(){const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{document.execCommand('copy');done()}catch(error){setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}field.remove()}}
+ function appendCodeBlock(parent,code,language){const card=document.createElement('div');card.className='nb-code-card';const head=document.createElement('div');head.className='nb-code-head';const label=document.createElement('span');label.textContent=language||'كود';const copy=document.createElement('button');copy.type='button';copy.className='nb-code-copy';copy.textContent='نسخ الكود';copy.addEventListener('click',()=>copyCode(code,copy));head.append(label,copy);const pre=document.createElement('pre');const node=document.createElement('code');node.textContent=code;pre.append(node);card.append(head,pre);parent.append(card)}
+ function renderAssistantContent(parent,content){const source=String(content||'');const fenced=/```([^\\s`{]*)[^\\S\\r\\n]*\\r?\\n?([\\s\\S]*?)```/g;let cursor=0,match,hasCode=false;while((match=fenced.exec(source))){hasCode=true;appendAssistantText(parent,source.slice(cursor,match.index));const code=String(match[2]||'').replace(/^\\r?\\n/,'').replace(/\\r?\\n$/,'');appendCodeBlock(parent,code,match[1]||'كود');cursor=fenced.lastIndex}if(hasCode){appendAssistantText(parent,source.slice(cursor));return}const trimmed=source.trim();const looksLikeCode=/^(?:<!doctype\\s+html|<html[\\s>]|import\\s+.+from\\s+|export\\s+|const\\s+\\w+\\s*=|let\\s+\\w+\\s*=|var\\s+\\w+\\s*=|function\\s+\\w+\\s*\\(|async\\s+function|def\\s+\\w+\\s*\\(|class\\s+\\w+|#include\\s*<|\\{[\\s\\S]*:\s*["'])/i.test(trimmed);if(looksLikeCode&&trimmed.split('\\n').length>=2){appendCodeBlock(parent,trimmed,'كود');return}appendAssistantText(parent,source)}
  function scrollDown(){const box=document.getElementById('assistantMessages');if(box)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}
  function renderMessages(){
   const box=document.getElementById('assistantMessages');if(!box)return;box.replaceChildren();const chat=current();
@@ -4882,9 +4926,9 @@ function updateMushafHeader(page){
    ['اشرح لي معنى آية الكرسي ببساطة.','ما أذكار الصباح؟ اذكر المصدر إذا كنت متأكدًا.','ساعدني أفهم موضوعًا دراسيًا بطريقة سهلة.','ما الفرق بين الحديث الصحيح والضعيف؟'].forEach(value=>{const button=document.createElement('button');button.type='button';button.textContent=value;button.addEventListener('click',()=>ask(value));suggestions.append(button)});
    empty.append(emblem,title,desc,hint,suggestions);box.append(empty);
   }else{
-   chat.messages.forEach(message=>{const row=document.createElement('article');row.className='nb-message '+message.role;if(message.role==='assistant')addHeart(row);const bubble=document.createElement('div');bubble.className='nb-bubble';bubble.textContent=message.content;row.append(bubble);box.append(row)});
+   chat.messages.forEach(message=>{const row=document.createElement('article');row.className='nb-message '+message.role;if(message.role==='assistant'){addHeart(row);renderAssistantContent(row,message.content)}else{const bubble=document.createElement('div');bubble.className='nb-user-bubble';bubble.textContent=message.content;row.append(bubble)}box.append(row)});
   }
-  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const bubble=document.createElement('div');bubble.className='nb-bubble';bubble.innerHTML='<span></span><span></span><span></span>';typing.append(bubble);box.append(typing)}
+  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const dots=document.createElement('div');dots.className='nb-thinking';dots.innerHTML='<span></span><span></span><span></span>';typing.append(dots);box.append(typing)}
   scrollDown();
  }
  function renderThreads(){
@@ -4899,8 +4943,9 @@ function updateMushafHeader(page){
   });
  }
  function render(){renderThreads();renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const send=document.getElementById('assistantSendButton');if(send)send.disabled=busy}
- function closeSidebar(){document.getElementById('assistantLayout')?.classList.remove('sidebar-open')}
- function toggleSidebar(){document.getElementById('assistantLayout')?.classList.toggle('sidebar-open')}
+ function isMobileSidebar(){return window.matchMedia&&window.matchMedia('(max-width:760px)').matches}
+ function closeSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;layout.classList.remove('sidebar-open');if(!isMobileSidebar())layout.classList.add('sidebar-collapsed')}
+ function toggleSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;if(isMobileSidebar()){layout.classList.toggle('sidebar-open')}else{layout.classList.toggle('sidebar-collapsed')}}
  function createChat(){if(busy){setStatus('انتظر انتهاء الإجابة الحالية أولًا.');return}const chat=current();if(chat&&!chat.messages.length){closeSidebar();render();document.getElementById('assistantInput')?.focus();return}createRecord();closeSidebar();render();setStatus('بدأت محادثة جديدة.');document.getElementById('assistantInput')?.focus()}
  function selectChat(id){if(busy){setStatus('انتظر انتهاء الرد قبل التنقل بين المحادثات.');return}if(!chats.some(c=>c.id===id))return;activeId=id;save();closeSidebar();render();setStatus('تم فتح المحادثة المحفوظة.')}
  function deleteChat(id){if(busy){setStatus('انتظر انتهاء الإجابة الحالية أولًا.');return}if(!chats.some(c=>c.id===id))return;if(!confirm('هل تريد حذف هذه المحادثة نهائيًا من هذا الجهاز؟'))return;chats=chats.filter(c=>c.id!==id);if(activeId===id)activeId=chats[0]?.id||'';if(!activeId)createRecord();else save();render();setStatus('تم حذف المحادثة.')}
