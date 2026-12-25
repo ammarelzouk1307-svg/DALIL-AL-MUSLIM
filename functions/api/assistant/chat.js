@@ -1,6 +1,6 @@
 import { apiJson, getSessionUser, sameOrigin } from "../../_shared/auth.js";
 
-const MODEL = "llama-3.3-70b-versatile";
+const MODEL = "openai/gpt-oss-120b";
 const DAILY_LIMIT = 20;
 const MAX_MESSAGE_CHARS = 2500;
 const MAX_HISTORY_MESSAGES = 10;
@@ -69,12 +69,30 @@ export async function onRequestGet({ request, env }) {
   try {
     const user = await getSessionUser(request, env);
     if (!user) return apiJson({ ready: false, authenticated: false, error: "سجّل الدخول لاستخدام نبضة." }, 401);
-    const ready = typeof env.GROQ_API_KEY === "string" && env.GROQ_API_KEY.length > 10;
-    return apiJson({
-      ready,
-      authenticated: true,
-      message: ready ? "نبضة جاهزة." : "أضف Secret باسم GROQ_API_KEY في إعدادات Cloudflare ثم أعد النشر."
-    });
+    if (typeof env.GROQ_API_KEY !== "string" || env.GROQ_API_KEY.length < 10) {
+      return apiJson({ ready: false, authenticated: true, message: "أضف Secret باسم GROQ_API_KEY في إعدادات Cloudflare ثم أعد النشر." });
+    }
+    let check;
+    try {
+      check = await fetch("https://api.groq.com/openai/v1/models", {
+        headers: { "Authorization": "Bearer " + env.GROQ_API_KEY, "Accept": "application/json" }
+      });
+    } catch (_) {
+      return apiJson({ ready: false, authenticated: true, message: "تعذر الوصول إلى Groq الآن. تحقق من الاتصال وحاول مرة أخرى." });
+    }
+    if (check.status === 401 || check.status === 403) {
+      return apiJson({ ready: false, authenticated: true, message: "مفتاح Groq غير صحيح أو غير مخوّل. راجع Secret باسم GROQ_API_KEY في Cloudflare." });
+    }
+    if (!check.ok) {
+      return apiJson({ ready: false, authenticated: true, message: "Groq لم يستطع التحقق من المفتاح الآن. حاول مرة أخرى بعد قليل." });
+    }
+    let modelList = {};
+    try { modelList = await check.json(); } catch (_) {}
+    const modelAvailable = Array.isArray(modelList.data) && modelList.data.some(item => item && item.id === MODEL);
+    if (!modelAvailable) {
+      return apiJson({ ready: false, authenticated: true, message: "المفتاح يعمل، لكن نموذج نبضة غير متاح لهذا الحساب حاليًا." });
+    }
+    return apiJson({ ready: true, authenticated: true, message: "نبضة متصلة وجاهزة." });
   } catch (_) {
     return apiJson({ ready: false, error: "تعذر التحقق من حسابك الآن." }, 500);
   }
@@ -118,9 +136,20 @@ export async function onRequestPost({ request, env }) {
           },
           body: JSON.stringify({
             model: MODEL,
-            messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-            temperature: 0.4,
-            max_tokens: 1000
+            messages: (() => {
+              const conversation = messages.map(message => ({ ...message }));
+              const firstUser = conversation.findIndex(message => message.role === "user");
+              if (firstUser >= 0) {
+                conversation[firstUser] = {
+                  ...conversation[firstUser],
+                  content: SYSTEM_PROMPT + "\\n\\nرسالة المستخدم:\\n" + conversation[firstUser].content
+                };
+              }
+              return conversation;
+            })(),
+            temperature: 0.5,
+            max_completion_tokens: 1000,
+            reasoning_effort: "medium"
           }),
           signal: controller.signal
         });
@@ -141,7 +170,11 @@ export async function onRequestPost({ request, env }) {
       if (providerResponse.status === 401 || providerResponse.status === 403) {
         return apiJson({ error: "مفتاح Groq غير صحيح أو غير مفعّل. راجع Secret باسم GROQ_API_KEY في Cloudflare." }, 503);
       }
-      return apiJson({ error: "حدث خطأ مؤقت في خدمة الذكاء الاصطناعي. حاول مرة أخرى." }, 503);
+      const providerMessage = String(result?.error?.message || result?.message || "").slice(0, 180);
+      if (providerResponse.status === 400 && /model|parameter|token/i.test(providerMessage)) {
+        return apiJson({ error: "إعداد نموذج Groq غير مقبول حاليًا. راجع إعدادات النموذج وحاول مرة أخرى." }, 503);
+      }
+      return apiJson({ error: "حدث خطأ مؤقت في خدمة الذكاء الاصطناعي. جرّب مرة أخرى بعد قليل." }, 503);
     }
 
     const answer = result?.choices?.[0]?.message?.content;
