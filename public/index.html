@@ -2333,6 +2333,77 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
  }
 }
 </style>
+
+<style id="home-main-buttons-motion-v1">
+/* Premium motion for the main home-screen action buttons only. */
+#home .home-actions-grid .tile,
+#home .quick-actions .quick-action,
+#home .hero .gold-btn{
+ position:relative!important;isolation:isolate;overflow:hidden!important;
+ transform:translateZ(0);
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),
+ box-shadow .24s ease,filter .24s ease,border-color .24s ease!important;
+}
+#home .home-actions-grid .tile{
+ border:1px solid #c7a75588!important;
+ background:linear-gradient(145deg,#173b29 0%,#10281c 58%,#091a12 100%)!important;
+ box-shadow:inset 0 1px 0 #ffffff20,0 7px 17px #0005,0 0 13px #d9b65b18!important;
+ animation:homeTileLift 4.4s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(3n+2){animation-delay:.35s}
+#home .home-actions-grid .tile:nth-child(3n){animation-delay:.7s}
+#home .home-actions-grid .tile .ico{
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease!important;
+ filter:drop-shadow(0 0 5px #e5c77844);
+}
+#home .home-actions-grid .tile .tile-arrow{
+ transition:transform .28s ease,opacity .28s ease!important;
+}
+#home .quick-actions .quick-action{
+ border:1px solid #c7a75588!important;
+ background:linear-gradient(135deg,#1b3a29,#0c2117)!important;
+ color:#f7e3ad!important;
+ box-shadow:inset 0 1px #ffffff1c,0 5px 14px #0005!important;
+}
+#home .hero .gold-btn{
+ box-shadow:0 5px 15px #0005,0 0 13px #d9b65b35!important;
+ animation:homeCtaGlow 3.2s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:before,
+#home .quick-actions .quick-action:before,
+#home .hero .gold-btn:before{
+ content:""!important;position:absolute!important;inset:0!important;
+ z-index:0!important;pointer-events:none!important;
+ background:linear-gradient(112deg,transparent 20%,#ffffff35 48%,transparent 72%)!important;
+ transform:translateX(-140%) skewX(-17deg);
+ animation:homeButtonShine 5.2s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(2n):before,
+#home .quick-actions .quick-action:nth-child(2n):before{animation-delay:1.6s}
+#home .home-actions-grid .tile>*,
+#home .quick-actions .quick-action>*,
+#home .hero .gold-btn>*{position:relative;z-index:1}
+#home .home-actions-grid .tile:hover,
+#home .quick-actions .quick-action:hover,
+#home .hero .gold-btn:hover{
+ transform:translateY(-5px) scale(1.025)!important;
+ filter:brightness(1.16) saturate(1.12)!important;
+ border-color:#ffe3a0!important;
+ box-shadow:inset 0 1px #ffffff35,0 12px 24px #0008,0 0 20px #d9b65b66!important;
+}
+#home .home-actions-grid .tile:hover .ico{transform:translateY(-2px) rotate(-5deg) scale(1.12);filter:drop-shadow(0 0 9px #f1d58a99)}
+#home .home-actions-grid .tile:hover .tile-arrow{transform:translateX(-5px)}
+#home .home-actions-grid .tile:active,
+#home .quick-actions .quick-action:active,
+#home .hero .gold-btn:active{transform:scale(.96)!important;filter:brightness(1.22)!important}
+@keyframes homeButtonShine{0%,72%,100%{transform:translateX(-140%) skewX(-17deg)}88%{transform:translateX(140%) skewX(-17deg)}}
+@keyframes homeTileLift{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes homeCtaGlow{0%,100%{box-shadow:0 5px 15px #0005,0 0 9px #d9b65b25}50%{box-shadow:0 7px 18px #0006,0 0 19px #d9b65b70}}
+@media(prefers-reduced-motion:reduce){
+ #home .home-actions-grid .tile,#home .hero .gold-btn{animation:none!important}
+ #home .home-actions-grid .tile:before,#home .quick-actions .quick-action:before,#home .hero .gold-btn:before{animation:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
