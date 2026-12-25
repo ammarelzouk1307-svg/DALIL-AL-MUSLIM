@@ -4241,5 +4241,20 @@ function updateMushafHeader(page){
  setInterval(updateDalilOuterIcon,60000);
 })();
 </script>
+<style>
+#dalilUpdateNotice{position:fixed;inset:0;z-index:99999;background:#000b;display:none;place-items:center;padding:20px;backdrop-filter:blur(8px)}
+#dalilUpdateNotice .update-card{width:min(360px,100%);background:linear-gradient(145deg,#173d2d,#071b14);border:1px solid #d9b65b;border-radius:24px;padding:25px;text-align:center;color:#fff5d5;box-shadow:0 20px 70px #0009}
+#dalilUpdateNotice .update-symbol{font-size:42px;margin-bottom:8px}
+#dalilUpdateNotice h3{margin:6px 0 12px;color:#f4d47d}
+#dalilUpdateNotice p{line-height:1.8;color:#e0d6b8;font-size:14px}
+#dalilUpdateNotice .update-actions{display:flex;gap:10px;margin-top:18px}
+#dalilUpdateNotice button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:bold;cursor:pointer}
+#dalilUpdateNow{background:linear-gradient(90deg,#e5bd56,#fff0a0);color:#2b2109}
+#dalilUpdateLater{background:#ffffff15;color:#fff;border:1px solid #ffffff25!important}
+</style>
+<div id="dalilUpdateNotice" role="dialog" aria-modal="true"><div class="update-card"><div class="update-symbol">🔄</div><h3>تحديث التطبيق</h3><p>فيه تحديث جديد لشعار دليل المسلم. اضغط «تحديث الآن» لتحميل آخر نسخة وإعادة فتح التطبيق.</p><div class="update-actions"><button id="dalilUpdateNow">تحديث الآن</button><button id="dalilUpdateLater">لاحقًا</button></div></div></div>
+<script>
+(function(){var box=document.getElementById('dalilUpdateNotice');if(!box)return;setTimeout(function(){box.style.display='grid';},1200);document.getElementById('dalilUpdateLater').onclick=function(){box.style.display='none';};document.getElementById('dalilUpdateNow').onclick=async function(){var btn=this;btn.disabled=true;btn.textContent='جارٍ التحديث…';try{if('serviceWorker'in navigator){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(reg){return reg.update().catch(function(){});}));}location.reload();}catch(e){location.reload();}};})();
+</script>
 </body>
 </html>
