@@ -2706,7 +2706,7 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 const $=id=>document.getElementById(id);let deferredPrompt=null,count=Number(localStorage.getItem('dalil_count')||0),total=Number(localStorage.getItem('dalil_total')||0),currentZikr=localStorage.getItem('dalil_zikr')||'سبحان الله';
 const surahs=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri()}
+function showPage(id){const target=$(id);if(!target||!target.classList.contains('page')){if(typeof showToast==='function')showToast('القسم غير متاح حاليًا، حاول مرة أخرى');return false}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri();return true}
 function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";document.body.dataset.theme=safeTheme;localStorage.setItem("dalil_theme",safeTheme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=safeTheme==="light"?"#fff8e8":"#100d06";if($("themeSelect"))$("themeSelect").value=safeTheme}
 function changeTheme(theme){applyTheme(theme);showToast(theme==="light"?"تم تفعيل الوضع الذهبي الفاتح":"تم تفعيل الوضع الذهبي الداكن")}
@@ -2960,7 +2960,7 @@ function openMushafReader(page){
   try{history.pushState({dalilMushaf:true},'',location.pathname+location.search+'#mushaf');mushafHistoryActive=true}catch(e){}
  }
  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='quran'));
- reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');
+ reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.classList.add('mushaf-open');setupMushafPageTurn();
  let saved=604;try{saved=Number(localStorage.getItem('dalil_mushaf_last_page'))||604}catch(e){}
  let savedStyle='gold';try{savedStyle=localStorage.getItem('dalil_mushaf_style')||savedStyle}catch(e){}
  applyMushafStyle(savedStyle);
