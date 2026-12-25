@@ -2911,10 +2911,31 @@ function revealOtherMushafRecitationAyah(number){
  refreshMushafRecitationVerseVisuals();
  return true;
 }
+async function switchMushafRecitationAyah(number,page){
+ const session=mushafMemorizeSession,n=Number(number),p=Number(page);
+ if(!session||!session.active||session.type!=='recitation'||!n||!p)return;
+ let verses=session.verses||[];
+ if(Number(session.page)!==p||!verses.some(item=>Number(item.number)===n)){
+  try{
+   const data=await fetchMushafPageVerses(p);
+   verses=(data.ayahs||[]).filter(item=>Number(item.page)===p||(!item.page&&mushafPageByAyah.get(Number(item.number))===p));
+  }catch(e){showToast('تعذر تحميل الآيات، حاول مرة أخرى.');return}
+ }
+ const index=verses.findIndex(item=>Number(item.number)===n);
+ if(index<0){showToast('الآية المختارة غير متاحة في الصفحة.');return}
+ if(mushafMemorizeSession!==session||!session.active)return;
+ session.page=p;session.verses=verses;session.index=index;
+ session.pendingRetry=false;session.pendingAdvance=false;session.pendingSilenceReplay=false;
+ session.wordIndex=0;session.expectedWords=null;session.selectedAyahs=new Set([n]);session.verseVisualStates=new Map();
+ mushafSelectedAyah=n;mushafSelectedPage=p;mushafCurrentPage=p;
+ revealOtherMushafRecitationAyah(n);
+ updateMushafMemorizeDock();setMushafMemorizeDockStatus('تم اختيار آية جديدة. استمع إليها ثم سمّعها.');
+ await playMushafAyah(n,session.reciter||getSelectedMushafReciter(),true);
+}
 function chooseMushafAyah(number,page){
  number=Number(number);page=Number(page);if(!number||!page)return;
  if(mushafMode==='recitation'&&mushafMemorizeSession&&mushafMemorizeSession.active&&mushafMemorizeSession.type==='recitation'){
-  revealOtherMushafRecitationAyah(number);
+  switchMushafRecitationAyah(number,page);
   return;
  }
  if((mushafMode==='memorize'||mushafMode==='recitation')&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('أنهِ الجلسة الحالية أولًا لاختيار آية أخرى.');return}
