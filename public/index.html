@@ -4863,7 +4863,7 @@ function updateMushafHeader(page){
  function makeId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
  function current(){return chats.find(item=>item.id===activeId)||null}
  function setStatus(value){const el=document.getElementById('assistantStatus');if(el)el.textContent=value}
- function save(){try{chats=chats.slice(0,40).map(chat=>({...chat,messages:(chat.messages||[]).slice(-80)}));localStorage.setItem(STORE,JSON.stringify(chats));localStorage.setItem(ACTIVE,activeId)}catch(error){setStatus('تعذر حفظ المحادثة على هذا الجهاز. قد تكون مساحة التخزين ممتلئة.')}}
+ function save(){try{chats=chats.slice(0,40);for(const chat of chats){chat.messages=(chat.messages||[]).slice(-80)}localStorage.setItem(STORE,JSON.stringify(chats));localStorage.setItem(ACTIVE,activeId)}catch(error){setStatus('تعذر حفظ المحادثة على هذا الجهاز. قد تكون مساحة التخزين ممتلئة.')}}
  function createRecord(){const item={id:makeId(),title:'محادثة جديدة',createdAt:Date.now(),updatedAt:Date.now(),messages:[]};chats.unshift(item);activeId=item.id;save();return item}
  function load(){
   if(loaded)return;loaded=true;
