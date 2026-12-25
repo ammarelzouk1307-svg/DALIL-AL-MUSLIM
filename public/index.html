@@ -2935,7 +2935,7 @@ async function switchMushafRecitationAyah(number,page){
 function chooseMushafAyah(number,page){
  number=Number(number);page=Number(page);if(!number||!page)return;
  if(mushafMode==='recitation'&&mushafMemorizeSession&&mushafMemorizeSession.active&&mushafMemorizeSession.type==='recitation'){
-  switchMushafRecitationAyah(number,page);
+  showToast('كمّل التسميع الحالي، وبعد ما تنهيه اختار آية جديدة.');
   return;
  }
  if((mushafMode==='memorize'||mushafMode==='recitation')&&mushafMemorizeSession&&mushafMemorizeSession.active){showToast('أنهِ الجلسة الحالية أولًا لاختيار آية أخرى.');return}
