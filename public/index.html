@@ -2759,7 +2759,7 @@ body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;borde
     <div class="nb-status" id="assistantStatus" aria-live="polite">نبضة جاهزة لمساعدتك.</div>
     <form class="nb-composer" id="assistantForm" onsubmit="sendAssistantMessage(event)">
      <textarea id="assistantInput" rows="1" maxlength="2500" placeholder="اكتب رسالتك إلى نبضة..." aria-label="اكتب رسالتك إلى نبضة"></textarea>
-     <button type="button" id="assistantStopButton" aria-label="إيقاف الرد" title="إيقاف الرد" hidden onclick="stopAssistantResponse()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>إيقاف</span></button>
+     <button type="button" id="assistantStopButton" aria-label="إيقاف الرد" title="إيقاف الرد" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>إيقاف</span></button>
      <button type="submit" id="assistantSendButton" aria-label="إرسال الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 4-5"/></svg></button>
     </form>
     <div class="nb-footer-note">قد يخطئ الذكاء الاصطناعي؛ تحقّق من المعلومات الشرعية المهمة من مصادر موثوقة.</div>
@@ -5076,7 +5076,7 @@ function updateMushafHeader(page){
    row.append(select,remove);list.append(row);
   });
  }
- function render(){renderThreads();renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const send=document.getElementById('assistantSendButton');if(send)send.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop)stop.hidden=!busy}
+ function render(){renderThreads();renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const send=document.getElementById('assistantSendButton');if(send)send.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop){stop.hidden=!busy;stop.style.display=busy?'flex':'none'}}
  function isMobileSidebar(){return window.matchMedia&&window.matchMedia('(max-width:760px)').matches}
  function closeSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;layout.classList.remove('sidebar-open');if(!isMobileSidebar())layout.classList.add('sidebar-collapsed')}
  function toggleSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;if(isMobileSidebar()){layout.classList.toggle('sidebar-open')}else{layout.classList.toggle('sidebar-collapsed')}}
@@ -5086,7 +5086,7 @@ function updateMushafHeader(page){
  function closeToHome(){closeSidebar();if(typeof window.showPage==='function')window.showPage('home')}
  function resizeInput(){const input=document.getElementById('assistantInput');if(!input)return;input.style.height='auto';input.style.height=Math.min(input.scrollHeight,126)+'px'}
  function ask(text){const input=document.getElementById('assistantInput');if(!input)return;input.value=text;resizeInput();sendMessage()}
- function setBusy(value){busy=!!value;renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const button=document.getElementById('assistantSendButton');if(button)button.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop)stop.hidden=!busy}
+ function setBusy(value){busy=!!value;renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const button=document.getElementById('assistantSendButton');if(button)button.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop){stop.hidden=!busy;stop.style.display=busy?'flex':'none'}}
  function stopAssistantResponse(){if(!activeRequestController||!busy)return;activeRequestToken++;const controller=activeRequestController;activeRequestController=null;busy=false;controller.abort();setBusy(false);setStatus('تم إيقاف الرد. رسالتك محفوظة ويمكنك المحاولة مرة أخرى.');renderThreads();renderMessages();document.getElementById('assistantInput')?.focus()}
  async function sendMessage(event){
   if(event&&event.preventDefault)event.preventDefault();if(busy)return;const input=document.getElementById('assistantInput'),text=String(input?.value||'').trim();
@@ -5123,7 +5123,7 @@ function updateMushafHeader(page){
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCodePreview();const input=document.getElementById('assistantInput');if(event.target===input&&event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}});
  document.addEventListener('input',event=>{if(event.target?.id==='assistantInput')resizeInput()});
  window.initAssistantChat=init;window.toggleAssistantSidebar=toggleSidebar;window.closeAssistantSidebar=closeSidebar;window.closeAssistantToHome=closeToHome;
- window.createAssistantChat=createChat;window.clearAssistantChat=createChat;window.askAssistantSuggestion=ask;window.sendAssistantMessage=sendMessage;window.stopAssistantResponse=stopAssistantResponse;window.renderAssistantChat=render;
+ window.createAssistantChat=createChat;window.clearAssistantChat=createChat;window.askAssistantSuggestion=ask;window.sendAssistantMessage=sendMessage;window.stopAssistantResponse=stopAssistantResponse;window.renderAssistantChat=render;const stopControl=document.getElementById('assistantStopButton');if(stopControl)stopControl.addEventListener('click',stopAssistantResponse);
 })();
 </script>
 
