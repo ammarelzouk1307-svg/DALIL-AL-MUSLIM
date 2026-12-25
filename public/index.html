@@ -2677,6 +2677,11 @@ body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;borde
  .nb-preview-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
  .nb-preview-head{padding-inline:12px}
 }
+
+.nb-code-copy.copied{border-color:#66c68e;background:#183d29;color:#a5f0bf}
+.nb-code-preview{white-space:nowrap}
+.nb-code-preview svg{flex:0 0 16px}
+@media(max-width:360px){.nb-code-preview span{font-size:0}.nb-code-preview{width:33px;padding:0}.nb-code-preview svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -4945,10 +4950,26 @@ function updateMushafHeader(page){
  }
  function addHeart(parent){const icon=document.createElement('span');icon.className='nb-heart-avatar';icon.innerHTML=HEART;icon.setAttribute('aria-label','نبضة');parent.append(icon)}
  function appendAssistantText(parent,text){if(!text)return;const block=document.createElement('div');block.className='nb-assistant-text';block.textContent=text;parent.append(block)}
- function copyCode(code,button){const original=button.textContent;const done=()=>{button.textContent='تم النسخ ✓';setStatus('تم نسخ الكود.');setTimeout(()=>{button.textContent=original},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy())}else fallbackCopy();function fallbackCopy(){const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{document.execCommand('copy');done()}catch(error){setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}field.remove()}}
+ function copyCode(code,button){
+  let resetTimer=0;
+  const done=()=>{
+   button.classList.add('copied');button.title='تم النسخ';button.setAttribute('aria-label','تم النسخ');
+   setStatus('تم نسخ الكود.');
+   clearTimeout(resetTimer);
+   resetTimer=setTimeout(()=>{button.classList.remove('copied');button.title='نسخ الكود';button.setAttribute('aria-label','نسخ الكود')},1400);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy())}
+  else fallbackCopy();
+  function fallbackCopy(){
+   const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+   try{if(document.execCommand('copy'))done();else setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}
+   catch(error){setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}
+   field.remove();
+  }
+ }
  function isPreviewableCode(code,language){
   const lang=String(language||'').toLowerCase();
-  if(['html','htm','css','js','javascript','jsx'].includes(lang))return true;
+  if(['html','htm','css','js','javascript'].includes(lang))return true;
   return /<!doctype\s+html|<html[\s>]|<body[\s>]/i.test(String(code||''));
  }
  function makePreviewDocument(code,language){
@@ -4958,7 +4979,7 @@ function updateMushafHeader(page){
   if(lang==='css'){
    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main></body></html>';
   }
-  if(lang==='js'||lang==='javascript'||lang==='jsx'){
+  if(lang==='js'||lang==='javascript'){
    const safeScript=String(code||'').replace(/<\/script/gi,'<\\/script');
    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>body{background:#f7f7f7;color:#222}#app{min-height:80vh}</style></head><body><main id="app"></main><script>'+safeScript+'<\/script></body></html>';
   }
@@ -5086,7 +5107,7 @@ function updateMushafHeader(page){
    if(!response.ok||!data.ready){setStatus(data.message||data.error||'لم تكتمل إعدادات نبضة في Cloudflare بعد.');return}setStatus('نبضة متصلة وجاهزة للمحادثة.');
   }catch(error){setStatus('تعذر التحقق من الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.')}
  }
- document.addEventListener('keydown',event=>{const input=document.getElementById('assistantInput');if(event.target===input&&event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCodePreview();const input=document.getElementById('assistantInput');if(event.target===input&&event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}});
  document.addEventListener('input',event=>{if(event.target?.id==='assistantInput')resizeInput()});
  window.initAssistantChat=init;window.toggleAssistantSidebar=toggleSidebar;window.closeAssistantSidebar=closeSidebar;window.closeAssistantToHome=closeToHome;
  window.createAssistantChat=createChat;window.clearAssistantChat=createChat;window.askAssistantSuggestion=ask;window.sendAssistantMessage=sendMessage;window.renderAssistantChat=render;
