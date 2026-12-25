@@ -719,10 +719,9 @@
       flag.description = qlFlagText(flag);
     }
     flags.sort((a, b) => Number(a.wordIndex) - Number(b.wordIndex));
-    // The learner's rule: up to two detected mistakes still count as correct.
-    // Three or more detected mistakes make the ayah "mixed".
+    // No tolerated mistakes: any detected, calibrated mistake marks the ayah as mixed.
     return {
-      status: flags.length > 2 ? "mixed" : "correct",
+      status: flags.length > 0 ? "mixed" : "correct",
       flags,
       mistakeCount: flags.length,
       checked,
