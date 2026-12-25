@@ -2075,7 +2075,34 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
 .mushaf-reader.mushaf-recit-mode .mushaf-recitation-range-label{display:none!important}
 .mushaf-reader.mushaf-recit-mode .mushaf-memorize-head b{font-size:10px!important}
 .mushaf-reader.mushaf-recit-mode .mushaf-memorize-head button{font-size:9px!important;padding:4px 7px!important}
-</style></head>
+</style><style id="mushaf-meaning-styles">
+.mushaf-meaning-panel{position:fixed;z-index:58;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));max-height:min(54svh,460px);overflow:auto;margin-inline:auto;padding:15px 16px 13px;border:1px solid #d9b65f;border-radius:21px;background:linear-gradient(150deg,#183b2af7,#07150df7 78%);box-shadow:0 18px 52px #000c,inset 0 1px #fff2;color:#f8edcf;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.985);transition:opacity .2s,transform .22s,visibility .2s;overscroll-behavior:contain}
+.mushaf-meaning-panel[hidden]{display:none!important}.mushaf-meaning-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.mushaf-meaning-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #d9b65f35}
+.mushaf-meaning-head small{font-size:9px;color:#d8b96f;font-weight:800}.mushaf-meaning-head h3{margin:4px 0 0;font-size:14px;line-height:1.6;color:#ffedbd}
+.mushaf-meaning-head button{flex:none;width:34px;height:34px;border:1px solid #d9b65f77;border-radius:12px;background:#ffffff0b;color:#ffe5a0;font-size:24px;line-height:1}
+.mushaf-meaning-verse-label{margin:12px 0 4px;color:#d5b66b;font-size:10px;font-weight:800}
+.mushaf-meaning-verse{padding:8px 11px;border:1px solid #d9b65f38;border-radius:13px;background:#ffffff09;color:#fff2ce;font-family:"Times New Roman",serif;font-size:19px;line-height:2;text-align:center}
+.mushaf-meaning-body-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:13px 1px 5px}
+.mushaf-meaning-body-head b{font-size:12px;color:#ffe7a1}.mushaf-meaning-body-head span{padding:5px 8px;border:1px solid #d9b65f4a;border-radius:20px;color:#e4cb8b;font-size:9px}
+.mushaf-meaning-text{margin:0;padding:2px 2px 4px;color:#f0e7d1;font-size:13px;line-height:2.05;white-space:pre-wrap}
+.mushaf-meaning-credit{margin-top:9px;padding-top:8px;border-top:1px solid #d9b65f28;color:#c4b58d;font-size:9px;line-height:1.8}
+.mushaf-meaning-retry{margin-top:10px;padding:9px 13px;border:1px solid #d9b65f77;border-radius:12px;background:#d9b65f1c;color:#ffe8aa;font-size:11px;font-weight:800}.mushaf-meaning-retry[hidden]{display:none!important}
+body[data-theme="light"] .mushaf-meaning-panel{background:linear-gradient(150deg,#fff9e9f7,#f1e5c8f7 78%);color:#46340f;border-color:#b89545;box-shadow:0 18px 52px #0005,inset 0 1px #fff}
+body[data-theme="light"] .mushaf-meaning-head h3,body[data-theme="light"] .mushaf-meaning-body-head b{color:#67490c}
+body[data-theme="light"] .mushaf-meaning-head small,body[data-theme="light"] .mushaf-meaning-verse-label{color:#94701f}
+body[data-theme="light"] .mushaf-meaning-head button{background:#fff1ce;color:#77550d;border-color:#c6a65d}
+body[data-theme="light"] .mushaf-meaning-verse{background:#fffdf5;color:#4f390d;border-color:#d8bf7d}
+body[data-theme="light"] .mushaf-meaning-body-head span{color:#78580f;border-color:#c6a65d}
+body[data-theme="light"] .mushaf-meaning-text{color:#48360f}body[data-theme="light"] .mushaf-meaning-credit{color:#806d43;border-color:#c6a65d}
+body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
+#mushafReader.mushaf-meanings-mode .mushaf-footer{display:none!important}
+.mushaf-ayah-hit.meaning-target polygon{fill:rgba(225,181,75,.24)!important;stroke:rgba(217,164,48,.95)!important;stroke-width:2.2!important;filter:drop-shadow(0 0 4px #d9ad4266)}
+@media(max-width:430px){.mushaf-meaning-panel{left:7px;right:7px;bottom:calc(8px + env(safe-area-inset-bottom));max-height:56svh;padding:12px;border-radius:18px}.mushaf-meaning-verse{font-size:17px}.mushaf-meaning-text{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.mushaf-meaning-panel{transition:none}}
+</style>
+
+</head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
@@ -2209,6 +2236,7 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
     <button type="button" aria-pressed="false" data-mushaf-mode="listening" onclick="setMushafMode('listening')"><span>🎧</span><b>سماع</b><small>استمع للقارئ الذي اخترته</small></button>
     <button type="button" aria-pressed="false" data-mushaf-mode="memorize" onclick="setMushafMode('memorize')"><span>🎙️</span><b>حفظ</b><small>استمع للآية ثم اقرأها في الميكروفون</small></button>
     <button type="button" aria-pressed="false" data-mushaf-mode="recitation" onclick="setMushafMode('recitation')"><span>✨</span><b>تسميع</b><small>اقرأ الآيات وسيتم تمييز ما سمعه التطبيق</small></button>
+    <button type="button" aria-pressed="false" data-mushaf-mode="meanings" onclick="setMushafMode('meanings')"><span>📚</span><b>معاني الآيات</b><small>اضغط على أي آية لعرض تفسيرها الميسّر</small></button>
     <p>لبداية الحفظ من آية معينة، اضغط مطولًا عليها أولًا. التقييم الصوتي آلي وقد يخطئ، ولا يغني عن معلّم متقن.</p>
   </div>
   <main class="mushaf-reader-stage" id="mushafStage">
@@ -2230,6 +2258,15 @@ body[data-theme="light"] .quick-action{background:linear-gradient(115deg,#fffdf5
     </div>
     <div class="mushaf-memorize-status" id="mushafMemorizeStatus" hidden role="status" aria-live="polite"></div>
   </main>
+  <section class="mushaf-meaning-panel" id="mushafMeaningPanel" hidden role="region" aria-label="تفسير الآية" aria-live="polite">
+    <div class="mushaf-meaning-head"><div><small>معاني القرآن الكريم</small><h3 id="mushafMeaningTitle">تفسير الآية</h3></div><button type="button" onclick="closeMushafMeaning()" aria-label="إغلاق المعنى">×</button></div>
+    <div class="mushaf-meaning-verse-label">الآية الكريمة</div>
+    <div class="mushaf-meaning-verse" id="mushafMeaningVerse"></div>
+    <div class="mushaf-meaning-body-head"><b>المعنى والتفسير</b><span>التفسير الميسّر</span></div>
+    <p class="mushaf-meaning-text" id="mushafMeaningText">جارٍ تحميل التفسير...</p>
+    <div class="mushaf-meaning-credit">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</div>
+    <button class="mushaf-meaning-retry" id="mushafMeaningRetry" type="button" onclick="retryMushafMeaning()" hidden>إعادة المحاولة</button>
+  </section>
   <footer class="mushaf-footer" id="mushafFooter">
     <section class="mushaf-memorize-dock" id="mushafMemorizeDock" hidden aria-label="أدوات الحفظ">
       <div class="mushaf-memorize-head"><b id="mushafMemorizeTitle">الحفظ الصوتي</b><button type="button" onclick="stopMushafMemorize()" aria-label="إنهاء الوضع">إنهاء</button></div>
@@ -2327,7 +2364,8 @@ const MUSHAF_COORD_URLS=[
  'https://raw.githubusercontent.com/MoKhawatmi/tajweed-mushaf-verse-maps/master/versePolygons.min.json'
 ];
 const MUSHAF_COORD_WIDTH=740,MUSHAF_COORD_HEIGHT=1150;
-const mushafImageCache=new Map(),mushafVerseCache=new Map();
+const mushafImageCache=new Map(),mushafVerseCache=new Map(),mushafMeaningCache=new Map();
+let mushafMeaningRequestToken=0,mushafMeaningLastAyah=null,mushafMeaningLastPage=null;
 let mushafCoordsByPage=new Map(),mushafPageByAyah=new Map(),mushafCoordsReady=null,mushafSpreadToken=0;
 const MUSHAF_RECITERS=[
  {id:'ar.alafasy',name:'مشاري راشد العفاسي',bitrate:128},
@@ -2840,7 +2878,7 @@ function setupMushafPageTurn(){
    const ayah=Number(hit.dataset.ayah),hitPage=Number(hit.dataset.page);
    holdTimer=setTimeout(()=>{
     if(!state||state.id!==e.pointerId||state.moved)return;
-    state.longPressed=true;chooseMushafAyah(ayah,hitPage);
+    state.longPressed=true;if(mushafMode!=='meanings')chooseMushafAyah(ayah,hitPage);
    },1500);
   }
   try{page.setPointerCapture(e.pointerId)}catch(err){}
@@ -2877,6 +2915,11 @@ function setupMushafPageTurn(){
    return;
   }
   if(current.longPressed){if(e.cancelable)e.preventDefault();return}
+  if(!current.moved&&current.hit&&mushafMode==='meanings'){
+   showMushafMeaning(Number(current.hit.dataset.ayah),Number(current.hit.dataset.page));
+   if(e.cancelable)e.preventDefault();
+   return;
+  }
   if(!current.moved&&current.hit&&mushafMode==='recitation'&&mushafRecitationModeActive){
    chooseMushafAyah(Number(current.hit.dataset.ayah),Number(current.hit.dataset.page));
    if(e.cancelable)e.preventDefault();
@@ -3086,7 +3129,13 @@ function updateMushafMemorizeDock(){
 }
 async function setMushafMode(mode){
  closeMushafModeMenu();
+ closeMushafMeaning();
+ $('mushafReader')?.classList.toggle('mushaf-meanings-mode',mode==='meanings');
  if(mode==='reading'){stopMushafMemorize();mushafMode='reading';updateMushafModeMenu();showToast('وضع القراءة العادي');return}
+ if(mode==='meanings'){
+  stopMushafMemorize();stopMushafRecitation();mushafMode='meanings';updateMushafModeMenu();
+  showToast('اضغط على أي آية لعرض التفسير الميسّر.');return;
+ }
  if(mode==='listening'){
   stopMushafMemorize();stopMushafRecitation();mushafMode='listening';updateMushafModeMenu();
   try{
@@ -3584,6 +3633,51 @@ async function fetchMushafPageVerses(page){
  if(cached&&Array.isArray(cached.ayahs)&&cached.ayahs.length){mushafVerseCache.set(page,cached);return cached}
  const result=await fetchQuranJson('/page/'+page+'/quran-uthmani',j=>j&&j.code===200&&j.data&&Array.isArray(j.data.ayahs)&&j.data.ayahs.length);
  writeQuranCache('page',page,result.data);mushafVerseCache.set(page,result.data);return result.data;
+}
+function closeMushafMeaning(){
+ mushafMeaningRequestToken++;
+ document.querySelectorAll('.mushaf-ayah-hit.meaning-target').forEach(hit=>hit.classList.remove('meaning-target'));
+ const panel=$('mushafMeaningPanel');if(!panel)return;
+ panel.classList.remove('open');
+ setTimeout(()=>{if(!panel.classList.contains('open'))panel.hidden=true},220);
+}
+function retryMushafMeaning(){
+ if(mushafMeaningLastAyah)showMushafMeaning(mushafMeaningLastAyah,mushafMeaningLastPage||mushafCurrentPage);
+}
+async function showMushafMeaning(number,page){
+ number=Number(number);page=Number(page)||Number(mushafPageByAyah.get(number))||mushafCurrentPage;
+ if(!number||mushafMode!=='meanings')return;
+ const panel=$('mushafMeaningPanel'),title=$('mushafMeaningTitle'),verseBox=$('mushafMeaningVerse'),textBox=$('mushafMeaningText'),retry=$('mushafMeaningRetry');
+ if(!panel||!title||!verseBox||!textBox)return;
+ const token=++mushafMeaningRequestToken;
+ mushafMeaningLastAyah=number;mushafMeaningLastPage=page;
+ panel.hidden=false;panel.classList.remove('open');
+ requestAnimationFrame(()=>{if(token===mushafMeaningRequestToken)panel.classList.add('open')});
+ title.textContent='جارٍ تحميل تفسير الآية...';verseBox.textContent='جارٍ تحميل نص الآية...';textBox.textContent='جارٍ تحميل التفسير الميسّر...';if(retry)retry.hidden=true;
+ document.querySelectorAll('.mushaf-ayah-hit.meaning-target').forEach(hit=>hit.classList.remove('meaning-target'));
+ const selectedHit=document.querySelector('.mushaf-ayah-hit[data-ayah="'+number+'"]');if(selectedHit)selectedHit.classList.add('meaning-target');
+ try{
+  let tafsirTask=mushafMeaningCache.get(number);
+  if(!tafsirTask){
+   tafsirTask=fetchQuranJson('/ayah/'+number+'/ar.muyassar',j=>j&&j.code===200&&j.data&&typeof j.data.text==='string').then(result=>result.data);
+   mushafMeaningCache.set(number,tafsirTask);
+   tafsirTask.catch(()=>{if(mushafMeaningCache.get(number)===tafsirTask)mushafMeaningCache.delete(number)});
+  }
+  const [tafsir,pageData]=await Promise.all([tafsirTask,fetchMushafPageVerses(page)]);
+  if(token!==mushafMeaningRequestToken||mushafMode!=='meanings')return;
+  const ayah=(pageData.ayahs||[]).find(item=>Number(item.number)===number);
+  const surahName=tafsir.surah?.name||ayah?.surah?.name||'القرآن الكريم';
+  const ayahNumber=Number(tafsir.numberInSurah||ayah?.numberInSurah||number);
+  title.textContent='سورة '+surahName+' · الآية '+ayahNumber.toLocaleString('ar-EG');
+  verseBox.textContent=ayah?.text||'تعذر تحميل نص الآية من صفحة المصحف.';
+  textBox.textContent=String(tafsir.text||'لم يتوفر تفسير لهذه الآية.');
+  if(retry)retry.hidden=true;
+ }catch(error){
+  if(token!==mushafMeaningRequestToken)return;
+  title.textContent='تعذر تحميل معنى الآية';verseBox.textContent='';
+  textBox.textContent='تأكد من اتصال الإنترنت، ثم اضغط إعادة المحاولة.';
+  if(retry)retry.hidden=false;
+ }
 }
 function placeholderMushafReciterChooser(){return null}
 document.addEventListener('keydown',e=>{
