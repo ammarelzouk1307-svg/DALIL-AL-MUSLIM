@@ -2404,6 +2404,69 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
  #home .home-actions-grid .tile:before,#home .quick-actions .quick-action:before,#home .hero .gold-btn:before{animation:none!important}
 }
 </style>
+
+<style id="home-tile-icon-animations-v2">
+/* Keep the two rows of home tiles shining together, in sync. */
+#home .home-actions-grid .tile:before{animation-delay:0s!important}
+#home .home-actions-grid .tile{animation-delay:0s!important}
+/* Each home shortcut gets a small motion that matches its meaning. */
+#home .home-actions-grid .tile:nth-child(1) .ico svg{
+ transform-origin:center;animation:homeQuranPages 3.1s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(1) .ico svg path:last-child{
+ transform-box:fill-box;transform-origin:left center;
+ animation:homeQuranLeaf 3.1s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(2) .ico svg{
+ animation:homeAzkarGlow 2.8s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(3) .ico svg{
+ transform-origin:center;animation:homeTasbeehTurn 4.2s linear infinite;
+}
+#home .home-actions-grid .tile:nth-child(4) .ico svg circle{
+ transform-box:fill-box;transform-origin:center;
+ animation:homeClockTick 4s steps(12,end) infinite;
+}
+#home .home-actions-grid .tile:nth-child(5) .ico svg{
+ transform-origin:center;animation:homeCompassTurn 6s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(6) .ico svg{
+ transform-origin:center;animation:homeDuaPulse 2.2s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(7) .ico svg{
+ transform-origin:center;animation:homeCalendarFlip 3.6s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(8) .ico svg{
+ transform-origin:center;animation:homeLeaderBars 2.4s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(9) .ico svg{
+ transform-origin:center;animation:homeNewsFloat 2.8s ease-in-out infinite;
+}
+#home .home-actions-grid .tile:nth-child(10) .ico svg{
+ transform-origin:center;animation:homeSettingsTurn 7s linear infinite;
+}
+@keyframes homeQuranPages{
+ 0%,100%{transform:perspective(100px) rotateY(0) scale(1)}
+ 45%,58%{transform:perspective(100px) rotateY(-13deg) scale(1.04)}
+}
+@keyframes homeQuranLeaf{
+ 0%,100%{transform:scaleX(1)}
+ 45%,58%{transform:scaleX(.72)}
+}
+@keyframes homeAzkarGlow{0%,100%{filter:drop-shadow(0 0 2px #e5c77844)}50%{filter:drop-shadow(0 0 9px #e5c778bb)}}
+@keyframes homeTasbeehTurn{to{transform:rotate(360deg)}}
+@keyframes homeClockTick{0%,100%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}}
+@keyframes homeCompassTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes homeDuaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes homeCalendarFlip{0%,100%{transform:perspective(100px) rotateY(0)}45%,55%{transform:perspective(100px) rotateY(22deg)}}
+@keyframes homeLeaderBars{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.84)}}
+@keyframes homeNewsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes homeSettingsTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ #home .home-actions-grid .tile .ico svg,
+ #home .home-actions-grid .tile .ico svg *{animation:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
