@@ -4936,7 +4936,7 @@ function updateMushafHeader(page){
  'use strict';
  const STORE='dalil_nabdah_conversations_v1',ACTIVE='dalil_nabdah_active_v1',LEGACY='dalil_assistant_history_v1';
  const HEART='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="nbHeartGradient" x1="8" y1="7" x2="39" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe7a0"/><stop offset=".48" stop-color="#e8bd58"/><stop offset="1" stop-color="#b77d2c"/></linearGradient></defs><path class="nb-heart-core" d="M24 40S5.5 28.8 5.5 16.9C5.5 7.6 16.7 4.6 24 13.2 31.3 4.6 42.5 7.6 42.5 16.9 42.5 28.8 24 40 24 40Z"/><path class="nb-heart-glint" d="M12 16.5c.6-3.5 3.4-5.3 6.3-4.9"/><path class="nb-heart-pulse" d="M11 24h7l3-6 5.2 12 3.1-6H37"/></svg>';
- let chats=[],activeId='',loaded=false,busy=false,serviceChecked=false;
+ let chats=[],activeId='',loaded=false,busy=false,serviceChecked=false,activeRequestController=null,activeRequestToken=0;
  function makeId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
  function current(){return chats.find(item=>item.id===activeId)||null}
  function setStatus(value){const el=document.getElementById('assistantStatus');if(el)el.textContent=value}
@@ -5079,7 +5079,7 @@ function updateMushafHeader(page){
  function isMobileSidebar(){return window.matchMedia&&window.matchMedia('(max-width:760px)').matches}
  function closeSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;layout.classList.remove('sidebar-open');if(!isMobileSidebar())layout.classList.add('sidebar-collapsed')}
  function toggleSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;if(isMobileSidebar()){layout.classList.toggle('sidebar-open')}else{layout.classList.toggle('sidebar-collapsed')}}
- function createChat(){if(busy){setStatus('انتظر انتهاء الإجابة الحالية أولًا.');return}const chat=current();if(chat&&!chat.messages.length){closeSidebar();render();document.getElementById('assistantInput')?.focus();return}createRecord();closeSidebar();render();setStatus('بدأت محادثة جديدة.');document.getElementById('assistantInput')?.focus()}
+ function createChat(){if(activeRequestController){activeRequestToken++;activeRequestController.abort();activeRequestController=null}busy=false;createRecord();closeSidebar();render();setStatus('بدأت محادثة جديدة. تم إيقاف الطلب السابق إن كان لا يزال جاريًا.');document.getElementById('assistantInput')?.focus()}
  function selectChat(id){if(busy){setStatus('انتظر انتهاء الرد قبل التنقل بين المحادثات.');return}if(!chats.some(c=>c.id===id))return;activeId=id;save();closeSidebar();render();setStatus('تم فتح المحادثة المحفوظة.')}
  function deleteChat(id){if(busy){setStatus('انتظر انتهاء الإجابة الحالية أولًا.');return}if(!chats.some(c=>c.id===id))return;if(!confirm('هل تريد حذف هذه المحادثة نهائيًا من هذا الجهاز؟'))return;chats=chats.filter(c=>c.id!==id);if(activeId===id)activeId=chats[0]?.id||'';if(!activeId)createRecord();else save();render();setStatus('تم حذف المحادثة.')}
  function closeToHome(){closeSidebar();if(typeof window.showPage==='function')window.showPage('home')}
@@ -5091,14 +5091,25 @@ function updateMushafHeader(page){
   if(!text){if(input)input.focus();return}if(text.length>2500){setStatus('الرسالة طويلة جدًا؛ اختصرها إلى ٢٥٠٠ حرف.');return}if(!navigator.onLine){setStatus('تحتاج إلى اتصال بالإنترنت لاستخدام نبضة.');return}
   let chat=current();if(!chat)chat=createRecord();const target=chat;const previous=chat.messages.slice(-9).map(m=>({role:m.role,content:m.content}));
   chat.messages.push({role:'user',content:text,at:Date.now()});if(chat.title==='محادثة جديدة')chat.title=text.slice(0,38)+(text.length>38?'…':'');chat.updatedAt=Date.now();save();
-  if(input){input.value='';input.style.height='auto'}setBusy(true);setStatus('نبضة تكتب ردها…');renderThreads();
+  if(input){input.value='';input.style.height='auto'}
+  const requestToken=++activeRequestToken,controller=new AbortController();activeRequestController=controller;let requestTimedOut=false;
+  const timeoutId=setTimeout(()=>{requestTimedOut=true;controller.abort()},48000);
+  setBusy(true);setStatus('جارٍ إرسال سؤالك إلى نبضة…');renderThreads();
   try{
-   const response=await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[...previous,{role:'user',content:text}]})});
+   const response=await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[...previous,{role:'user',content:text}]}),signal:controller.signal});
    let data={};try{data=await response.json()}catch(error){}
+   if(requestToken!==activeRequestToken)return;
    if(!response.ok){if(response.status===401)throw new Error('سجّل الدخول إلى حسابك في دليل المسلم أولًا لاستخدام نبضة.');if(response.status===429)throw new Error(data.error||'وصلت إلى حد الاستخدام اليومي. حاول غدًا.');throw new Error(data.error||'تعذر الحصول على رد الآن. حاول مرة أخرى.')}
-   const answer=String(data.answer||'').trim();if(!answer)throw new Error('وصل رد فارغ. حاول مرة أخرى.');target.messages.push({role:'assistant',content:answer,at:Date.now()});target.updatedAt=Date.now();save();setStatus('تم الرد بواسطة نبضة. راجع المصادر الموثوقة في المسائل الشرعية المهمة.');
-  }catch(error){target.messages.push({role:'assistant',content:'تعذّر إكمال الطلب: '+(error.message||'حدث خطأ غير متوقع.'),at:Date.now()});target.updatedAt=Date.now();save();setStatus(error.message||'حدث خطأ في الاتصال بنبضة.')}
-  finally{setBusy(false);renderThreads();if(current()?.id===target.id)renderMessages();if(input&&!document.getElementById('assistantLayout')?.classList.contains('sidebar-open'))input.focus()}
+   const answer=String(data.answer||'').trim();if(!answer)throw new Error('وصل رد فارغ. حاول مرة أخرى.');target.messages.push({role:'assistant',content:answer,at:Date.now()});target.updatedAt=Date.now();save();setStatus('وصل رد نبضة. راجع المصادر الموثوقة في المسائل الشرعية المهمة.');
+  }catch(error){
+   if(requestToken===activeRequestToken){
+    const message=requestTimedOut?'الرد اتأخر عن المعتاد، فأوقفت التحميل بدل ما يفضل شغال. جرّب مرة أخرى لاحقًا.':(error.message||'حدث خطأ غير متوقع.');
+    target.messages.push({role:'assistant',content:'تعذّر إكمال الطلب: '+message,at:Date.now()});target.updatedAt=Date.now();save();setStatus(message);
+   }
+  }finally{
+   clearTimeout(timeoutId);
+   if(requestToken===activeRequestToken){activeRequestController=null;setBusy(false);renderThreads();if(current()?.id===target.id)renderMessages();if(input&&!document.getElementById('assistantLayout')?.classList.contains('sidebar-open'))input.focus()}
+  }
  }
  async function init(){
   load();render();if(serviceChecked)return;serviceChecked=true;setStatus('جارٍ الاتصال بنبضة…');
