@@ -4915,8 +4915,25 @@ function updateMushafHeader(page){
  function appendAssistantText(parent,text){if(!text)return;const block=document.createElement('div');block.className='nb-assistant-text';block.textContent=text;parent.append(block)}
  function copyCode(code,button){const original=button.textContent;const done=()=>{button.textContent='تم النسخ ✓';setStatus('تم نسخ الكود.');setTimeout(()=>{button.textContent=original},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy())}else fallbackCopy();function fallbackCopy(){const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{document.execCommand('copy');done()}catch(error){setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}field.remove()}}
  function appendCodeBlock(parent,code,language){const card=document.createElement('div');card.className='nb-code-card';const head=document.createElement('div');head.className='nb-code-head';const label=document.createElement('span');label.textContent=language||'كود';const copy=document.createElement('button');copy.type='button';copy.className='nb-code-copy';copy.textContent='نسخ الكود';copy.addEventListener('click',()=>copyCode(code,copy));head.append(label,copy);const pre=document.createElement('pre');const node=document.createElement('code');node.textContent=code;pre.append(node);card.append(head,pre);parent.append(card)}
- function renderAssistantContent(parent,content){const source=String(content||'');const fenced=/```([^\\s`{]*)[^\\S\\r\\n]*\\r?\\n?([\\s\\S]*?)```/g;let cursor=0,match,hasCode=false;while((match=fenced.exec(source))){hasCode=true;appendAssistantText(parent,source.slice(cursor,match.index));const code=String(match[2]||'').replace(/^\\r?\\n/,'').replace(/\\r?\\n$/,'');appendCodeBlock(parent,code,match[1]||'كود');cursor=fenced.lastIndex}if(hasCode){appendAssistantText(parent,source.slice(cursor));return}const trimmed=source.trim();const looksLikeCode=/^(?:<!doctype\\s+html|<html[\\s>]|import\\s+.+from\\s+|export\\s+|const\\s+\\w+\\s*=|let\\s+\\w+\\s*=|var\\s+\\w+\\s*=|function\\s+\\w+\\s*\\(|async\\s+function|def\\s+\\w+\\s*\\(|class\\s+\\w+|#include\\s*<|\\{[\\s\\S]*:\s*["'])/i.test(trimmed);if(looksLikeCode&&trimmed.split('\\n').length>=2){appendCodeBlock(parent,trimmed,'كود');return}appendAssistantText(parent,source)}
- function scrollDown(){const box=document.getElementById('assistantMessages');if(box)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}
+ function renderAssistantContent(parent,content){
+  const source=String(content||'');let cursor=0,hasCode=false;
+  while(true){
+   const open=source.indexOf('```',cursor);if(open<0)break;
+   const lineEnd=source.indexOf('\n',open+3);if(lineEnd<0)break;
+   const close=source.indexOf('```',lineEnd+1);if(close<0)break;
+   hasCode=true;appendAssistantText(parent,source.slice(cursor,open));
+   const language=source.slice(open+3,lineEnd).trim().split(' ')[0].slice(0,24)||'كود';
+   let code=source.slice(lineEnd+1,close);if(code.endsWith('\n'))code=code.slice(0,-1);
+   appendCodeBlock(parent,code,language);cursor=close+3;
+  }
+  if(hasCode){appendAssistantText(parent,source.slice(cursor));return}
+  const trimmed=source.trim();
+  const first=trimmed.slice(0,120).toLowerCase();
+  const codeStarts=['<!doctype html','<html','import ','export ','const ','let ','var ','function ','async function','def ','class ','#include'];
+  const looksLikeCode=codeStarts.some(prefix=>first.startsWith(prefix));
+  if(looksLikeCode&&trimmed.split('\n').length>=2){appendCodeBlock(parent,trimmed,'كود');return}
+  appendAssistantText(parent,source);
+ }
  function renderMessages(){
   const box=document.getElementById('assistantMessages');if(!box)return;box.replaceChildren();const chat=current();
   if(!chat||!chat.messages.length){
