@@ -2102,6 +2102,91 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 @media(prefers-reduced-motion:reduce){.mushaf-meaning-panel{transition:none}}
 </style>
 
+<style id="mushaf-ribbon-performance-v1">
+/* Saved-page ribbon: quick one-shot motion using transform/opacity only. */
+.mushaf-book-shell.has-bookmark:after{
+ content:""!important;position:absolute!important;z-index:12!important;
+ top:12px!important;right:-1px!important;width:9px!important;height:62px!important;
+ border-radius:0 0 0 5px!important;
+ background:linear-gradient(180deg,#ff9a9a 0%,#f04452 34%,#d71932 78%,#8e1022 100%)!important;
+ box-shadow:0 3px 11px #e3263670,0 0 15px #ff354533!important;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)!important;
+ transform-origin:top right!important;
+ animation:mushafBookmarkRibbonIn .46s cubic-bezier(.18,.82,.22,1) both!important;
+ pointer-events:none!important;
+}
+@keyframes mushafBookmarkRibbonIn{
+ 0%{opacity:0;transform:translateY(-9px) scaleY(.08) scaleX(.72)}
+ 65%{opacity:1;transform:translateY(2px) scaleY(1.06) scaleX(1.04)}
+ 100%{opacity:1;transform:translateY(0) scaleY(1) scaleX(1)}
+}
+/* Refined controls around the Quran page. Keep motion compositor-friendly. */
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon,
+.mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+.mushaf-play-toggle,.mushaf-repeat-toggle,
+.mushaf-font-tools button,.mushaf-mode-menu button{
+ transition:transform .18s ease,background-color .18s ease,border-color .18s ease,
+ color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon,
+.mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+.mushaf-play-toggle,.mushaf-repeat-toggle,.mushaf-font-tools button{
+ border:1px solid #c69b4b88!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#29200d,#111009)!important;
+ color:#ffe3a0!important;
+ box-shadow:inset 0 1px #ffffff16,0 4px 12px #0005!important;
+}
+.mushaf-toolbar-actions .mushaf-head-icon{width:39px!important;height:39px!important;font-size:23px!important}
+.mushaf-return-actions .mushaf-bookmark-icon.saved{
+ border-color:#ff626c!important;
+ background:linear-gradient(145deg,#641b22,#260d11)!important;
+ color:#ff858b!important;
+}
+.mushaf-nav-arrow,.mushaf-side-control{display:grid;place-items:center}
+.mushaf-action{padding:9px 14px!important;font-weight:800!important}
+.mushaf-mode-menu button{border-radius:15px!important}
+@media(hover:hover){
+ .mushaf-toolbar-actions .mushaf-head-icon:hover,
+ .mushaf-return-actions button:hover,.mushaf-nav-arrow:hover,
+ .mushaf-side-control:hover,.mushaf-action:hover,
+ .mushaf-play-toggle:hover,.mushaf-repeat-toggle:hover,
+ .mushaf-font-tools button:hover{
+  transform:translateY(-2px);
+  border-color:#ffe09a!important;
+  box-shadow:inset 0 1px #ffffff22,0 7px 17px #0007,0 0 12px #e4bd5a20!important;
+  filter:brightness(1.08);
+ }
+}
+.mushaf-toolbar-actions button:active,.mushaf-return-actions button:active,
+.mushaf-nav-arrow:active,.mushaf-side-control:active,.mushaf-action:active,
+.mushaf-play-toggle:active,.mushaf-repeat-toggle:active,
+.mushaf-font-tools button:active{
+ transform:scale(.93)!important;filter:brightness(1.16);
+}
+.mushaf-toolbar-actions button:focus-visible,.mushaf-return-actions button:focus-visible,
+.mushaf-nav-arrow:focus-visible,.mushaf-side-control:focus-visible,
+.mushaf-action:focus-visible,.mushaf-play-toggle:focus-visible,
+.mushaf-repeat-toggle:focus-visible,.mushaf-font-tools button:focus-visible{
+ outline:2px solid #ffe8a6;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+ .mushaf-book-shell.has-bookmark:after{animation:none!important}
+ .mushaf-toolbar-actions button,.mushaf-return-actions button,
+ .mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+ .mushaf-play-toggle,.mushaf-repeat-toggle,.mushaf-font-tools button,
+ .mushaf-mode-menu button{transition:none!important}
+}
+@media(max-width:430px){
+ .mushaf-book-shell.has-bookmark:after{top:9px!important;width:8px!important;height:54px!important}
+ .mushaf-toolbar-actions .mushaf-head-icon{width:35px!important;height:36px!important}
+ .mushaf-action{padding:8px 10px!important;font-size:10px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
