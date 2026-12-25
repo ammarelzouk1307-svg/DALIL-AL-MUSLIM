@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d06"><meta name="description" content="دليل المسلم — رفيقك اليومي للقرآن والأذكار والصلاة">
 <title>دليل المسلم | نورٌ في يومك</title>
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preload" as="image" href="https://images.unsplash.com/photo-1769428197781-e2f31a57c910?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1200" fetchpriority="high"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1792317917628-cc2e18613c87?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1200" fetchpriority="high"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-v45.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-v45.svg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preload" as="image" href="https://images.unsplash.com/photo-1769428197781-e2f31a57c910?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1200" fetchpriority="high"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1792317917628-cc2e18613c87?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1200" fetchpriority="high"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" id="dynamicDalilFavicon" href="./logo-day.svg" type="image/svg+xml"><link rel="apple-touch-icon" id="dynamicDalilAppleIcon" href="./logo-day.svg">
 <style>
 :root{color-scheme:dark;--bg:#100d06;--panel:#211a0b;--panel2:#30230b;--gold:#e1bd68;--gold2:#f6dfa0;--green:#c28a12;--muted:#bcae8b;--line:#66501d;--white:#fff8e8;--shadow:0 18px 50px #0007}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding-bottom:100px;background:radial-gradient(ellipse at 90% -8%,#5e430b 0,transparent 34%),radial-gradient(ellipse at 0 45%,#3b2a08 0,transparent 30%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -2104,7 +2104,7 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 
 </head>
 <body>
-<header><div class="brand"><div class="brand-mark"><img src="./logo-day.svg" class="auto-day-night-logo" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
+<header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
 <section id="home" class="page active">
 <div class="welcome"><div><div class="eyebrow">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><h2 id="welcomeUserTitle">أهلاً بك في دليل المسلم 🌙</h2><p>اجعل لقلبك نصيباً من الذكر والطمأنينة كل يوم.</p></div><div class="date-chip" id="todayDate">اليوم</div></div>
@@ -4222,13 +4222,23 @@ function updateMushafHeader(page){
 })();
 </script><script src="./quranlab-recitation.js?v=4"></script><script src="./activity-tracker.js?v=2"></script><script>
 (function(){
- function updateDalilLogo(){
+ function updateDalilOuterIcon(){
   var h=new Date().getHours();
-  var logo=h>=6&&h<18?'./logo-day.svg':'./logo-night.svg';
-  document.querySelectorAll('.auto-day-night-logo').forEach(function(img){if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);});
+  var icon=h>=6&&h<18?'./logo-day.svg':'./logo-night.svg';
+  var fav=document.getElementById('dynamicDalilFavicon');
+  var apple=document.getElementById('dynamicDalilAppleIcon');
+  if(fav&&fav.href!==new URL(icon,location.href).href)fav.href=icon;
+  if(apple&&apple.href!==new URL(icon,location.href).href)apple.href=icon;
+  var manifest=document.querySelector('link[rel="manifest"]');
+  if(manifest){
+   var data={name:'دليل المسلم',short_name:'دليل المسلم',lang:'ar',dir:'rtl',start_url:'./',scope:'./',display:'standalone',background_color:'#061713',theme_color:'#061713',description:'رفيقك اليومي للقرآن والأذكار والصلاة',icons:[{src:icon,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+   var blob=new Blob([JSON.stringify(data)],{type:'application/manifest+json'});
+   var next=URL.createObjectURL(blob);
+   if(manifest.href!==next)manifest.href=next;
+  }
  }
- updateDalilLogo();
- setInterval(updateDalilLogo,60000);
+ updateDalilOuterIcon();
+ setInterval(updateDalilOuterIcon,60000);
 })();
 </script>
 </body>
