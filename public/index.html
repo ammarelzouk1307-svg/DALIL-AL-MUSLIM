@@ -2593,7 +2593,7 @@ body:has(#assistant.active) .bottom-nav{display:none!important}
 .nb-status{width:min(850px,100%);min-height:17px;margin:0 auto 7px;color:#b4aa8c;font-size:9px;line-height:1.7}
 .nb-composer{width:min(850px,100%);display:flex;align-items:flex-end;gap:9px;margin:0 auto;padding:8px;border:1px solid #c9a44e88;border-radius:19px;background:linear-gradient(125deg,#172d20,#0f1d15);box-shadow:0 8px 24px #0004,inset 0 1px #fff1}
 .nb-composer textarea{flex:1;min-width:0;min-height:44px;max-height:126px;resize:none;padding:11px 10px;border:0;outline:0;background:transparent;color:#fff0c8;font-family:inherit;font-size:13px;line-height:1.8}.nb-composer textarea::placeholder{color:#9eaa91}
-.nb-composer button{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border:1px solid #ffedb1;border-radius:15px;background:linear-gradient(145deg,#f2d88f,#b88b39);color:#142118;box-shadow:0 5px 14px #0003;transition:.18s}.nb-composer button:active{transform:scale(.94)}.nb-composer button:disabled{opacity:.45;cursor:wait}.nb-composer button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb-composer button{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border:1px solid #ffedb1;border-radius:15px;background:linear-gradient(145deg,#f2d88f,#b88b39);color:#142118;box-shadow:0 5px 14px #0003;transition:.18s}.nb-composer button:active{transform:scale(.94)}.nb-composer button:disabled{opacity:.45;cursor:wait}.nb-composer button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nb-composer button[hidden]{display:none!important}.nb-composer #assistantStopButton{width:auto;min-width:74px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border-color:#ffaaa4;background:linear-gradient(145deg,#c94b42,#8d2927);color:#fff}.nb-composer #assistantStopButton svg{width:16px;height:16px;stroke-width:2.5}.nb-composer #assistantStopButton span{font-size:11px;font-weight:800}
 .nb-footer-note{width:min(850px,100%);margin:7px auto 0;color:#8f9b84;font-size:8px;line-height:1.7}
 @keyframes nbRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes nbDots{0%,60%,100%{opacity:.32;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}@keyframes nbHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #ebcf82)}50%{transform:scale(1.07);filter:drop-shadow(0 0 7px #ebcf8244)}}
 body[data-theme="light"] #assistant.active{background:radial-gradient(ellipse at 80% 0,#ecdfbd77,transparent 45%),#fffaf0}
@@ -2759,6 +2759,7 @@ body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;borde
     <div class="nb-status" id="assistantStatus" aria-live="polite">نبضة جاهزة لمساعدتك.</div>
     <form class="nb-composer" id="assistantForm" onsubmit="sendAssistantMessage(event)">
      <textarea id="assistantInput" rows="1" maxlength="2500" placeholder="اكتب رسالتك إلى نبضة..." aria-label="اكتب رسالتك إلى نبضة"></textarea>
+     <button type="button" id="assistantStopButton" aria-label="إيقاف الرد" title="إيقاف الرد" hidden onclick="stopAssistantResponse()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>إيقاف</span></button>
      <button type="submit" id="assistantSendButton" aria-label="إرسال الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 4-5"/></svg></button>
     </form>
     <div class="nb-footer-note">قد يخطئ الذكاء الاصطناعي؛ تحقّق من المعلومات الشرعية المهمة من مصادر موثوقة.</div>
@@ -5075,7 +5076,7 @@ function updateMushafHeader(page){
    row.append(select,remove);list.append(row);
   });
  }
- function render(){renderThreads();renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const send=document.getElementById('assistantSendButton');if(send)send.disabled=busy}
+ function render(){renderThreads();renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const send=document.getElementById('assistantSendButton');if(send)send.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop)stop.hidden=!busy}
  function isMobileSidebar(){return window.matchMedia&&window.matchMedia('(max-width:760px)').matches}
  function closeSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;layout.classList.remove('sidebar-open');if(!isMobileSidebar())layout.classList.add('sidebar-collapsed')}
  function toggleSidebar(){const layout=document.getElementById('assistantLayout');if(!layout)return;if(isMobileSidebar()){layout.classList.toggle('sidebar-open')}else{layout.classList.toggle('sidebar-collapsed')}}
@@ -5085,7 +5086,8 @@ function updateMushafHeader(page){
  function closeToHome(){closeSidebar();if(typeof window.showPage==='function')window.showPage('home')}
  function resizeInput(){const input=document.getElementById('assistantInput');if(!input)return;input.style.height='auto';input.style.height=Math.min(input.scrollHeight,126)+'px'}
  function ask(text){const input=document.getElementById('assistantInput');if(!input)return;input.value=text;resizeInput();sendMessage()}
- function setBusy(value){busy=!!value;renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const button=document.getElementById('assistantSendButton');if(button)button.disabled=busy}
+ function setBusy(value){busy=!!value;renderMessages();const input=document.getElementById('assistantInput');if(input)input.disabled=busy;const button=document.getElementById('assistantSendButton');if(button)button.disabled=busy;const stop=document.getElementById('assistantStopButton');if(stop)stop.hidden=!busy}
+ function stopAssistantResponse(){if(!activeRequestController||!busy)return;activeRequestToken++;const controller=activeRequestController;activeRequestController=null;busy=false;controller.abort();setBusy(false);setStatus('تم إيقاف الرد. رسالتك محفوظة ويمكنك المحاولة مرة أخرى.');renderThreads();renderMessages();document.getElementById('assistantInput')?.focus()}
  async function sendMessage(event){
   if(event&&event.preventDefault)event.preventDefault();if(busy)return;const input=document.getElementById('assistantInput'),text=String(input?.value||'').trim();
   if(!text){if(input)input.focus();return}if(text.length>2500){setStatus('الرسالة طويلة جدًا؛ اختصرها إلى ٢٥٠٠ حرف.');return}if(!navigator.onLine){setStatus('تحتاج إلى اتصال بالإنترنت لاستخدام نبضة.');return}
