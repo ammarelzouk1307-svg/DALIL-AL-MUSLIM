@@ -2645,6 +2645,38 @@ body[data-theme="light"] .nb-code-copy{color:#694c12;border-color:#c9ad67;backgr
  .nb-code-card pre{max-height:340px;padding:12px;font-size:11px}
  .nb-layout.sidebar-open .nb-sidebar{transform:translateX(0)}
 }
+
+/* Code card action icons and isolated live preview */
+.nb-code-tools{display:flex;align-items:center;gap:7px}
+.nb-code-copy,.nb-code-preview{height:31px;min-width:33px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;border:1px solid #d4b15f70;border-radius:10px;background:#e4c46a18;color:#f5dc98;cursor:pointer;transition:background .18s,transform .18s}
+.nb-code-copy{width:33px;padding:0}
+.nb-code-copy svg,.nb-code-preview svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nb-code-preview{font-size:10px;font-weight:800}
+.nb-code-copy:active,.nb-code-preview:active,.nb-preview-icon:active{transform:scale(.95)}
+.nb-preview-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:#050806c9;backdrop-filter:blur(9px)}
+.nb-preview-modal.open{display:flex}
+.nb-preview-panel{width:min(1120px,100%);height:min(820px,94dvh);display:flex;flex-direction:column;overflow:hidden;border:1px solid #c9a44f88;border-radius:20px;background:#101a13;box-shadow:0 25px 80px #0009}
+.nb-preview-head{height:54px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid #d4b45a44;background:linear-gradient(110deg,#1b3524,#101e15);color:#ffe7a1}
+.nb-preview-head b{font-size:13px}
+.nb-preview-actions{display:flex;gap:7px}
+.nb-preview-icon{width:35px;height:35px;display:grid;place-items:center;border:1px solid #d9bc6d77;border-radius:11px;background:#e4c46a15;color:#f5dc98}
+.nb-preview-icon.close{font-size:17px}
+.nb-preview-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nb-preview-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+body.nb-preview-open{overflow:hidden!important}
+body[data-theme="light"] .nb-code-copy,body[data-theme="light"] .nb-code-preview{background:#fff8e7;color:#694c12;border-color:#c9ad67}
+body[data-theme="light"] .nb-preview-panel{background:#fffaf0;border-color:#d7bf80}
+body[data-theme="light"] .nb-preview-head{background:linear-gradient(110deg,#f0e4c6,#fff8e8);color:#5d4516;border-color:#e1cf9b}
+body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;border-color:#dfc982}
+@media(max-width:650px){
+ .nb-code-head{padding:0 8px}
+ .nb-code-tools{gap:5px}
+ .nb-code-preview{height:30px;padding:0 8px;font-size:9px}
+ .nb-code-copy{height:30px;width:31px;min-width:31px}
+ .nb-preview-modal{padding:0}
+ .nb-preview-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .nb-preview-head{padding-inline:12px}
+}
 </style>
 </head>
 <body>
@@ -4914,7 +4946,70 @@ function updateMushafHeader(page){
  function addHeart(parent){const icon=document.createElement('span');icon.className='nb-heart-avatar';icon.innerHTML=HEART;icon.setAttribute('aria-label','نبضة');parent.append(icon)}
  function appendAssistantText(parent,text){if(!text)return;const block=document.createElement('div');block.className='nb-assistant-text';block.textContent=text;parent.append(block)}
  function copyCode(code,button){const original=button.textContent;const done=()=>{button.textContent='تم النسخ ✓';setStatus('تم نسخ الكود.');setTimeout(()=>{button.textContent=original},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallbackCopy())}else fallbackCopy();function fallbackCopy(){const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{document.execCommand('copy');done()}catch(error){setStatus('تعذر النسخ تلقائيًا؛ حدد الكود وانسخه يدويًا.')}field.remove()}}
- function appendCodeBlock(parent,code,language){const card=document.createElement('div');card.className='nb-code-card';const head=document.createElement('div');head.className='nb-code-head';const label=document.createElement('span');label.textContent=language||'كود';const copy=document.createElement('button');copy.type='button';copy.className='nb-code-copy';copy.textContent='نسخ الكود';copy.addEventListener('click',()=>copyCode(code,copy));head.append(label,copy);const pre=document.createElement('pre');const node=document.createElement('code');node.textContent=code;pre.append(node);card.append(head,pre);parent.append(card)}
+ function isPreviewableCode(code,language){
+  const lang=String(language||'').toLowerCase();
+  if(['html','htm','css','js','javascript','jsx'].includes(lang))return true;
+  return /<!doctype\s+html|<html[\s>]|<body[\s>]/i.test(String(code||''));
+ }
+ function makePreviewDocument(code,language){
+  const lang=String(language||'').toLowerCase();
+  const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; media-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\';">';
+  const baseStyle='<style>html,body{margin:0;min-height:100%;font-family:system-ui,Tahoma,Arial,sans-serif}body{padding:18px;box-sizing:border-box}</style>';
+  if(lang==='css'){
+   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main></body></html>';
+  }
+  if(lang==='js'||lang==='javascript'||lang==='jsx'){
+   const safeScript=String(code||'').replace(/<\/script/gi,'<\\/script');
+   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>body{background:#f7f7f7;color:#222}#app{min-height:80vh}</style></head><body><main id="app"></main><script>'+safeScript+'<\/script></body></html>';
+  }
+  const source=String(code||'');
+  if(/<html[\s>]/i.test(source)){
+   if(/<head[\s>]/i.test(source))return source.replace(/<head([^>]*)>/i,'<head$1>'+csp+baseStyle);
+   return source.replace(/<html([^>]*)>/i,'<html$1><head><meta charset="utf-8">'+csp+baseStyle+'</head>');
+  }
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'</head><body>'+source+'</body></html>';
+ }
+ function closeCodePreview(){
+  const modal=document.getElementById('nb-preview-modal');
+  if(modal)modal.classList.remove('open');
+  document.body.classList.remove('nb-preview-open');
+ }
+ function openCodePreview(code,language){
+  if(!isPreviewableCode(code,language)){setStatus('المعاينة المباشرة تدعم HTML وCSS وJavaScript فقط.');return}
+  let modal=document.getElementById('nb-preview-modal');
+  if(!modal){
+   modal=document.createElement('div');modal.id='nb-preview-modal';modal.className='nb-preview-modal';
+   const panel=document.createElement('section');panel.className='nb-preview-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','معاينة الكود');
+   const head=document.createElement('div');head.className='nb-preview-head';
+   const title=document.createElement('b');title.textContent='معاينة التطبيق';
+   const actions=document.createElement('div');actions.className='nb-preview-actions';
+   const reload=document.createElement('button');reload.type='button';reload.className='nb-preview-icon';reload.title='إعادة تشغيل';reload.setAttribute('aria-label','إعادة تشغيل المعاينة');reload.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 12M4 12l2.7 5a7 7 0 0 0 11.8-2"/></svg>';
+   const close=document.createElement('button');close.type='button';close.className='nb-preview-icon close';close.title='إغلاق';close.setAttribute('aria-label','إغلاق المعاينة');close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+   actions.append(reload,close);head.append(title,actions);
+   const frame=document.createElement('iframe');frame.className='nb-preview-frame';frame.title='تشغيل معاينة الكود';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('referrerpolicy','no-referrer');
+   reload.addEventListener('click',()=>{if(modal._previewDoc)frame.srcdoc=modal._previewDoc});
+   close.addEventListener('click',closeCodePreview);modal.addEventListener('click',event=>{if(event.target===modal)closeCodePreview()});
+   panel.append(head,frame);modal.append(panel);document.body.append(modal);
+  }
+  const frame=modal.querySelector('iframe');modal._previewDoc=makePreviewDocument(code,language);
+  frame.srcdoc=modal._previewDoc;modal.classList.add('open');document.body.classList.add('nb-preview-open');
+ }
+ function appendCodeBlock(parent,code,language){
+  const card=document.createElement('div');card.className='nb-code-card';
+  const head=document.createElement('div');head.className='nb-code-head';
+  const label=document.createElement('span');label.className='nb-code-language';label.textContent=language||'كود';
+  const tools=document.createElement('div');tools.className='nb-code-tools';
+  const copy=document.createElement('button');copy.type='button';copy.className='nb-code-copy';copy.title='نسخ الكود';copy.setAttribute('aria-label','نسخ الكود');copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+  copy.addEventListener('click',()=>copyCode(code,copy));
+  tools.append(copy);
+  if(isPreviewableCode(code,language)){
+   const preview=document.createElement('button');preview.type='button';preview.className='nb-code-preview';preview.title='تشغيل معاينة التطبيق';preview.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"/></svg><span>معاينة</span>';
+   preview.addEventListener('click',()=>openCodePreview(code,language));tools.append(preview);
+  }
+  head.append(label,tools);
+  const pre=document.createElement('pre');const node=document.createElement('code');node.textContent=code;pre.append(node);
+  card.append(head,pre);parent.append(card);
+ }
  function renderAssistantContent(parent,content){
   const source=String(content||'');let cursor=0,hasCode=false;
   while(true){
