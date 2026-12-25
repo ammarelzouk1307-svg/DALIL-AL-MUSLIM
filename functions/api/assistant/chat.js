@@ -5,7 +5,7 @@ const DAILY_LIMIT = 20;
 const MAX_MESSAGE_CHARS = 2500;
 const MAX_HISTORY_MESSAGES = 10;
 
-const SYSTEM_PROMPT = \`أنت «نبضة»، المساعد الذكي داخل تطبيق «دليل المسلم».
+const SYSTEM_PROMPT = `أنت «نبضة»، المساعد الذكي داخل تطبيق «دليل المسلم».
 تحدّث بالعربية الواضحة واللطيفة، واستخدم اللهجة المصرية عندما تناسب المستخدم. افهم السؤال أولًا ثم أجب مباشرة، ونظّم الإجابة بعناوين قصيرة عند الحاجة.
 يمكنك المساعدة في المعرفة العامة، الدراسة، اللغة، التقنية، والموضوعات الإسلامية. لا تدّعِ أنك إنسان أو عالم أو مفتٍ.
 في الموضوعات الإسلامية:
@@ -19,7 +19,7 @@ const SYSTEM_PROMPT = \`أنت «نبضة»، المساعد الذكي داخل
 - إذا لم تعرف الإجابة، قل ذلك بدل التخمين.
 - لا تدّعِ أنك بحثت في الإنترنت أو تحققت من مصدر مباشر.
 - اشرح المصطلحات الصعبة ببساطة، وقدّم خطوات واضحة عندما يطلب المستخدم المساعدة.
-حافظ على الخصوصية ولا تطلب كلمات المرور أو المفاتيح السرية أو البيانات الشخصية غير الضرورية.\`;
+حافظ على الخصوصية ولا تطلب كلمات المرور أو المفاتيح السرية أو البيانات الشخصية غير الضرورية.`;
 
 function cairoDay() {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -52,10 +52,10 @@ async function consumeDailyQuota(env, userId) {
   const now = Math.floor(Date.now() / 1000);
   const safeJson = "CASE WHEN json_valid(claims_json) THEN claims_json ELSE '{}' END";
   await env.DB.prepare(
-    \`UPDATE users
+    `UPDATE users
         SET claims_json = json_set(\${safeJson}, ?, MIN(?, COALESCE(CAST(json_extract(\${safeJson}, ?) AS INTEGER), 0) + 1)),
             updated_at = ?
-      WHERE id = ?\`
+      WHERE id = ?`
   ).bind(path, DAILY_LIMIT + 1, path, now, userId).run();
   const row = await env.DB.prepare(
     "SELECT CAST(json_extract(claims_json, ?) AS INTEGER) AS used FROM users WHERE id = ?"
@@ -142,7 +142,7 @@ export async function onRequestPost({ request, env }) {
               if (firstUser >= 0) {
                 conversation[firstUser] = {
                   ...conversation[firstUser],
-                  content: SYSTEM_PROMPT + "\\n\\nرسالة المستخدم:\\n" + conversation[firstUser].content
+                  content: SYSTEM_PROMPT + "\n\nرسالة المستخدم:\n" + conversation[firstUser].content
                 };
               }
               return conversation;
