@@ -5123,7 +5123,7 @@ function updateMushafHeader(page){
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCodePreview();const input=document.getElementById('assistantInput');if(event.target===input&&event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}});
  document.addEventListener('input',event=>{if(event.target?.id==='assistantInput')resizeInput()});
  window.initAssistantChat=init;window.toggleAssistantSidebar=toggleSidebar;window.closeAssistantSidebar=closeSidebar;window.closeAssistantToHome=closeToHome;
- window.createAssistantChat=createChat;window.clearAssistantChat=createChat;window.askAssistantSuggestion=ask;window.sendAssistantMessage=sendMessage;window.renderAssistantChat=render;
+ window.createAssistantChat=createChat;window.clearAssistantChat=createChat;window.askAssistantSuggestion=ask;window.sendAssistantMessage=sendMessage;window.stopAssistantResponse=stopAssistantResponse;window.renderAssistantChat=render;
 })();
 </script>
 
