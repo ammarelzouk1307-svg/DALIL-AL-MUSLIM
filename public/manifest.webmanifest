@@ -1,1 +1,26 @@
-{"name":"دليل المسلم","short_name":"دليل المسلم","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#061713","theme_color":"#061713","description":"رفيقك اليومي للقرآن والأذكار والصلاة","icons":[{"src":"./icon-v46.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "دليل المسلم",
+  "short_name": "دليل المسلم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d06",
+  "theme_color": "#100d06",
+  "description": "رفيقك اليومي للقرآن والأذكار والصلاة",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-v46.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
