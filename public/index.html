@@ -2204,20 +2204,49 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 .mushaf-book-shell{overflow:visible!important}
 .mushaf-book-shell.has-bookmark:after{
  content:""!important;display:block!important;
- position:absolute!important;z-index:40!important;
- top:14px!important;right:-4px!important;
- width:16px!important;height:78px!important;
- border:0!important;border-left:1px solid #ffb0b077!important;
- border-radius:0 0 0 4px!important;
- background:linear-gradient(90deg,#a9152a 0%,#ed3448 22%,#ff5966 54%,#d91d36 100%)!important;
+ position:absolute!important;z-index:50!important;
+ top:0!important;right:0!important;
+ width:18px!important;height:82px!important;
+ border:0!important;border-left:1px solid #ffb5b588!important;
+ border-radius:0 0 0 2px!important;
+ background:linear-gradient(90deg,#971126 0%,#d91d36 24%,#ff5968 58%,#e3263d 100%)!important;
  clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%)!important;
- box-shadow:0 4px 14px #e51e3688,0 0 19px #ff354555!important;
+ box-shadow:0 5px 13px #8e102277,0 0 17px #ff354544!important;
  transform-origin:top right!important;
- animation:mushafBookmarkRibbonIn .5s cubic-bezier(.18,.82,.22,1) both!important;
+ animation:mushafBookmarkRibbonIn .52s cubic-bezier(.18,.82,.22,1) both!important;
  pointer-events:none!important;
 }
 @media(max-width:430px){
- .mushaf-book-shell.has-bookmark:after{top:12px!important;right:-3px!important;width:13px!important;height:66px!important}
+ .mushaf-book-shell.has-bookmark:after{top:0!important;right:0!important;width:15px!important;height:68px!important}
+}
+/* Elegant, gently animated controls: subtle gold breathing glow, lively press feedback. */
+.mushaf-toolbar-actions .mushaf-head-icon,
+.mushaf-return-actions .mushaf-return,
+.mushaf-return-actions .mushaf-bookmark-icon,
+.mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+.mushaf-play-toggle,.mushaf-repeat-toggle,
+.mushaf-font-tools button,.mushaf-mode-menu button{
+ animation:mushafControlGlow 4.8s ease-in-out infinite;
+}
+@keyframes mushafControlGlow{
+ 0%,100%{box-shadow:inset 0 1px #ffffff16,0 4px 12px #0005,0 0 0 #d9b65b00}
+ 50%{box-shadow:inset 0 1px #ffffff22,0 5px 14px #0006,0 0 11px #d9b65b24}
+}
+.mushaf-toolbar-actions .mushaf-head-icon:nth-child(2n),
+.mushaf-font-tools button:nth-child(2n),
+.mushaf-mode-menu button:nth-child(2n){animation-delay:1.2s}
+.mushaf-return-actions button:hover,.mushaf-toolbar-actions button:hover,
+.mushaf-nav-arrow:hover,.mushaf-side-control:hover,.mushaf-action:hover,
+.mushaf-play-toggle:hover,.mushaf-repeat-toggle:hover,.mushaf-font-tools button:hover{
+ filter:brightness(1.13) saturate(1.08)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .mushaf-toolbar-actions .mushaf-head-icon,
+ .mushaf-return-actions .mushaf-return,
+ .mushaf-return-actions .mushaf-bookmark-icon,
+ .mushaf-nav-arrow,.mushaf-side-control,.mushaf-action,
+ .mushaf-play-toggle,.mushaf-repeat-toggle,
+ .mushaf-font-tools button,.mushaf-mode-menu button{animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){
  .mushaf-book-shell.has-bookmark:after{animation:none!important}
