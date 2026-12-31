@@ -4978,7 +4978,53 @@ function updateMushafHeader(page){
   const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; media-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\';">';
   const baseStyle='<style>html,body{margin:0;min-height:100%;font-family:system-ui,Tahoma,Arial,sans-serif}body{padding:18px;box-sizing:border-box}</style>';
   if(lang==='css'){
-   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main></body></html>';
+   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main><style id="nabdah-clash-chat-skin">
+.nb-assistant-app{background:radial-gradient(ellipse at 12% 0%,#173d332e,transparent 42%),radial-gradient(ellipse at 95% 10%,#d6ad5c20,transparent 35%),#080d0c!important;color:#f5f7f5!important}
+.nb-topbar{background:#0a1210eF!important;border-bottom:1px solid #d4b36a30!important;backdrop-filter:blur(22px)!important}
+.nb-top-brand b{color:#f0d38c!important;letter-spacing:.3px}
+.nb-top-brand small{color:#a7b8b0!important}
+.nb-top-icon{background:#13201b!important;border:1px solid #d3b66a30!important;border-radius:13px!important;color:#e8d59b!important;transition:transform .18s,background .18s}
+.nb-top-icon:active,.nb-new-chat:active,.nb-suggestions button:active{transform:scale(.96)}
+.nb-layout{background:transparent!important}
+.nb-sidebar{background:#0b1411!important;border-left:1px solid #d4b36a26!important}
+.nb-sidebar-heading{color:#ead59a!important}
+.nb-new-chat{background:linear-gradient(135deg,#c7a65c,#806a36)!important;color:#10130f!important;border:0!important;border-radius:14px!important;font-weight:800!important;box-shadow:0 7px 24px #b9994a25}
+.nb-thread-row{border:1px solid #ffffff0b!important;background:#ffffff05!important;border-radius:13px!important}
+.nb-thread-row.active{background:#d5b35b14!important;border-color:#d5b35b55!important}
+.nb-main{background:transparent!important}
+.nb-scroll{padding:20px 18px 28px!important;gap:22px!important}
+.nb-message{max-width:min(820px,100%)!important;animation:clashChatIn .22s ease-out both}
+.nb-message.user{display:flex!important;justify-content:flex-start!important}
+.nb-user-bubble{background:linear-gradient(135deg,#193b30,#10271f)!important;border:1px solid #5da8884d!important;border-radius:20px 20px 5px 20px!important;padding:14px 17px!important;color:#f4f7f4!important;box-shadow:0 9px 26px #0003!important;line-height:1.9!important;max-width:88%!important}
+.nb-message.assistant{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;align-items:start!important;gap:10px!important;padding:4px 0!important}
+.nb-heart-avatar{width:32px!important;height:32px!important;background:linear-gradient(145deg,#19251f,#0c1411)!important;border:1px solid #d5b35b4d!important;border-radius:11px!important;display:grid!important;place-items:center!important;box-shadow:0 0 18px #d5b35b12!important}
+.nb-heart-avatar svg{width:23px!important;height:23px!important}
+.nb-assistant-text{background:#101a16a8!important;border:1px solid #ffffff10!important;border-radius:5px 18px 18px 18px!important;padding:15px 17px!important;color:#edf3ef!important;line-height:2!important;overflow-wrap:anywhere!important}
+.nb-code-card{border:1px solid #d5b35b40!important;border-radius:16px!important;overflow:hidden!important;background:#08100d!important;box-shadow:0 12px 30px #0004!important}
+.nb-code-head{background:#132019!important;border-bottom:1px solid #d5b35b25!important}
+.nb-code-language{color:#d9c58d!important}
+.nb-code-copy,.nb-code-preview{border:1px solid #d5b35b35!important;border-radius:10px!important;background:#18241d!important;color:#e9d69e!important}
+.nb-composer-dock{background:linear-gradient(180deg,#080d0c00,#080d0c 20%)!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
+.nb-status{color:#a9beb3!important;font-size:11px!important}
+.nb-composer{background:#101a16!important;border:1px solid #d5b35b45!important;border-radius:22px!important;box-shadow:0 10px 36px #0006,0 0 0 3px #d5b35b08!important;padding:7px!important}
+.nb-composer:focus-within{border-color:#d5b35b88!important;box-shadow:0 0 0 3px #d5b35b12,0 10px 36px #0006!important}
+.nb-composer textarea{color:#f3f5f3!important;caret-color:#d5b35b!important}
+.nb-composer textarea::placeholder{color:#81958a!important}
+.nb-composer #assistantSendButton{background:linear-gradient(135deg,#d8bd73,#9b7d3e)!important;color:#0c130f!important;border:0!important;border-radius:15px!important;box-shadow:0 5px 18px #c9a65430!important}
+.nb-composer #assistantStopButton{border-radius:14px!important}
+.nb-footer-note{color:#72877b!important}
+.nb-empty{max-width:660px!important;border:1px solid #d5b35b24!important;background:linear-gradient(145deg,#111d17cc,#0b1210cc)!important;border-radius:26px!important;padding:28px 22px!important;box-shadow:0 22px 55px #0005!important}
+.nb-empty h2{color:#ead59a!important}
+.nb-empty p,.nb-empty small{color:#a9beb3!important}
+.nb-suggestions button{background:#122019!important;border:1px solid #d5b35b2b!important;border-radius:14px!important;color:#dce8df!important;transition:transform .18s,border-color .18s!important}
+.nb-suggestions button:hover{border-color:#d5b35b77!important;background:#19271f!important}
+.nb-thinking{display:flex!important;align-items:center!important;gap:5px!important;background:#101a16!important;border:1px solid #ffffff10!important;border-radius:5px 16px 16px 16px!important;padding:12px 14px!important;min-height:45px!important}
+.nb-thinking b{font-size:11px!important;color:#a9beb3!important;margin-right:8px!important;font-weight:500!important}
+.nb-thinking span{background:#d5b35b!important}
+@keyframes clashChatIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.nb-scroll{padding:16px 12px 22px!important}.nb-user-bubble{max-width:94%!important}.nb-message.assistant{grid-template-columns:29px minmax(0,1fr)!important;gap:8px!important}.nb-heart-avatar{width:29px!important;height:29px!important}.nb-assistant-text{padding:13px!important}.nb-empty{padding:23px 15px!important}}
+</style>
+</body></html>';
   }
   if(lang==='js'||lang==='javascript'){
    const safeScript=String(code||'').replace(/<\/script/gi,'<\\/script');
@@ -5062,7 +5108,7 @@ function updateMushafHeader(page){
   }else{
    chat.messages.forEach(message=>{const row=document.createElement('article');row.className='nb-message '+message.role;if(message.role==='assistant'){addHeart(row);renderAssistantContent(row,message.content)}else{const bubble=document.createElement('div');bubble.className='nb-user-bubble';bubble.textContent=message.content;row.append(bubble)}box.append(row)});
   }
-  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const dots=document.createElement('div');dots.className='nb-thinking';dots.innerHTML='<span></span><span></span><span></span>';typing.append(dots);box.append(typing)}
+  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const dots=document.createElement('div');dots.className='nb-thinking';dots.innerHTML='<span></span><span></span><span></span><b>نبضة بتفكر في ردك…</b>';typing.append(dots);box.append(typing)}
   scrollDown();
  }
  function renderThreads(){
