@@ -4978,8 +4978,7 @@ function updateMushafHeader(page){
   const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; media-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\';">';
   const baseStyle='<style>html,body{margin:0;min-height:100%;font-family:system-ui,Tahoma,Arial,sans-serif}body{padding:18px;box-sizing:border-box}</style>';
   if(lang==='css'){
-   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main>
-</body></html>';
+   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main></body></html>';
   }
   if(lang==='js'||lang==='javascript'){
    const safeScript=String(code||'').replace(/<\/script/gi,'<\\/script');
