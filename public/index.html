@@ -5108,7 +5108,7 @@ function updateMushafHeader(page){
   }else{
    chat.messages.forEach(message=>{const row=document.createElement('article');row.className='nb-message '+message.role;if(message.role==='assistant'){addHeart(row);renderAssistantContent(row,message.content)}else{const bubble=document.createElement('div');bubble.className='nb-user-bubble';bubble.textContent=message.content;row.append(bubble)}box.append(row)});
   }
-  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const dots=document.createElement('div');dots.className='nb-thinking';dots.innerHTML='<span></span><span></span><span></span><b>نبضة بتفكر في ردك…</b>';typing.append(dots);box.append(typing)}
+  if(busy){const typing=document.createElement('div');typing.className='nb-message assistant nb-typing';addHeart(typing);const dots=document.createElement('div');dots.className='nb-thinking';dots.innerHTML='<span></span><span></span><span></span>';typing.append(dots);box.append(typing)}
   scrollDown();
  }
  function renderThreads(){
