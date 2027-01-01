@@ -2683,9 +2683,136 @@ body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;borde
 .nb-code-preview svg{flex:0 0 16px}
 @media(max-width:360px){.nb-code-preview span{font-size:0}.nb-code-preview{width:33px;padding:0}.nb-code-preview svg{width:17px;height:17px}}
 </style>
+
+<style id="dalil-depth-controls-v3">
+/* Sculpted glass + metallic depth for the home dashboard */
+.head-actions{align-items:center;gap:9px}
+.head-actions .theme-switch-btn{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+ width:44px;height:44px;min-width:44px;border-radius:15px;
+ border:1px solid rgba(239,211,139,.78)!important;
+ background:linear-gradient(145deg,#397a55 0%,#16432f 48%,#0b2419 72%,#87652a 100%)!important;
+ color:#ffe6a0!important;
+ box-shadow:0 4px 0 #07180f,0 9px 18px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.22)!important;
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease
+}
+.head-actions .theme-switch-btn:before{
+ content:"";position:absolute;inset:1px;border-radius:13px;z-index:-1;
+ background:linear-gradient(125deg,rgba(255,255,255,.24),transparent 34%,rgba(255,220,137,.12) 68%,transparent)
+}
+.head-actions .theme-switch-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.48))}
+.head-actions .theme-switch-btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 6px 0 #07180f,0 13px 23px #0008,inset 0 1px #fff7!important}
+.head-actions .theme-switch-btn:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #07180f,0 4px 9px #0007,inset 0 2px 5px #0004!important}
+.home-actions-grid{gap:14px!important;perspective:1100px}
+.home-actions-grid .tile{
+ position:relative!important;isolation:isolate;overflow:hidden!important;
+ transform:perspective(950px) translateZ(0);
+ transform-style:preserve-3d;
+ min-height:106px!important;padding:13px 11px!important;
+ border:1px solid rgba(224,194,116,.62)!important;border-radius:21px!important;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(224,198,126,.19),transparent 43%),
+  linear-gradient(145deg,#285b40 0%,#173b2a 42%,#0d2419 77%,#102b1d 100%)!important;
+ box-shadow:
+  0 4px 0 #07170f,0 7px 0 #143522,0 17px 27px rgba(0,0,0,.52),
+  inset 0 1px 0 rgba(255,255,255,.23),inset 0 -2px 0 rgba(0,0,0,.32)!important;
+ transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,border-color .24s ease,filter .24s ease!important
+}
+.home-actions-grid .tile:before{
+ content:"";position:absolute!important;inset:0!important;top:0!important;left:0!important;width:auto!important;height:auto!important;
+ border-radius:inherit;pointer-events:none;z-index:-1;opacity:1!important;
+ background:
+  linear-gradient(118deg,rgba(255,255,255,.13),transparent 25%,transparent 72%,rgba(238,203,120,.08)),
+  radial-gradient(circle at 95% 5%,rgba(255,222,151,.17),transparent 30%),
+  linear-gradient(180deg,rgba(255,255,255,.035),transparent 55%,rgba(0,0,0,.13))
+}
+.home-actions-grid .tile:after{
+ content:"";position:absolute!important;inset:auto 12px 0!important;height:2px!important;width:auto!important;
+ background:linear-gradient(90deg,transparent,#f4d68c 24%,rgba(255,255,255,.35) 50%,#d9b766 76%,transparent)!important;
+ opacity:.72;pointer-events:none
+}
+.home-actions-grid .tile .ico{
+ transform:translateZ(17px);position:relative;
+ border:1px solid rgba(255,226,161,.54)!important;
+ background:linear-gradient(145deg,rgba(244,218,158,.28),rgba(30,124,80,.25) 55%,rgba(5,24,15,.58))!important;
+ box-shadow:0 5px 10px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.2);
+ color:#ffe3a0!important
+}
+.home-actions-grid .tile .ico svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.home-actions-grid .tile .tile-copy{transform:translateZ(11px)}
+.home-actions-grid .tile .tile-copy b{color:#fff2d0!important;text-shadow:0 2px 7px rgba(0,0,0,.36)}
+.home-actions-grid .tile .tile-copy small{color:#c6d7c7!important}
+.home-actions-grid .tile .tile-arrow{transform:translateZ(9px);color:#f3d68d!important}
+.home-actions-grid .tile:hover{
+ transform:perspective(950px) translateY(-4px) rotateX(2deg) translateZ(4px)!important;
+ border-color:#ffe19a!important;filter:brightness(1.08);
+ box-shadow:0 5px 0 #07170f,0 9px 0 #19462f,0 23px 34px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.35)!important
+}
+.home-actions-grid .tile:active{
+ transform:perspective(950px) translateY(2px) scale(.985)!important;
+ box-shadow:0 1px 0 #07170f,0 3px 7px rgba(0,0,0,.5),inset 0 3px 8px rgba(0,0,0,.28)!important
+}
+.home-actions-grid .tile:focus-visible,.head-actions .theme-switch-btn:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px}
+.quick-actions{gap:12px!important}
+.quick-actions .quick-action{
+ position:relative;isolation:isolate;overflow:hidden;min-height:55px!important;
+ border:1px solid rgba(226,194,112,.62)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#28563c,#173a29 58%,#0c2117)!important;
+ color:#f8e2ae!important;
+ box-shadow:0 3px 0 #07170f,0 9px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.25)!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
+}
+.quick-actions .quick-action:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.15),transparent 38%,rgba(255,221,154,.06))}
+.quick-actions .quick-action:active{transform:translateY(2px);box-shadow:0 1px 0 #07170f,0 3px 7px #0007!important}
+.quick-actions .quick-icon{border:1px solid rgba(255,225,157,.48);background:linear-gradient(145deg,#f3d58a38,#1d674333)!important;box-shadow:inset 0 1px #fff4,0 3px 7px #0004}
+.prayer-strip{gap:9px!important}
+.prayer-strip .prayer{
+ position:relative;overflow:hidden;border:1px solid rgba(224,194,116,.48)!important;
+ background:linear-gradient(145deg,#244e36,#152f22 65%,#0d2117)!important;
+ box-shadow:0 3px 0 #07170f,0 8px 15px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.18)!important;
+ transition:transform .2s ease,filter .2s ease
+}
+.prayer-strip .prayer:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.1),transparent 45%,rgba(235,198,117,.07))}
+.prayer-strip .prayer b{color:#f6d990!important}
+.prayer-strip .prayer strong{color:#fff1ca!important}
+body[data-theme="light"] .head-actions .theme-switch-btn{
+ background:linear-gradient(145deg,#fffdf2,#f1dfa9 53%,#d8b96b)!important;
+ color:#76500b!important;border-color:#d5b65d!important;
+ box-shadow:0 4px 0 #bba36a,0 9px 18px rgba(80,59,19,.2),inset 0 1px 0 #fff!important
+}
+body[data-theme="light"] .home-actions-grid .tile{
+ background:radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.9),transparent 45%),linear-gradient(145deg,#f7f3dc,#e4eddf 58%,#d5e4d6)!important;
+ border-color:#c7ad67!important;
+ box-shadow:0 4px 0 #b9c7ad,0 7px 0 #d8d0ae,0 17px 25px rgba(77,77,45,.2),inset 0 1px #fff!important
+}
+body[data-theme="light"] .home-actions-grid .tile:before{background:linear-gradient(118deg,rgba(255,255,255,.82),transparent 32%,rgba(198,167,88,.1)),radial-gradient(circle at 95% 5%,rgba(255,255,255,.9),transparent 32%)}
+body[data-theme="light"] .home-actions-grid .tile:after{background:linear-gradient(90deg,transparent,#c49c42 25%,#fff 50%,#c49c42 75%,transparent)!important}
+body[data-theme="light"] .home-actions-grid .tile .ico{background:linear-gradient(145deg,#fff9df,#d8e8d8)!important;border-color:#d1b96d!important;color:#87620c!important;box-shadow:0 4px 8px rgba(82,68,27,.13),inset 0 1px #fff}
+body[data-theme="light"] .home-actions-grid .tile .tile-copy b{color:#294c35!important;text-shadow:none}
+body[data-theme="light"] .home-actions-grid .tile .tile-copy small{color:#66795e!important}
+body[data-theme="light"] .home-actions-grid .tile .tile-arrow{color:#95701d!important}
+body[data-theme="light"] .home-actions-grid .tile:hover{box-shadow:0 5px 0 #b9c7ad,0 9px 0 #d8d0ae,0 22px 32px rgba(77,77,45,.24),inset 0 1px #fff!important}
+body[data-theme="light"] .quick-actions .quick-action{background:linear-gradient(145deg,#fffdf4,#e6eddf 62%,#dbe6d5)!important;color:#31523a!important;border-color:#d0b66b!important;box-shadow:0 3px 0 #bfcaaf,0 9px 17px rgba(60,67,43,.16),inset 0 1px #fff!important}
+body[data-theme="light"] .quick-actions .quick-icon{background:linear-gradient(145deg,#fff4c9,#e2ebd9)!important;color:#8b671a!important;border-color:#d6bd76}
+body[data-theme="light"] .prayer-strip .prayer{background:linear-gradient(145deg,#fffdf3,#e9eedf)!important;border-color:#d4c184!important;box-shadow:0 3px 0 #c8ceb5,0 8px 14px rgba(63,72,49,.14),inset 0 1px #fff!important}
+body[data-theme="light"] .prayer-strip .prayer b{color:#896719!important}
+body[data-theme="light"] .prayer-strip .prayer strong{color:#37533c!important}
+@media(max-width:390px){
+ .home-actions-grid{gap:10px!important}
+ .home-actions-grid .tile{min-height:101px!important;padding:11px 8px!important}
+ .home-actions-grid .tile .ico{width:42px!important;height:42px!important}
+ .home-actions-grid .tile .tile-copy b{font-size:11px!important}
+ .home-actions-grid .tile .tile-copy small{font-size:9px!important}
+ .quick-actions{gap:8px!important}
+ .quick-actions .quick-action{padding-inline:7px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-actions-grid .tile,.quick-actions .quick-action,.head-actions .theme-switch-btn,.prayer-strip .prayer{transition:none!important}
+}
+</style>
 </head>
 <body>
-<header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
+<header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="theme-switch-btn icon-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="تفعيل الوضع النهاري" title="تفعيل الوضع النهاري"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
 <main>
 <section id="home" class="page active">
 <div class="welcome"><div><div class="eyebrow">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><h2 id="welcomeUserTitle">أهلاً بك في دليل المسلم 🌙</h2><p>اجعل لقلبك نصيباً من الذكر والطمأنينة كل يوم.</p></div><div class="date-chip" id="todayDate">اليوم</div></div>
@@ -2954,8 +3081,9 @@ const surahs=['الفاتحة','البقرة','آل عمران','النساء','
 
 function showPage(id){const target=$(id);if(!target||!target.classList.contains('page')){if(typeof showToast==='function')showToast('القسم غير متاح حاليًا، حاول مرة أخرى');return false}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')loadHijri();if(id==='assistant')initAssistantChat();return true}
 function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";document.body.dataset.theme=safeTheme;localStorage.setItem("dalil_theme",safeTheme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=safeTheme==="light"?"#fff8e8":"#100d06";if($("themeSelect"))$("themeSelect").value=safeTheme}
+function applyTheme(theme){const safeTheme=theme==="light"?"light":"dark";document.body.dataset.theme=safeTheme;localStorage.setItem("dalil_theme",safeTheme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=safeTheme==="light"?"#fff8e8":"#100d06";if($("themeSelect"))$("themeSelect").value=safeTheme;const themeButton=$("themeToggleBtn");if(themeButton){const nextTheme=safeTheme==="light"?"dark":"light";const nextLabel=nextTheme==="light"?"تفعيل الوضع النهاري":"تفعيل الوضع الليلي";themeButton.setAttribute("aria-label",nextLabel);themeButton.setAttribute("title",nextLabel);themeButton.dataset.nextTheme=nextTheme;themeButton.classList.toggle("is-light",safeTheme==="light");themeButton.innerHTML=safeTheme==="light"?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/><path d="M16.8 3.3v3m-1.5-1.5h3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'}}
 function changeTheme(theme){applyTheme(theme);showToast(theme==="light"?"تم تفعيل الوضع الذهبي الفاتح":"تم تفعيل الوضع الذهبي الداكن")}
+function toggleTheme(){const nextTheme=document.body.dataset.theme==="light"?"dark":"light";changeTheme(nextTheme)}
 function dateInit(){const d=new Date();$('todayDate').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});$('gregDate').textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}
 function init(){applyTheme(localStorage.getItem("dalil_theme")||"dark");$('vibrateToggle').checked=localStorage.getItem('dalil_vibrate')!=='0';dateInit();$('count').textContent=count;$('totalCount').textContent=total;$('zikrSelect').value=currentZikr;[...surahs].map((name,index)=>({name,index})).reverse().forEach(({name,index})=>{let o=document.createElement('option');o.value=index+1;o.textContent=(index+1)+' - '+name;$('surahSelect').append(o)});renderMushafStyles();let repeat=0;mushafRepeatCount=0;try{localStorage.setItem('dalil_mushaf_repeat','0')}catch(e){}const repeatBadge=$('mushafRepeatCountBadge'),repeatButton=$('mushafRepeatToggle');if(repeatBadge){repeatBadge.hidden=repeat===0;repeatBadge.textContent=String(repeat)}if(repeatButton){repeatButton.classList.toggle('active',repeat>0);repeatButton.setAttribute('aria-label',repeat?'تكرار الآية '+repeat+' مرات':'تكرار الآية مغلق')}renderAdhkar('morning');renderDuas();window.dalilPrayerReady=loadPrayerByCity();window.dalilHijriReady=loadHijri();}
 
