@@ -2352,7 +2352,8 @@ body[data-theme="light"] .mushaf-meaning-retry{background:#f8e9be;color:#78570d}
 }
 #home .home-actions-grid .tile:nth-child(3n+2){animation-delay:.35s}
 #home .home-actions-grid .tile:nth-child(3n){animation-delay:.7s}
-#home .home-actions-grid .tile .ico{
+#home .home-actions-grid .tile>*{position:relative;z-index:1}
+.home-actions-grid .tile .ico{
  transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease!important;
  filter:drop-shadow(0 0 5px #e5c77844);
 }
@@ -2720,7 +2721,7 @@ body[data-theme="light"] .nb-preview-icon{background:#fff5d9;color:#8c650f;borde
 }
 .home-actions-grid .tile:before{
  content:"";position:absolute!important;inset:0!important;top:0!important;left:0!important;width:auto!important;height:auto!important;
- border-radius:inherit;pointer-events:none;z-index:-1;opacity:1!important;
+ border-radius:inherit;pointer-events:none;z-index:0;opacity:1!important;
  background:
   linear-gradient(118deg,rgba(255,255,255,.13),transparent 25%,transparent 72%,rgba(238,203,120,.08)),
   radial-gradient(circle at 95% 5%,rgba(255,222,151,.17),transparent 30%),
