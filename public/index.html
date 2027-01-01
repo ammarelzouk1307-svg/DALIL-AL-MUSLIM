@@ -3158,6 +3158,7 @@ body[data-theme="light"] .mushaf-meaning-retry{
     <div class="mushaf-memorize-status" id="mushafMemorizeStatus" hidden role="status" aria-live="polite"></div>
   </main>
   <section class="mushaf-meaning-panel" id="mushafMeaningPanel" hidden role="region" aria-label="تفسير الآية" aria-live="polite">
+    <div class="mushaf-meaning-drag-zone" id="mushafMeaningDragHandle" aria-label="اسحب لأسفل لإغلاق المعاني أو لأعلى لتوسيعها" role="button" tabindex="0"><span></span></div>
     <div class="mushaf-meaning-head"><div class="mushaf-meaning-appicon" aria-hidden="true">📚</div><div class="mushaf-meaning-brand"><small>دليل المسلم · معاني القرآن الكريم</small><h3 id="mushafMeaningTitle">تفسير الآية</h3></div><time id="mushafMeaningTime">الآن</time></div>
     <div class="mushaf-meaning-verse-label">الآية الكريمة</div>
     <div class="mushaf-meaning-verse" id="mushafMeaningVerse"></div>
@@ -5336,7 +5337,105 @@ function updateMushafHeader(page){
   const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; media-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\';">';
   const baseStyle='<style>html,body{margin:0;min-height:100%;font-family:system-ui,Tahoma,Arial,sans-serif}body{padding:18px;box-sizing:border-box}</style>';
   if(lang==='css'){
-   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main></body></html>';
+   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+csp+baseStyle+'<style>'+code+'</style></head><body><main class="nb-preview-sample"><h2>معاينة التنسيق</h2><p>هذا نموذج لعرض تنسيق CSS داخل المعاينة.</p><button type="button">زر تجريبي</button></main>
+<style id="dalil-organized-ui-and-meaning-sheet-v1">
+/* Consistent control rhythm across the app without changing button actions. */
+.row{gap:10px!important;align-items:center}
+.row>button,.list-item button,.backline button,.section-head button,.head-actions button,
+.panel button:not(.mushaf-meaning-retry),.app-confirm-actions button{
+ min-height:40px;border-radius:13px;font-weight:800;letter-spacing:0;
+}
+.row>button,.list-item button,.panel button:not(.mushaf-meaning-retry){padding:9px 14px}
+.row{row-gap:9px!important}
+.list{gap:11px!important}
+.list-item{min-height:62px;padding:13px 15px!important;border-radius:16px!important}
+.section-head{margin-block:23px 12px!important}
+.mushaf-meaning-panel{
+ touch-action:pan-y;
+ transition:max-height .25s ease,opacity .2s,transform .22s,visibility .2s!important;
+}
+.mushaf-meaning-panel.meaning-dragging{
+ transition:none!important;
+ transform:translateY(var(--meaning-drag-y,0px)) scale(1)!important;
+}
+.mushaf-meaning-panel.meaning-expanded{max-height:78svh!important}
+.mushaf-meaning-drag-zone{
+ height:27px;margin:0 -16px 3px;display:flex;align-items:center;justify-content:center;
+ cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.mushaf-meaning-drag-zone:active{cursor:grabbing}
+.mushaf-meaning-drag-zone span{
+ width:43px;height:5px;border-radius:9px;background:linear-gradient(90deg,#b99a54,#f3dda0,#b99a54);
+ box-shadow:0 1px 4px #0005,inset 0 1px #fff5;
+}
+body[data-theme="light"] .mushaf-meaning-drag-zone span{background:linear-gradient(90deg,#b79a5d,#e2c77e,#b79a5d)}
+@media(max-width:430px){
+ .mushaf-meaning-drag-zone{margin-inline:-13px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){.mushaf-meaning-panel{transition:none!important}}
+</style>
+<script id="dalil-meaning-sheet-gesture-v1">
+(()=>{
+ const init=()=>{
+  const panel=document.getElementById('mushafMeaningPanel');
+  const handle=document.getElementById('mushafMeaningDragHandle');
+  if(!panel||!handle||handle.dataset.gestureReady)return;
+  handle.dataset.gestureReady='1';
+  let startY=0,lastY=0,active=false,pointerId=null;
+  const reset=()=>{
+   panel.classList.remove('meaning-dragging');
+   panel.style.removeProperty('--meaning-drag-y');
+  };
+  handle.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   active=true;pointerId=e.pointerId;startY=lastY=e.clientY;
+   panel.classList.add('meaning-dragging');
+   try{handle.setPointerCapture(pointerId)}catch(_){}
+   e.preventDefault();
+  });
+  handle.addEventListener('pointermove',e=>{
+   if(!active||e.pointerId!==pointerId)return;
+   lastY=e.clientY;
+   const delta=Math.max(-180,Math.min(260,lastY-startY));
+   panel.style.setProperty('--meaning-drag-y',delta+'px');
+   e.preventDefault();
+  });
+  const finish=e=>{
+   if(!active|| (e&&e.pointerId!==pointerId))return;
+   const delta=lastY-startY;active=false;pointerId=null;reset();
+   if(delta>85){
+    if(typeof window.closeMushafMeaning==='function')window.closeMushafMeaning();
+    else {panel.classList.remove('open');setTimeout(()=>{if(!panel.classList.contains('open'))panel.hidden=true},220)}
+   }else if(delta< -55){
+    panel.classList.add('meaning-expanded');
+   }
+  };
+  handle.addEventListener('pointerup',finish);
+  handle.addEventListener('pointercancel',finish);
+  handle.addEventListener('lostpointercapture',finish);
+  handle.addEventListener('keydown',e=>{
+   if(e.key==='ArrowDown'||e.key==='Escape'){
+    e.preventDefault();
+    if(typeof window.closeMushafMeaning==='function')window.closeMushafMeaning();
+   }else if(e.key==='ArrowUp'){
+    e.preventDefault();panel.classList.add('meaning-expanded');
+   }
+  });
+  const originalShow=window.showMushafMeaning;
+  if(typeof originalShow==='function'&&!originalShow.__meaningSheetWrapped){
+   const wrapped=function(...args){
+    panel.classList.remove('meaning-expanded');reset();
+    return originalShow.apply(this,args);
+   };
+   wrapped.__meaningSheetWrapped=true;window.showMushafMeaning=wrapped;
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
+
+</body></html>';
   }
   if(lang==='js'||lang==='javascript'){
    const safeScript=String(code||'').replace(/<\/script/gi,'<\\/script');
