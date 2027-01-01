@@ -2971,6 +2971,105 @@ body[data-theme="light"] .mushaf-meaning-retry{
  border-color:#d9ded5!important;box-shadow:0 3px 0 rgba(76,87,67,.13),0 7px 15px rgba(40,48,35,.075),inset 0 1px #fff!important
 }
 </style>
+
+<style id="dalil-emerald-direction-and-overflow-fix-v1">
+/* Emerald identity + stop accidental page-wide sideways movement. */
+:root{
+ --bg:#071b14;--panel:#102b20;--panel2:#173d2d;--green:#37b879;
+ --gold:#d8c27b;--gold2:#f0e5b5;--muted:#a8c6b4;--line:rgba(113,190,145,.28);
+ --white:#effaf2;--shadow:0 18px 48px rgba(0,0,0,.28);
+ --wow-emerald:#174b38;--wow-emerald-deep:#071b14
+}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{
+ background-color:#071b14!important;
+ background-image:radial-gradient(ellipse at 8% 0%,rgba(41,166,105,.24),transparent 34%),
+ radial-gradient(ellipse at 95% 24%,rgba(143,213,164,.12),transparent 28%),
+ linear-gradient(155deg,#081b14,#06130e 65%,#0b2118)!important;
+ color:#effaf2
+}
+*,*::before,*::after{box-sizing:border-box}
+main,.page,.panel,.list,.list-item,.backline,.welcome,.section-head,.hero,.hero-content,
+.qibla-panel,.qibla-heading-row,.qibla-compass-stage{min-width:0;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+header{background:rgba(5,25,17,.91)!important;border-color:rgba(113,190,145,.26)!important}
+.brand-mark{background:linear-gradient(145deg,#2c9b65,#0d3525 65%,#416e42)!important;border-color:rgba(180,231,184,.52)!important}
+.brand strong,.welcome h2,.section-head h3,.backline h2{color:#edfaef!important}
+.brand small,.welcome p,.muted{color:#a9cbb5!important}
+.eyebrow{color:#9ce2b4!important}
+.date-chip{background:linear-gradient(145deg,#174c35,#0c2b1e)!important;color:#d9f4df!important;border-color:#4b9c70!important}
+.hero{
+ background:linear-gradient(110deg,rgba(7,54,35,.97),rgba(12,75,47,.9) 54%,rgba(21,58,39,.88))!important;
+ border:1px solid rgba(137,211,157,.48)!important;
+ box-shadow:0 22px 52px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13)!important
+}
+.hero:before{background:radial-gradient(ellipse at 76% 42%,rgba(161,235,180,.23),transparent 40%),linear-gradient(90deg,transparent,rgba(255,255,255,.035),transparent)!important}
+.hero:after{border-color:rgba(206,244,213,.13)!important}
+.hero h2{color:#f0faed!important}
+.hero p{color:#c5e6ce!important}
+.hero-art{object-fit:cover!important;object-position:center!important;opacity:.88!important;filter:saturate(1.13) contrast(1.04) drop-shadow(0 18px 28px #0008)!important;mask-image:linear-gradient(90deg,#000 65%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent 100%)}
+.gold-btn{background:linear-gradient(135deg,#b9efc5,#68d393 55%,#319b68)!important;color:#082719!important;border:1px solid #c5f4ce!important;box-shadow:0 9px 24px rgba(28,151,88,.25),inset 0 1px #fff9!important}
+.soft-btn,.icon-btn,.backline button{background:linear-gradient(145deg,#174b35,#0d2b1f)!important;color:#d9f5df!important;border-color:#4e9a70!important}
+.panel,.tile,.list-item,.quick-action,.prayer,.next-prayer{
+ background:linear-gradient(145deg,rgba(24,75,51,.88),rgba(9,35,24,.94))!important;
+ border-color:rgba(117,194,145,.28)!important;color:#effaf2!important
+}
+.tile b,.list-item b{color:#e8f8eb!important}
+.tile small,.list-item small,.prayer small{color:#a9cbb5!important}
+.ico{background:linear-gradient(145deg,rgba(119,220,153,.23),rgba(48,143,91,.08))!important;border-color:rgba(142,224,166,.28)!important;color:#a8efbd!important}
+.next-prayer{background:linear-gradient(110deg,#15583a,#0c3323 65%,#244b31)!important}
+.np-name,.np-time{color:#e0f5d9!important}
+.prayer-strip{max-width:100%;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.prayer{flex-shrink:0}
+.bottom-nav{background:rgba(5,25,17,.94)!important;border-color:rgba(119,194,145,.3)!important}
+.nav-btn{color:#a9cbb5!important}
+.nav-btn.active{background:linear-gradient(145deg,#1c6844,#10432d)!important;color:#e6f8e8!important}
+.field,input,select,textarea{max-width:100%;background:#092319!important;color:#effaf2!important;border-color:#4b8e68!important}
+.qibla-panel{overflow:hidden;background:linear-gradient(145deg,#123e2b,#09251a)!important}
+.qibla-compass-stage{width:100%;overflow:hidden;display:grid;place-items:center}
+.qibla-compass{max-width:min(76vw,310px)!important;max-height:min(76vw,310px)!important;
+ background:radial-gradient(circle at 38% 30%,#286f4a,#103b29 62%,#071d14)!important;
+ border:2px solid #8bd6a0!important;box-shadow:0 0 0 8px rgba(105,207,139,.09),0 18px 40px rgba(0,0,0,.32),inset 0 2px rgba(255,255,255,.16)!important}
+.qibla-orbit{border-color:rgba(139,214,160,.25)!important}
+.qibla-cardinal{color:#d8f3dc!important}
+.qibla-kaaba-badge{background:linear-gradient(145deg,#1b6442,#0b2b1e)!important;border-color:#8bd6a0!important}
+.needle{filter:drop-shadow(0 5px 8px #0008)}
+body[data-theme="light"]{
+ --bg:#eff8f0;--panel:#fff;--panel2:#e4f2e6;--muted:#587663;--line:rgba(67,137,91,.25);--white:#183b29;
+ background-color:#eff8f0!important;
+ background-image:radial-gradient(ellipse at 8% 0%,rgba(110,197,132,.2),transparent 34%),linear-gradient(155deg,#f4fbf4,#eaf5eb 65%,#f7f8ed)!important;
+ color:#183b29!important
+}
+body[data-theme="light"] header,body[data-theme="light"] .bottom-nav{background:rgba(246,252,246,.94)!important;border-color:#b8d9bf!important}
+body[data-theme="light"] .brand strong,body[data-theme="light"] .welcome h2,body[data-theme="light"] .section-head h3,body[data-theme="light"] .backline h2{color:#183b29!important}
+body[data-theme="light"] .brand small,body[data-theme="light"] .welcome p{color:#587663!important}
+body[data-theme="light"] .hero{background:linear-gradient(110deg,#d1f0d9,#dff3e4 55%,#c9e9d1)!important}
+body[data-theme="light"] .hero h2{color:#17452d!important}
+body[data-theme="light"] .hero p{color:#41694e!important}
+body[data-theme="light"] .panel,body[data-theme="light"] .tile,body[data-theme="light"] .list-item,body[data-theme="light"] .quick-action,body[data-theme="light"] .prayer,body[data-theme="light"] .next-prayer{
+ background:linear-gradient(145deg,#fff,#eaf6ec)!important;color:#214b32!important;border-color:#c3dfc8!important
+}
+body[data-theme="light"] .tile b,body[data-theme="light"] .list-item b,body[data-theme="light"] .prayer strong{color:#214b32!important}
+body[data-theme="light"] .tile small,body[data-theme="light"] .list-item small,body[data-theme="light"] .prayer small{color:#66816c!important}
+body[data-theme="light"] .np-name,body[data-theme="light"] .np-time{color:#205333!important}
+body[data-theme="light"] .soft-btn,body[data-theme="light"] .icon-btn,body[data-theme="light"] .backline button{background:linear-gradient(145deg,#fff,#e8f5e9)!important;color:#245c3a!important}
+body[data-theme="light"] .field,body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#fff!important;color:#183b29!important;border-color:#bdd9c2!important}
+body[data-theme="light"] .qibla-panel{background:linear-gradient(145deg,#e2f3e5,#f9fff9)!important}
+body[data-theme="light"] .qibla-compass{background:radial-gradient(circle at 38% 30%,#bce8c7,#e8f8eb 62%,#c6e8ce)!important}
+body[data-theme="light"] .qibla-cardinal{color:#245c3a!important}
+@media(max-width:650px){
+ html,body{overflow-x:clip!important}
+ main{width:100%;padding-left:12px;padding-right:12px}
+ .hero{width:100%;overflow:hidden}
+ .hero-content{max-width:68%;min-width:0}
+ .hero-art{max-width:44%;right:auto}
+ .qibla-heading-row{gap:8px;flex-wrap:wrap}
+ .qibla-compass-stage{padding-inline:4px}
+ .list-item>*{min-width:0;overflow-wrap:anywhere}
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+</style>
+
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="theme-switch-btn icon-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="تفعيل الوضع النهاري" title="تفعيل الوضع النهاري"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
