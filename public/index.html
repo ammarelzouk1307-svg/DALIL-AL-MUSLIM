@@ -2915,6 +2915,62 @@ body[data-theme="light"] .app-confirm-accept{color:#4c360b!important}
 }
 @media(prefers-reduced-motion:reduce){.app-confirm-card,.app-confirm-layer,button{transition:none!important}}
 </style>
+
+<style id="dalil-day-buttons-white-v1">
+/* Day mode: bright white controls with clear dark labels */
+body[data-theme="light"] button,
+body[data-theme="light"] .gold-btn,
+body[data-theme="light"] .soft-btn,
+body[data-theme="light"] .icon-btn,
+body[data-theme="light"] .quick-action,
+body[data-theme="light"] .quick-actions .quick-action,
+body[data-theme="light"] .home-actions-grid .tile,
+body[data-theme="light"] .mushaf-mode-menu button,
+body[data-theme="light"] .mushaf-head-icon,
+body[data-theme="light"] .mushaf-return,
+body[data-theme="light"] .mushaf-bookmark-icon,
+body[data-theme="light"] .mushaf-footer button,
+body[data-theme="light"] .nav-btn,
+body[data-theme="light"] .list-item button,
+body[data-theme="light"] .panel button:not(.field){
+ color:#171a16!important;
+ background:linear-gradient(180deg,#ffffff 0%,#f5f6f3 100%)!important;
+ border-color:#d9ded5!important;
+ text-shadow:none!important;
+ box-shadow:0 3px 0 rgba(76,87,67,.13),0 7px 15px rgba(40,48,35,.075),inset 0 1px 0 #fff!important;
+}
+body[data-theme="light"] button svg,
+body[data-theme="light"] button i,
+body[data-theme="light"] button .icon,
+body[data-theme="light"] .home-actions-grid .tile *,
+body[data-theme="light"] .quick-action *,
+body[data-theme="light"] .nav-btn *{
+ color:inherit!important;
+}
+body[data-theme="light"] button:hover,
+body[data-theme="light"] .home-actions-grid .tile:hover,
+body[data-theme="light"] .quick-action:hover{
+ background:linear-gradient(180deg,#fff 0%,#edf1e9 100%)!important;
+ border-color:#c6d0c0!important;
+ box-shadow:0 5px 13px rgba(38,54,34,.12),inset 0 1px #fff!important;
+}
+body[data-theme="light"] button:active{
+ background:linear-gradient(180deg,#eef1eb,#fff)!important;
+}
+body[data-theme="light"] button:disabled{color:#777d73!important;background:#f0f1ed!important}
+body[data-theme="light"] .app-confirm-accept{
+ color:#171a16!important;background:linear-gradient(180deg,#fff 0%,#f5f6f3 100%)!important;
+ border-color:#d9ded5!important;box-shadow:0 3px 0 rgba(76,87,67,.13),0 7px 15px rgba(40,48,35,.075),inset 0 1px #fff!important
+}
+body[data-theme="light"] .app-confirm-cancel{
+ color:#171a16!important;background:linear-gradient(180deg,#fff 0%,#f5f6f3 100%)!important;
+ border-color:#d9ded5!important
+}
+body[data-theme="light"] .mushaf-meaning-retry{
+ color:#171a16!important;background:linear-gradient(180deg,#fff 0%,#f5f6f3 100%)!important;
+ border-color:#d9ded5!important;box-shadow:0 3px 0 rgba(76,87,67,.13),0 7px 15px rgba(40,48,35,.075),inset 0 1px #fff!important
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="brand-mark"><img src="./icon-v46.svg" alt="هلال دليل المسلم" width="54" height="54"></div><div><strong>دليل المسلم</strong><small>DALIL AL-MUSLIM • رفيقك اليومي</small></div></div><div class="head-actions"><button class="icon-btn" onclick="showToast('أهلاً بك في دليل المسلم 🌙')" aria-label="ترحيب">✧</button><button class="theme-switch-btn icon-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="تفعيل الوضع النهاري" title="تفعيل الوضع النهاري"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="icon-btn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button></div></header>
