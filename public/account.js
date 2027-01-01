@@ -213,7 +213,7 @@ async function restoreSession(){
 async function logout(){
  if(!currentUser){showGate();return}
  const user=currentUser,userId=user.id;
- if(!confirm('تسجيل الخروج من هذا الجهاز فقط؟ حسابك وكلمة مرورك ونقاطك هتفضل محفوظة، وتقدر تدخل تاني بنفس اسم المستخدم وكلمة المرور.'))return;
+ if(!await window.appConfirm('تسجيل الخروج من هذا الجهاز فقط؟ حسابك وكلمة مرورك ونقاطك هتفضل محفوظة، وتقدر تدخل تاني بنفس اسم المستخدم وكلمة المرور.',{title:'تسجيل الخروج',confirmText:'تسجيل الخروج',icon:'↗'}))return;
  stopClock();stopLeaderboardLive();
  if(cloudSyncTimer){clearTimeout(cloudSyncTimer);cloudSyncTimer=null}
  await syncCloudUserNow();
